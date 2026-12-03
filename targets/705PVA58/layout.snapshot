@@ -110,6 +110,21 @@ class AlarmNotificationMsg size=0xc align=4  # Kernel/MsgTypes.hpp
   vtable   4 AlarmNotificationMsg::GetMetaData
   vtable   5 AlarmNotificationMsg::Clone
 
+class ApoxiThread size=0x28 align=4  # Kernel/ApoxiThread.hpp
+  0x00 base Thread
+  0x20 base Linkable<ApoxiThread>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 -32
+  vtable   8 0
+  vtable   9 0
+  vtable  10 0
+
 class AppCloseMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
   0x00 base Message
   vtable   0 0
@@ -118,6 +133,37 @@ class AppCloseMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
   vtable   3 AppCloseMsg::~AppCloseMsg
   vtable   4 AppCloseMsg::GetMetaData
   vtable   5 AppCloseMsg::Clone
+
+class AppContainer size=0xac align=4  # Kernel/AppContainer.hpp
+  0x00 base ApoxiThread
+  0x28 m_running BOOLEAN
+  0x2c m_app_count INT
+  0x30 m_active_app Application *
+  0x34 m_scheduler Scheduler
+  0x74 m_timer_list TimerList
+  0x78 m_msg_queue MsgQueue
+  0x9c m_message_routing_table AppContainerRoutingTable
+  0xa8 m_app_list LinkedList<Application>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppContainer::~AppContainer
+  vtable   3 AppContainer::~AppContainer
+  vtable   4 AppContainer::ThreadFn
+  vtable   5 AppContainer::GetContext
+  vtable   6 AppContainer::GetContext
+  vtable   7 -32
+  vtable   8 0
+  vtable   9 AppContainer::_ZThn32_N12AppContainerD1Ev
+  vtable  10 AppContainer::_ZThn32_N12AppContainerD0Ev
+
+class AppContainerRoutingTableEntry size=0x10 align=4  # Kernel/AppContainerRoutingTable.hpp
+  0x00 base Hashable
+  0x0c m_application_list LinkedList<ApplicationListEntry>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppContainerRoutingTableEntry::~AppContainerRoutingTableEntry
+  vtable   3 AppContainerRoutingTableEntry::~AppContainerRoutingTableEntry
+  vtable   4 Hashable::GetKey
 
 class AppContext size=0x4c align=4  # Kernel/Os/Nuc32/Scheduler.hpp
   0x00 base AbstractAppContext
@@ -237,6 +283,15 @@ class Application size=0x30 align=4  # Kernel/Application.hpp
   vtable  47 Application::_ZThn12_N11ApplicationD1Ev
   vtable  48 Application::_ZThn12_N11ApplicationD0Ev
 
+class ApplicationListEntry size=0x10 align=4  # Kernel/AppContainerRoutingTable.hpp
+  0x00 base Linkable<ApplicationListEntry>
+  0x08 m_app Application *
+  0x0c m_reg_count INT
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ApplicationListEntry::~ApplicationListEntry
+  vtable   3 ApplicationListEntry::~ApplicationListEntry
+
 class BasicPackConnector size=0x4 align=4  # Gui/BasicPackConnector.hpp
   0x00 _vptr.BasicPackConnector int (**)(...)
   vtable   0 0
@@ -258,6 +313,21 @@ class BidiManager::ParagraphContext size=0x1c align=4  # Gui/BidiManager.hpp
   0x10 base_level INT
   0x14 from INT
   0x18 count INT
+
+class BinData size=0x8 dsize=0x6 align=4  # Auxiliary/BinData.hpp
+  0x00 _vptr.BinData int (**)(...)
+  0x04 m_drm_asset DrmAsset
+  vtable   0 0
+  vtable   1 0
+  vtable   2 __cxa_pure_virtual
+  vtable   3 __cxa_pure_virtual
+  vtable   4 __cxa_pure_virtual
+  vtable   5 BinData::ReleaseInstance
+  vtable   6 BinData::Clone
+  vtable   7 BinData::ObtainMemMap
+  vtable   8 BinData::ReleaseMemMap
+  vtable   9 0
+  vtable  10 0
 
 class BitField<unsigned char> size=0x1 align=1  # Auxiliary/BitField.hpp
   0x00 m_bit_field unsigned char
@@ -467,6 +537,20 @@ class DataPack size=0x8 align=4  # Gui/DataPack.hpp
   vtable   2 DataPack::~DataPack
   vtable   3 DataPack::~DataPack
 
+class DataSink size=0x8 dsize=0x6 align=4  # Auxiliary/DataSink.hpp
+  0x00 _vptr.DataSink int (**)(...)
+  0x04 m_drm_asset const DrmAsset
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+  vtable   8 __cxa_pure_virtual
+  vtable   9 __cxa_pure_virtual
+
 class Date size=0x4 align=2  # Auxiliary/Date.hpp
   0x00 m_day UINT8
   0x01 m_month UINT8
@@ -476,6 +560,32 @@ class Date::Persist size=0x4 align=2  # Auxiliary/Date.hpp
   0x00 m_day UINT8
   0x01 m_month UINT8
   0x02 m_year UINT16
+
+class DateTime size=0xc dsize=0xb align=2  # Auxiliary/DateTime.hpp
+  0x00 base Date
+  0x04 m_time Time
+  0x0a m_alignment DateTime::Alignment
+
+class DateTime::Persist size=0x6 align=2  # Auxiliary/DateTime.hpp
+  0x00 m_data1 <anonymous struct> size=0x2
+    0x00:0:4 m_month UINT16
+    0x00:4:6 m_minute UINT16
+    0x01:2:6 m_second UINT16
+  0x02 m_data2 <anonymous struct> size=0x2
+    0x02:0:5 m_day UINT16
+    0x02:5:5 m_hour UINT16
+  0x04 m_data3 <anonymous struct> size=0x2
+    0x04 m_year UINT16
+
+class DateTime::tm size=0x20 align=4  # Auxiliary/DateTime.hpp
+  0x00 tm_sec INT
+  0x04 tm_min INT
+  0x08 tm_hour INT
+  0x0c tm_mday INT
+  0x10 tm_mon INT
+  0x14 tm_year INT
+  0x18 tm_wday INT
+  0x1c tm_yday INT
 
 class DeviceContext size=0x38 align=4  # Gui/DeviceContext.hpp
   0x00 _vptr.DeviceContext int (**)(...)
@@ -525,6 +635,22 @@ class DeviceManager size=0xc align=4  # Devices/DeviceManager.hpp
 
 class DeviceManager::Iterator size=0x4 align=4  # Devices/DeviceManager.hpp
   0x00 m_device AbstractDevice *
+
+class DirectoryIterator size=0x18 dsize=0x15 align=4  # Afs/Rfs/DirectoryIterator.hpp
+  0x00 _vptr.DirectoryIterator int (**)(...)
+  0x04 m_dir_pathname const Pathname
+  0x08 m_cur_path Path
+  0x10 m_filter FileFilterPtr
+  0x14 m_last_error File::Error
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 DirectoryIterator::GetLastError
+  vtable   5 DirectoryIterator::GetPathname
+  vtable   6 DirectoryIterator::GetPath
+  vtable   7 DirectoryIterator::Increment
+  vtable   8 __cxa_pure_virtual
 
 class Dispatcher size=0x4 align=4  # Kernel/Dispatcher.hpp
   0x00 _vptr.Dispatcher int (**)(...)
@@ -577,6 +703,17 @@ class DrawableObjectView size=0x8 align=4  # Gui/DrawableObject.hpp
   vtable   4 __cxa_pure_virtual
   vtable   5 View::Update
 
+class DrmAsset size=0x2 align=2  # Auxiliary/DrmAsset.hpp
+  0x00 m_id DrmLocalId
+
+class ElementListBase size=0x8 align=4  # Auxiliary/ElementList.hpp
+  0x04 base LinkedListBase
+  0x00 _vptr.ElementListBase int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ElementListBase::~ElementListBase
+  vtable   3 ElementListBase::~ElementListBase
+
 class ExecutionContext size=0x8 align=4  # Kernel/ExecutionContext.hpp
   0x00 _vptr.ExecutionContext int (**)(...)
   0x04 m_first_disp UserDispatcher *
@@ -603,6 +740,10 @@ class ExternalTimeoutMsg size=0xc align=4  # Kernel/MsgTypes.hpp
   vtable   3 ExternalTimeoutMsg::~ExternalTimeoutMsg
   vtable   4 ExternalTimeoutMsg::GetMetaData
   vtable   5 ExternalTimeoutMsg::Clone
+
+class FifoLinkedList<MsgQueue::QueueEntry> size=0x8 align=4  # Auxiliary/FifoLinkedList.hpp
+  0x00 base LinkedList<MsgQueue::QueueEntry>
+  0x04 m_back MsgQueue::QueueEntry *
 
 class File size=0xc align=4  # Afs/Rfs/File.hpp
   0x00 _vptr.File int (**)(...)
@@ -667,6 +808,45 @@ class File::FileState size=0x14 dsize=0x11 align=4  # Afs/Rfs/File.hpp
   0x09 m_send_progress_messages BOOLEAN
   0x0c m_chunk_operator FileChunkOperator *
   0x10 m_last_error File::Error
+
+class FileBinData size=0xc align=4  # Afs/Rfs/FileBinData.hpp
+  0x00 base BinData
+  0x08 m_file FilePtr
+  vtable   0 0
+  vtable   1 0
+  vtable   2 FileBinData::Read
+  vtable   3 FileBinData::Read
+  vtable   4 FileBinData::GetLength
+  vtable   5 BinData::ReleaseInstance
+  vtable   6 FileBinData::Clone
+  vtable   7 FileBinData::ObtainMemMap
+  vtable   8 FileBinData::ReleaseMemMap
+  vtable   9 FileBinData::~FileBinData
+  vtable  10 FileBinData::~FileBinData
+
+class FileDataSink size=0x14 dsize=0x11 align=4  # Afs/Rfs/FileDataSink.hpp
+  0x00 base DataSink
+  0x08 m_file FilePtr
+  0x0c m_initial_size const UINT32
+  0x10 m_overwrite_existing_file const BOOLEAN
+  vtable   0 0
+  vtable   1 0
+  vtable   2 FileDataSink::~FileDataSink
+  vtable   3 FileDataSink::~FileDataSink
+  vtable   4 FileDataSink::Open
+  vtable   5 FileDataSink::Close
+  vtable   6 FileDataSink::IsOpen
+  vtable   7 FileDataSink::Write
+  vtable   8 FileDataSink::Write
+  vtable   9 FileDataSink::GetSize
+
+class FileFilter size=0x4 align=4  # Afs/Rfs/FileFilter.hpp
+  0x00 _vptr.FileFilter int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
 
 class FilePack size=0xc align=4  # Gui/FilePack.hpp
   0x00 base DataPack
@@ -762,6 +942,35 @@ class GlyphIndexTab size=0x500 align=4  # Gui/Font.hpp
 
 class GuiObjectFactory size=0x1 dsize=0x0 align=1  # stub/Config/GuiObjectFactory.hpp
 
+class Guid size=0x10 align=4  # AddOns/Services/Service.hpp
+  0x00 data1 UINT32
+  0x04 data2 UINT16
+  0x06 data3 UINT16
+  0x08 data4 UINT8[8]
+
+class HashTable size=0xc align=4  # Auxiliary/HashTable.hpp
+  0x00 _vptr.HashTable int (**)(...)
+  0x04 m_size const UINT16
+  0x08 m_vector LinkedList<Hashable> *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 HashTable::~HashTable
+  vtable   3 HashTable::~HashTable
+  vtable   4 HashTable::GetSize
+  vtable   5 HashTable::AddElem
+  vtable   6 HashTable::RemoveElem
+  vtable   7 HashTable::GetElem
+  vtable   8 HashTable::Hash
+
+class Hashable size=0xc dsize=0xa align=4  # Auxiliary/HashTable.hpp
+  0x00 base Linkable<Hashable>
+  0x08 m_key HashKey
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Hashable::~Hashable
+  vtable   3 Hashable::~Hashable
+  vtable   4 Hashable::GetKey
+
 class IconSet size=0x10 align=4  # Gui/IconSet.hpp
   0x00 m_default_icon ImageObtainer
   0x0c m_icon_vec Vector<IconSet::IconElem> *
@@ -827,6 +1036,15 @@ class ImageBoxView size=0x8 align=4  # Gui/ImageBox.hpp
   vtable   3 ImageBoxView::~ImageBoxView
   vtable   4 ImageBoxView::Draw
   vtable   5 View::Update
+
+class ImageFileFilter size=0x8 dsize=0x5 align=4  # Afs/Rfs/FileFilter.hpp
+  0x00 base FileFilter
+  0x04 m_filter_dirs BOOLEAN
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ImageFileFilter::~ImageFileFilter
+  vtable   3 ImageFileFilter::~ImageFileFilter
+  vtable   4 ImageFileFilter::Complies
 
 class ImageObtainer size=0xc align=4  # Gui/ImageObtainer.hpp
   0x00 base ObjectObtainer
@@ -996,6 +1214,13 @@ class Linkable<AbstractAppContext> size=0x8 align=4  # Auxiliary/Linkable.hpp
   vtable   2 Linkable<AbstractAppContext>::~Linkable
   vtable   3 Linkable<AbstractAppContext>::~Linkable
 
+class Linkable<ApoxiThread> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<ApoxiThread>::~Linkable
+  vtable   3 Linkable<ApoxiThread>::~Linkable
+
 class Linkable<Application> size=0x8 align=4  # Auxiliary/Linkable.hpp
   0x00 base LinkableBase
   vtable   0 0
@@ -1003,12 +1228,33 @@ class Linkable<Application> size=0x8 align=4  # Auxiliary/Linkable.hpp
   vtable   2 Linkable<Application>::~Linkable
   vtable   3 Linkable<Application>::~Linkable
 
+class Linkable<ApplicationListEntry> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<ApplicationListEntry>::~Linkable
+  vtable   3 Linkable<ApplicationListEntry>::~Linkable
+
 class Linkable<DispatcherAction> size=0x8 align=4  # Auxiliary/Linkable.hpp
   0x00 base LinkableBase
   vtable   0 0
   vtable   1 0
   vtable   2 Linkable<DispatcherAction>::~Linkable
   vtable   3 Linkable<DispatcherAction>::~Linkable
+
+class Linkable<Hashable> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<Hashable>::~Linkable
+  vtable   3 Linkable<Hashable>::~Linkable
+
+class Linkable<MsgQueue::QueueEntry> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<MsgQueue::QueueEntry>::~Linkable
+  vtable   3 Linkable<MsgQueue::QueueEntry>::~Linkable
 
 class Linkable<ObexHeader> size=0x8 align=4  # Auxiliary/Linkable.hpp
   0x00 base LinkableBase
@@ -1023,6 +1269,13 @@ class Linkable<ObexServerInfo> size=0x8 align=4  # Auxiliary/Linkable.hpp
   vtable   1 0
   vtable   2 Linkable<ObexServerInfo>::~Linkable
   vtable   3 Linkable<ObexServerInfo>::~Linkable
+
+class Linkable<Service> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<Service>::~Linkable
+  vtable   3 Linkable<Service>::~Linkable
 
 class Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > > size=0x8 align=4  # Auxiliary/Linkable.hpp
   0x00 base LinkableBase
@@ -1056,7 +1309,22 @@ class LinkableBase size=0x8 align=4  # Auxiliary/Linkable.hpp
 class LinkedList<AbstractAppContext> size=0x4 align=4  # Auxiliary/LinkedList.hpp
   0x00 base LinkedListBase
 
+class LinkedList<Application> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
+class LinkedList<ApplicationListEntry> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
+class LinkedList<Hashable> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
+class LinkedList<MsgQueue::QueueEntry> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
 class LinkedList<ObexHeader> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
+class LinkedList<Service> size=0x4 align=4  # Auxiliary/LinkedList.hpp
   0x00 base LinkedListBase
 
 class LinkedListBase size=0x4 align=4  # Auxiliary/LinkedList.hpp
@@ -1102,6 +1370,16 @@ class LoseFocusMsg size=0xc align=4  # Kernel/MsgTypes.hpp
   vtable   4 LoseFocusMsg::GetMetaData
   vtable   5 LoseFocusMsg::Clone
 
+class MemMap size=0x10 align=4  # Auxiliary/BinData.hpp
+  0x00 _vptr.MemMap int (**)(...)
+  0x04 m_id INT
+  0x08 m_length UINT32
+  0x0c m_buf MemMap::Uint8BufPtr
+  vtable   0 0
+  vtable   1 0
+  vtable   2 MemMap::~MemMap
+  vtable   3 MemMap::~MemMap
+
 class Message size=0x8 dsize=0x6 align=4  # Kernel/Message.hpp
   0x00 _vptr.Message int (**)(...)
   0x04:0:1 m_focus_transfer UINT
@@ -1137,12 +1415,37 @@ class MessageMapDispatcher size=0xc align=4  # Kernel/MessageMapDispatcher.hpp
   vtable   6 MessageMapDispatcher::RegisterMessages
   vtable   7 MessageMapDispatcher::UnregisterMessages
 
+class MessageReferrer size=0x8 align=4  # Kernel/MessageReferrer.hpp
+  0x00 _vptr.MessageReferrer int (**)(...)
+  0x04 m_msg Message *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 MessageReferrer::~MessageReferrer
+  vtable   3 MessageReferrer::~MessageReferrer
+  vtable   4 MessageReferrer::operator=
+
 class MessageRouter size=0x1 dsize=0x0 align=1  # Kernel/MessageRouter.hpp
 
 class MsgMetaData size=0x6 align=2  # Kernel/MsgCategory.hpp
   0x00 msg_id MsgId
   0x02 msg_class MsgCategory
   0x04 msg_origin MsgOrigin
+
+class MsgQueue size=0x24 align=4  # Kernel/MsgQueue.hpp
+  0x00 m_yield_count INT
+  0x04 m_focus_entry_count INT
+  0x08 m_sem_wait Semaphore
+  0x10 m_sem_list Semaphore
+  0x18 m_list FifoLinkedList<MsgQueue::QueueEntry>
+  0x20 m_next_yield Ticks
+
+class MsgQueue::QueueEntry size=0x10 align=4  # Kernel/MsgQueue.hpp
+  0x00 base Linkable<MsgQueue::QueueEntry>
+  0x08 m_msg_ref MessageReferrer
+  vtable   0 0
+  vtable   1 0
+  vtable   2 MsgQueue::QueueEntry::~QueueEntry
+  vtable   3 MsgQueue::QueueEntry::~QueueEntry
 
 class Mutex size=0x14 align=4  # Kernel/Os/Mutex.hpp
   0x00 base NonCloneable
@@ -1154,6 +1457,32 @@ class Mutex size=0x14 align=4  # Kernel/Os/Mutex.hpp
   vtable   2 Mutex::~Mutex
   vtable   3 Mutex::~Mutex
 
+class NamePatternFileFilter size=0xc dsize=0xa align=4  # Afs/Rfs/FileFilter.hpp
+  0x00 base FileFilter
+  0x04 m_name_pattern WString
+  0x08 m_case_sensitive BOOLEAN
+  0x09 m_filter_dirs BOOLEAN
+  vtable   0 0
+  vtable   1 0
+  vtable   2 NamePatternFileFilter::~NamePatternFileFilter
+  vtable   3 NamePatternFileFilter::~NamePatternFileFilter
+  vtable   4 NamePatternFileFilter::Complies
+
+class NamePatternStorageDeviceFilter size=0x8 align=4  # Afs/Rfs/StorageDeviceFilter.hpp
+  0x00 base StorageDeviceFilter
+  0x04 m_name_pattern WString
+  vtable   0 0
+  vtable   1 0
+  vtable   2 NamePatternStorageDeviceFilter::~NamePatternStorageDeviceFilter
+  vtable   3 NamePatternStorageDeviceFilter::~NamePatternStorageDeviceFilter
+  vtable   4 NamePatternStorageDeviceFilter::Complies
+
+class NiSharedPtr<File> size=0x4 align=4  # Auxiliary/NiSharedPtr.hpp
+  0x00 m_itemRef NiSharedPtr<File>::ItemRef *
+
+class NiSharedPtr<FileFilter> size=0x4 align=4  # Auxiliary/NiSharedPtr.hpp
+  0x00 m_itemRef NiSharedPtr<FileFilter>::ItemRef *
+
 class NiSharedPtr<ObexServerPort> size=0x4 align=4  # Auxiliary/NiSharedPtr.hpp
   0x00 m_itemRef NiSharedPtr<ObexServerPort>::ItemRef *
 
@@ -1163,6 +1492,9 @@ class NiSharedPtr<ObexServerPort>::ItemRef size=0x8 align=4  # Auxiliary/NiShare
 
 class NiSharedPtr<StorageDevice> size=0x4 align=4  # Auxiliary/NiSharedPtr.hpp
   0x00 m_itemRef NiSharedPtr<StorageDevice>::ItemRef *
+
+class NiSharedPtr<StorageDeviceFilter> size=0x4 align=4  # Auxiliary/NiSharedPtr.hpp
+  0x00 m_itemRef NiSharedPtr<StorageDeviceFilter>::ItemRef *
 
 class NoMessage size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
   0x00 base Message
@@ -1408,6 +1740,15 @@ class ObexServerInfo size=0xc dsize=0x9 align=4  # Obex/ObexServerInfo.hpp
   vtable   3 0
   vtable   4 __cxa_pure_virtual
 
+class ObexServerVisitor size=0x4 align=4  # Obex/ObexServerVisitor.hpp
+  0x00 _vptr.ObexServerVisitor int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObexServerVisitor::~ObexServerVisitor
+  vtable   3 ObexServerVisitor::~ObexServerVisitor
+  vtable   4 ObexServerVisitor::VisitObexServer
+  vtable   5 ObexServerVisitor::VisitOppServer
+
 class ObexTransportSet size=0x1 align=1  # Obex/ObexTransportSet.hpp
   0x00 m_bitset BitField8
 
@@ -1528,6 +1869,14 @@ class ReferableObject size=0x8 align=4  # Auxiliary/ObjectReferrer.hpp
 
 class RootFileSystem size=0x1 dsize=0x0 align=1  # Afs/Rfs/RootFileSystem.hpp
 
+class RootStorageDeviceIterator size=0x10 align=4  # Afs/Rfs/StorageDeviceIterator.hpp
+  0x04 base StorageDeviceIterator
+  0x00 _vptr.RootStorageDeviceIterator int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 RootStorageDeviceIterator::IsValid
+  vtable   3 RootStorageDeviceIterator::AtomicIncrement
+
 class RtcAlarmReachedMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
   0x00 base Message
   vtable   0 0
@@ -1581,6 +1930,29 @@ class Semaphore size=0x8 align=4  # Kernel/Os/Nuc32/Semaphore.hpp
   vtable   2 Semaphore::~Semaphore
   vtable   3 Semaphore::~Semaphore
 
+class Service size=0x18 align=4  # AddOns/Services/Service.hpp
+  0x00 base Linkable<Service>
+  0x08 m_guid Guid
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Service::~Service
+  vtable   3 Service::~Service
+
+class ServiceBroker size=0x2c align=4  # AddOns/Services/ServiceBroker.hpp
+  0x00 _vptr.ServiceBroker int (**)(...)
+  0x04 m_service_root ServiceBroker::ServiceList[10]
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ServiceBroker::~ServiceBroker
+  vtable   3 ServiceBroker::~ServiceBroker
+
+class ServiceBroker::ServiceBrokerDestructor size=0x4 align=4  # AddOns/Services/ServiceBroker.hpp
+  0x00 _vptr.ServiceBrokerDestructor int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ServiceBroker::ServiceBrokerDestructor::~ServiceBrokerDestructor
+  vtable   3 ServiceBroker::ServiceBrokerDestructor::~ServiceBrokerDestructor
+
 class ServiceThreadTerminateMsg size=0xc align=4  # Kernel/MsgTypes.hpp
   0x00 base ContextMsg
   vtable   0 0
@@ -1620,6 +1992,10 @@ class SimpleMap<WString, NiSharedPtr<StorageDevice> > size=0xc align=4  # Auxili
   vtable   2 SimpleMap<WString, NiSharedPtr<StorageDevice> >::~SimpleMap
   vtable   3 SimpleMap<WString, NiSharedPtr<StorageDevice> >::~SimpleMap
 
+class SimpleMap<WString, NiSharedPtr<StorageDevice> >::Iterator size=0x8 align=4  # Auxiliary/SimpleMap.hpp
+  0x00 m_map const SimpleMap<WString, NiSharedPtr<StorageDevice> > &
+  0x04 m_cur_elem SimpleMap<WString, NiSharedPtr<StorageDevice> >::Pair *
+
 class SimpleMapElem<WString, NiSharedPtr<StorageDevice> > size=0x10 align=4  # Auxiliary/SimpleMap.hpp
   0x00 base Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > >
   0x08 m_key WString
@@ -1641,8 +2017,20 @@ class Size size=0x4 align=2  # Gui/Size.hpp
   0x00 m_width XYDIM
   0x02 m_height XYDIM
 
+class SortedLinkedList<Timer> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base SortedLinkedListBase
+
 class SortedLinkedListBase size=0x4 align=4  # Auxiliary/LinkedList.hpp
   0x00 base LinkedListBase
+
+class SoundFileFilter size=0x8 dsize=0x5 align=4  # Afs/Rfs/FileFilter.hpp
+  0x00 base FileFilter
+  0x04 m_filter_dirs BOOLEAN
+  vtable   0 0
+  vtable   1 0
+  vtable   2 SoundFileFilter::~SoundFileFilter
+  vtable   3 SoundFileFilter::~SoundFileFilter
+  vtable   4 SoundFileFilter::Complies
 
 class StartUp size=0x1 dsize=0x0 align=1  # Devices/StartUp.hpp
 
@@ -1701,6 +2089,18 @@ class StorageDevice::MediaNotificationTcc size=0x14 dsize=0x11 align=4  # Afs/Rf
   vtable   1 0
   vtable   2 StorageDevice::MediaNotificationTcc::~MediaNotificationTcc
   vtable   3 StorageDevice::MediaNotificationTcc::~MediaNotificationTcc
+
+class StorageDeviceFilter size=0x4 align=4  # Afs/Rfs/StorageDeviceFilter.hpp
+  0x00 _vptr.StorageDeviceFilter int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+
+class StorageDeviceIterator size=0xc align=4  # Afs/Rfs/StorageDeviceIterator.hpp
+  0x00 m_filter StorageDeviceFilterPtr
+  0x04 m_cur_device_id SimpleMap<WString, NiSharedPtr<StorageDevice> >::Iterator
 
 class StrData size=0x4 align=2  # Auxiliary/String.hpp
   0x00 m_refcount UINT8
@@ -1803,6 +2203,13 @@ class Time::Persist size=0x3 align=1  # Auxiliary/Time.hpp
   0x00 m_hour UINT8
   0x01 m_minute UINT8
   0x02 m_second UINT8
+
+class TimeSpan size=0x4 align=4  # Auxiliary/TimeSpan.hpp
+  0x00 m_seconds UINT32
+
+class TimeZone size=0x8 dsize=0x5 align=4  # Auxiliary/TimeZone.hpp
+  0x00 m_offset INT
+  0x04 m_dst_ind TimeZone::DstIndication
 
 class Timer size=0x18 align=4  # Kernel/Timer.hpp
   0x00 base Linkable<Timer>
