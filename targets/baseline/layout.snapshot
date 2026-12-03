@@ -1,0 +1,2008 @@
+class AbstractAppContext size=0x14 align=4  # Kernel/AbstractScheduler.hpp
+  0x00 base Linkable<AbstractAppContext>
+  0x08 m_running BOOLEAN
+  0x0c m_scheduler AbstractScheduler *
+  0x10 m_app Application *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 AbstractAppContext::StartUp
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+
+class AbstractDevice size=0xc align=4  # Devices/AbstractDevice.hpp
+  0x00 _vptr.AbstractDevice int (**)(...)
+  0x04 m_category UINT8
+  0x05 m_index UINT8
+  0x08 m_next AbstractDevice *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 AbstractDevice::OnStart
+  vtable   6 AbstractDevice::OnStop
+
+class AbstractDevice::ControlArg size=0x4 align=4  # Devices/AbstractDevice.hpp
+  0x00 m_boolean BOOLEAN
+  0x00 m_uint8 UINT8
+  0x00 m_int8 INT8
+  0x00 m_uint16 UINT16
+  0x00 m_int16 INT16
+  0x00 m_uint32 UINT32
+  0x00 m_int32 INT32
+  0x00 m_char_ptr CHAR *
+  0x00 m_wchar_ptr WCHAR *
+  0x00 m_void_ptr void *
+
+class AbstractMessageMapContainer size=0x4 align=4  # Kernel/MessageMap.hpp
+  0x00 _vptr.AbstractMessageMapContainer int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 __cxa_pure_virtual
+  vtable   3 __cxa_pure_virtual
+  vtable   4 __cxa_pure_virtual
+
+class AbstractScheduler size=0x14 align=4  # Kernel/AbstractScheduler.hpp
+  0x00 _vptr.AbstractScheduler int (**)(...)
+  0x04 m_unblock_focus_messages BOOLEAN
+  0x08 m_cont AppContainer *
+  0x0c m_appcntxt_list LinkedList<AbstractAppContext>
+  0x10 m_rem_appcntxt_list LinkedList<AbstractAppContext>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+  vtable   8 __cxa_pure_virtual
+  vtable   9 AbstractScheduler::ShutDown
+
+class AcacLanguage size=0xc align=4  # Gui/AcacLanguage.hpp
+  0x00 _vptr.AcacLanguage int (**)(...)
+  0x04 m_data const LanguageData *
+  0x08 m_trans_table const TranslationTable *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AcacLanguage::~AcacLanguage
+  vtable   3 AcacLanguage::~AcacLanguage
+
+class Action size=0x28 align=4  # Gui/Action.hpp
+  0x00 base Item
+  0x20 m_exec_fn Action::ExecFn
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Action::~Action
+  vtable   3 Action::~Action
+  vtable   4 Item::SetText
+  vtable   5 Item::GetText
+  vtable   6 Item::SetIcon
+  vtable   7 Item::GetIcon
+  vtable   8 Item::SetEnabled
+  vtable   9 Item::IsEnabled
+  vtable  10 Item::SetDispatcher
+  vtable  11 Action::IsInstanceOf
+  vtable  12 Item::IsEqual
+  vtable  13 Item::OnLanguageChanged
+  vtable  14 Action::Execute
+  vtable  15 Action::GetExtension
+
+class ActionExecutedMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x08 m_action Action *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ActionExecutedMsg::~ActionExecutedMsg
+  vtable   3 ActionExecutedMsg::~ActionExecutedMsg
+  vtable   4 ActionExecutedMsg::GetMetaData
+  vtable   5 ActionExecutedMsg::Clone
+
+class AlarmNotificationMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AlarmNotificationMsg::~AlarmNotificationMsg
+  vtable   3 AlarmNotificationMsg::~AlarmNotificationMsg
+  vtable   4 AlarmNotificationMsg::GetMetaData
+  vtable   5 AlarmNotificationMsg::Clone
+
+class AppCloseMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppCloseMsg::~AppCloseMsg
+  vtable   3 AppCloseMsg::~AppCloseMsg
+  vtable   4 AppCloseMsg::GetMetaData
+  vtable   5 AppCloseMsg::Clone
+
+class AppContext size=0x4c align=4  # Kernel/Os/Nuc32/Scheduler.hpp
+  0x00 base AbstractAppContext
+  0x14 m_app_stackbase StackAtom *
+  0x18 m_app_stacksize UINT32
+  0x1c m_jmpbuf JmpBuf
+  0x48 m_msg Message *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppContext::~AppContext
+  vtable   3 AppContext::~AppContext
+  vtable   4 AppContext::StartUp
+  vtable   5 AppContext::MsgLoop
+  vtable   6 AppContext::SendMsg
+  vtable   7 AppContext::Wait
+
+class AppGetFocusMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppGetFocusMsg::~AppGetFocusMsg
+  vtable   3 AppGetFocusMsg::~AppGetFocusMsg
+  vtable   4 AppGetFocusMsg::GetMetaData
+  vtable   5 AppGetFocusMsg::Clone
+
+class AppLoseFocusMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppLoseFocusMsg::~AppLoseFocusMsg
+  vtable   3 AppLoseFocusMsg::~AppLoseFocusMsg
+  vtable   4 AppLoseFocusMsg::GetMetaData
+  vtable   5 AppLoseFocusMsg::Clone
+
+class AppOpenMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppOpenMsg::~AppOpenMsg
+  vtable   3 AppOpenMsg::~AppOpenMsg
+  vtable   4 AppOpenMsg::GetMetaData
+  vtable   5 AppOpenMsg::Clone
+
+class AppUpdateDisplayMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 AppUpdateDisplayMsg::~AppUpdateDisplayMsg
+  vtable   3 AppUpdateDisplayMsg::~AppUpdateDisplayMsg
+  vtable   4 AppUpdateDisplayMsg::GetMetaData
+  vtable   5 AppUpdateDisplayMsg::Clone
+
+class Application size=0x30 align=4  # Kernel/Application.hpp
+  0x00 base Dispatcher
+  0x04 base ExecutionContext
+  0x0c base Linkable<Application>
+  0x14 m_bits <anonymous struct> size=0x4
+    0x14:0:1 win_event UINT
+    0x14:1:1 received_key_down UINT
+    0x14:2:1 shutdown_allowed UINT
+    0x14:3:1 running UINT
+    0x14:4:1 synchronous_drawing UINT
+    0x14:5:1 has_focus UINT
+  0x18 m_requested_stacksize UINT
+  0x1c m_app_name const WCHAR *
+  0x20 m_app_container AppContainer *
+  0x24 m_first_control Control *
+  0x28 m_app_tracer AppTracer
+  0x2c m_panel Panel *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Application::~Application
+  vtable   3 Application::~Application
+  vtable   4 Application::RouteMessage
+  vtable   5 Application::OnMessage
+  vtable   6 Application::GetType
+  vtable   7 Application::RegisterMessage
+  vtable   8 Application::UnregisterMessage
+  vtable   9 Application::AcceptMsg
+  vtable  10 Application::HandleMsg
+  vtable  11 Application::AddTimer
+  vtable  12 Application::RemoveTimer
+  vtable  13 Application::OnStartup
+  vtable  14 Application::OnShutdownRequest
+  vtable  15 Application::OnOpen
+  vtable  16 Application::OnClose
+  vtable  17 Application::OnKeyDown
+  vtable  18 Application::OnKeyUp
+  vtable  19 Application::OnLongKeyPress
+  vtable  20 Application::OnVeryLongKeyPress
+  vtable  21 Application::OnKeyAutoRepeat
+  vtable  22 Application::OnLockedKeyDown
+  vtable  23 Application::OnTimeout
+  vtable  24 Application::OnThemeChanged
+  vtable  25 Application::OnLanguageChanged
+  vtable  26 Application::OnGetFocus
+  vtable  27 Application::OnLoseFocus
+  vtable  28 Application::CreatePanel
+  vtable  29 Application::DestroyPanel
+  vtable  30 Application::OnInputChar
+  vtable  31 Application::DoWait
+  vtable  32 -4
+  vtable  33 0
+  vtable  34 Application::_ZThn4_N11ApplicationD1Ev
+  vtable  35 Application::_ZThn4_N11ApplicationD0Ev
+  vtable  36 Application::_ZThn4_NK11Application7GetTypeEv
+  vtable  37 ExecutionContext::GetGuid
+  vtable  38 Application::_ZThn4_N11Application15RegisterMessageEt
+  vtable  39 Application::_ZThn4_N11Application17UnregisterMessageEt
+  vtable  40 Application::_ZThn4_N11Application9AcceptMsgERK7Message
+  vtable  41 Application::_ZThn4_N11Application9HandleMsgERK15MessageReferrer
+  vtable  42 Application::_ZThn4_N11Application8AddTimerER5Timer
+  vtable  43 Application::_ZThn4_N11Application11RemoveTimerER5Timer
+  vtable  44 Application::_ZThn4_N11Application6DoWaitERK9Condition
+  vtable  45 -12
+  vtable  46 0
+  vtable  47 Application::_ZThn12_N11ApplicationD1Ev
+  vtable  48 Application::_ZThn12_N11ApplicationD0Ev
+
+class BasicPackConnector size=0x4 align=4  # Gui/BasicPackConnector.hpp
+  0x00 _vptr.BasicPackConnector int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 BasicPackConnector::~BasicPackConnector
+  vtable   3 BasicPackConnector::~BasicPackConnector
+
+class BidiManager size=0x28 dsize=0x25 align=4  # Gui/BidiManager.hpp
+  0x00 m_is_active BOOLEAN
+  0x04 m_context BidiManager::ParagraphContext
+  0x20 m_max_length INT
+  0x24 m_alloc_ok BOOLEAN
+
+class BidiManager::ParagraphContext size=0x1c align=4  # Gui/BidiManager.hpp
+  0x00 dest_text WCHAR *
+  0x04 dest_pos INT *
+  0x08 types INT *
+  0x0c levels INT *
+  0x10 base_level INT
+  0x14 from INT
+  0x18 count INT
+
+class BitField<unsigned char> size=0x1 align=1  # Auxiliary/BitField.hpp
+  0x00 m_bit_field unsigned char
+
+class BitVector<11> size=0x4 align=4  # Auxiliary/BitVector.hpp
+  0x00 bits UINT[1]
+
+class BitVector<4> size=0x4 align=4  # Auxiliary/BitVector.hpp
+  0x00 bits UINT[1]
+
+class BitVector<5> size=0x4 align=4  # Auxiliary/BitVector.hpp
+  0x00 bits UINT[1]
+
+class Brush size=0x5 align=1  # Gui/Brush.hpp
+  0x00 m_style Brush::BrushStyle
+  0x01 m_color Color
+
+class ByteBuffer size=0x10 align=4  # Auxiliary/ByteBuffer.hpp
+  0x00 _vptr.ByteBuffer int (**)(...)
+  0x04 m_buffer UINT8 *
+  0x08 m_buffer_len INT
+  0x0c m_buffer_cap INT
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ByteBuffer::~ByteBuffer
+  vtable   3 ByteBuffer::~ByteBuffer
+  vtable   4 ByteBuffer::Append
+  vtable   5 ByteBuffer::GetLength
+  vtable   6 ByteBuffer::GetData
+  vtable   7 ByteBuffer::IsEmpty
+  vtable   8 ByteBuffer::IsEqualTo
+  vtable   9 ByteBuffer::Swap
+  vtable  10 ByteBuffer::PreAlloc
+  vtable  11 ByteBuffer::SetLength
+
+class CloseWindowAction size=0x2c align=4  # Gui/CloseWindowAction.hpp
+  0x00 base Action
+  0x28 m_win Window *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 CloseWindowAction::~CloseWindowAction
+  vtable   3 CloseWindowAction::~CloseWindowAction
+  vtable   4 Item::SetText
+  vtable   5 Item::GetText
+  vtable   6 Item::SetIcon
+  vtable   7 Item::GetIcon
+  vtable   8 Item::SetEnabled
+  vtable   9 Item::IsEnabled
+  vtable  10 Item::SetDispatcher
+  vtable  11 Action::IsInstanceOf
+  vtable  12 Item::IsEqual
+  vtable  13 Item::OnLanguageChanged
+  vtable  14 CloseWindowAction::Execute
+  vtable  15 Action::GetExtension
+
+class Color size=0x4 align=1  # Gui/Color.hpp
+  0x00 m_red UINT8
+  0x01 m_green UINT8
+  0x02 m_blue UINT8
+  0x03 m_alpha UINT8
+
+class Component size=0x1c align=4  # Gui/Component.hpp
+  0x00 base Dispatcher
+  0x04 m_abstract_view const View *
+  0x08 m_id INT
+  0x0c m_parent Control *
+  0x10 m_model Model *
+  0x14 m_bounds Rect
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 Dispatcher::RouteMessage
+  vtable   5 Component::OnMessage
+  vtable   6 __cxa_pure_virtual
+  vtable   7 Component::IsInstanceOf
+  vtable   8 Component::GetDefaultWidth
+  vtable   9 Component::GetDefaultHeight
+  vtable  10 Component::Refresh
+  vtable  11 Component::Cleanup
+  vtable  12 Component::CreateModel
+  vtable  13 Component::OnMove
+  vtable  14 Component::OnResize
+  vtable  15 __cxa_pure_virtual
+  vtable  16 __cxa_pure_virtual
+  vtable  17 Component::DestroyModel
+
+class ContextExecuteMsg size=0x14 align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  0x0c m_fn ContextExecuteMsg::CallbackFn
+  0x10 m_arg void *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ContextExecuteMsg::~ContextExecuteMsg
+  vtable   3 ContextExecuteMsg::~ContextExecuteMsg
+  vtable   4 ContextExecuteMsg::GetMetaData
+  vtable   5 ContextExecuteMsg::Clone
+  vtable   6 ContextExecuteMsg::Execute
+
+class ContextMsg size=0xc align=4  # Kernel/Message.hpp
+  0x00 base Message
+  0x08 m_context ExecutionContext *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+
+class ContextWakeupMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ContextWakeupMsg::~ContextWakeupMsg
+  vtable   3 ContextWakeupMsg::~ContextWakeupMsg
+  vtable   4 ContextWakeupMsg::GetMetaData
+  vtable   5 ContextWakeupMsg::Clone
+
+class Control size=0x40 dsize=0x3e align=4  # Gui/Control.hpp
+  0x00 base Component
+  0x1c m_bits <anonymous struct> size=0x4
+    0x1c:0:1 clear UINT
+    0x1c:1:1 maximized UINT
+    0x1c:2:1 focused UINT
+    0x1c:3:1 received_key_down UINT
+    0x1c:4:1 disabled UINT
+    0x1c:5:1 auto_clear_enabled UINT
+    0x1c:6:1 optimize_auto_clear UINT
+    0x1c:7:2 internal_redraw UINT
+    0x1d:1:2 frame_type UINT
+    0x1d:3:1 display_idx UINT
+    0x1d:4:1 auto_layout_enabled UINT
+  0x20 m_language_id UINT8
+  0x24 m_last_focused_control Control *
+  0x28 m_next Control *
+  0x2c m_first_control Control *
+  0x30 m_first_drawable_object DrawableObject *
+  0x34 m_repaint_rect Rect
+  0x3c m_navigation_guidance Control::NavigationGuidance
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Control::~Control
+  vtable   3 Control::~Control
+  vtable   4 Control::RouteMessage
+  vtable   5 Component::OnMessage
+  vtable   6 Control::SetParent
+  vtable   7 Control::IsInstanceOf
+  vtable   8 Component::GetDefaultWidth
+  vtable   9 Component::GetDefaultHeight
+  vtable  10 Control::Refresh
+  vtable  11 Control::Cleanup
+  vtable  12 Component::CreateModel
+  vtable  13 Control::OnMove
+  vtable  14 Control::OnResize
+  vtable  15 Control::OnThemeChanged
+  vtable  16 Control::OnLanguageChanged
+  vtable  17 Component::DestroyModel
+  vtable  18 Control::Maximize
+  vtable  19 Control::GetClientRect
+  vtable  20 Control::DrawLayer
+  vtable  21 Control::OnGetFocus
+  vtable  22 Control::OnLoseFocus
+  vtable  23 Control::OnPaint
+  vtable  24 Control::OnLayoutClient
+  vtable  25 Control::OnKeyDown
+  vtable  26 Control::OnKeyUp
+  vtable  27 Control::OnKeyAutoRepeat
+  vtable  28 Control::OnLongKeyPress
+  vtable  29 Control::OnTimeout
+  vtable  30 Control::OnFocusNextControl
+  vtable  31 Control::OnFocusPreviousControl
+  vtable  32 Control::GetFrameView
+  vtable  33 Control::OnInputMap
+  vtable  34 Control::OnConfirm
+  vtable  35 Control::OnCancel
+  vtable  36 Control::OnSoftkeyPressed
+  vtable  37 Control::OnSoftkeyReleased
+  vtable  38 Control::OnInputChar
+
+class Control::ComponentIterator size=0xc align=4  # Gui/Control.hpp
+  0x00 m_type Control::ComponentIterator::Type
+  0x01 m_iterate_controls BOOLEAN
+  0x04 m_control const Control &
+  0x08 m_comp Component *
+
+class Control::NavigationGuidance size=0x2 align=2  # Gui/Control.hpp
+  0x00 m_value UINT16
+
+class ControlMsg size=0xc align=4  # Kernel/Message.hpp
+  0x00 base Message
+  0x08 m_control Control *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+
+class DataPack size=0x8 align=4  # Gui/DataPack.hpp
+  0x00 _vptr.DataPack int (**)(...)
+  0x04 m_data const DataPackHeaderData *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 DataPack::~DataPack
+  vtable   3 DataPack::~DataPack
+
+class Date size=0x4 align=2  # Auxiliary/Date.hpp
+  0x00 m_day UINT8
+  0x01 m_month UINT8
+  0x02 m_year UINT16
+
+class Date::Persist size=0x4 align=2  # Auxiliary/Date.hpp
+  0x00 m_day UINT8
+  0x01 m_month UINT8
+  0x02 m_year UINT16
+
+class DeviceContext size=0x38 align=4  # Gui/DeviceContext.hpp
+  0x00 _vptr.DeviceContext int (**)(...)
+  0x04 m_alpha_blend_mode DeviceContext::AlphaBlendingMode
+  0x05 m_updating UINT8
+  0x06 m_masked BOOLEAN
+  0x08 m_abs_x XYDIM
+  0x0a m_abs_y XYDIM
+  0x0c m_width XYDIM
+  0x0e m_height XYDIM
+  0x10 m_display VirtualDisplay *
+  0x14 m_pen Pen
+  0x19 m_brush Brush
+  0x20 m_text_format TextFormat
+  0x28 m_clip_rect Rect
+  0x30 m_control Control *
+  0x34 m_current_control Control *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 DeviceContext::~DeviceContext
+  vtable   3 DeviceContext::~DeviceContext
+  vtable   4 DeviceContext::SetAbsX
+  vtable   5 DeviceContext::SetAbsY
+  vtable   6 DeviceContext::SetWidth
+  vtable   7 DeviceContext::SetHeight
+  vtable   8 DeviceContext::AdjustBoundingRect
+
+class DeviceContext::ClipStack size=0x14 align=4  # Gui/DeviceContext.hpp
+  0x00 prev_clip_rect Rect
+  0x08 cfc_rect Rect
+  0x10 prev_control Control *
+
+class DeviceContext::StylePainter size=0x14 align=4  # Gui/DeviceContext.hpp
+  0x00 m_dest_dc DeviceContext *
+  0x04 m_bitmap Bitmap *
+  0x08 m_bitmap_dc BitmapDc *
+  0x0c m_bounds Rect
+
+class DeviceContext::TextLine size=0xc align=4  # Gui/DeviceContext.hpp
+  0x00 index INT
+  0x04 count INT
+  0x08 x INT
+
+class DeviceManager size=0xc align=4  # Devices/DeviceManager.hpp
+  0x00 m_first AbstractDevice *
+  0x04 m_sem Semaphore
+
+class DeviceManager::Iterator size=0x4 align=4  # Devices/DeviceManager.hpp
+  0x00 m_device AbstractDevice *
+
+class Dispatcher size=0x4 align=4  # Kernel/Dispatcher.hpp
+  0x00 _vptr.Dispatcher int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 Dispatcher::RouteMessage
+  vtable   5 __cxa_pure_virtual
+
+class DispatcherAction size=0x10 align=4  # Kernel/DispatcherAction.hpp
+  0x00 base Linkable<DispatcherAction>
+  0x08 m_dispatcher const Dispatcher &
+  0x0c m_action Action *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 DispatcherAction::~DispatcherAction
+  vtable   3 DispatcherAction::~DispatcherAction
+
+class DrawableObject size=0x24 align=4  # Gui/DrawableObject.hpp
+  0x00 base Component
+  0x1c m_parent_area DrawableObject::ParentArea
+  0x20 m_next DrawableObject *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 DrawableObject::~DrawableObject
+  vtable   3 DrawableObject::~DrawableObject
+  vtable   4 Dispatcher::RouteMessage
+  vtable   5 DrawableObject::OnMessage
+  vtable   6 DrawableObject::SetParent
+  vtable   7 DrawableObject::IsInstanceOf
+  vtable   8 Component::GetDefaultWidth
+  vtable   9 Component::GetDefaultHeight
+  vtable  10 Component::Refresh
+  vtable  11 Component::Cleanup
+  vtable  12 Component::CreateModel
+  vtable  13 DrawableObject::OnMove
+  vtable  14 DrawableObject::OnResize
+  vtable  15 DrawableObject::OnThemeChanged
+  vtable  16 DrawableObject::OnLanguageChanged
+  vtable  17 Component::DestroyModel
+  vtable  18 DrawableObject::AdjustThemeDependencies
+  vtable  19 DrawableObject::AdjustStrings
+
+class DrawableObjectView size=0x8 align=4  # Gui/DrawableObject.hpp
+  0x00 base View
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 View::Update
+
+class ExecutionContext size=0x8 align=4  # Kernel/ExecutionContext.hpp
+  0x00 _vptr.ExecutionContext int (**)(...)
+  0x04 m_first_disp UserDispatcher *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 ExecutionContext::GetGuid
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+  vtable   8 __cxa_pure_virtual
+  vtable   9 __cxa_pure_virtual
+  vtable  10 __cxa_pure_virtual
+  vtable  11 __cxa_pure_virtual
+  vtable  12 __cxa_pure_virtual
+
+class ExternalTimeoutMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x08 m_timer Timer *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ExternalTimeoutMsg::~ExternalTimeoutMsg
+  vtable   3 ExternalTimeoutMsg::~ExternalTimeoutMsg
+  vtable   4 ExternalTimeoutMsg::GetMetaData
+  vtable   5 ExternalTimeoutMsg::Clone
+
+class File size=0xc align=4  # Afs/Rfs/File.hpp
+  0x00 _vptr.File int (**)(...)
+  0x04 m_path Path
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+  vtable   8 __cxa_pure_virtual
+  vtable   9 __cxa_pure_virtual
+  vtable  10 __cxa_pure_virtual
+  vtable  11 File::Resize
+  vtable  12 __cxa_pure_virtual
+  vtable  13 File::Move
+  vtable  14 File::Copy
+  vtable  15 File::Split
+  vtable  16 __cxa_pure_virtual
+  vtable  17 __cxa_pure_virtual
+  vtable  18 __cxa_pure_virtual
+  vtable  19 __cxa_pure_virtual
+  vtable  20 __cxa_pure_virtual
+  vtable  21 __cxa_pure_virtual
+  vtable  22 __cxa_pure_virtual
+  vtable  23 __cxa_pure_virtual
+  vtable  24 File::GetAttributes
+  vtable  25 __cxa_pure_virtual
+  vtable  26 __cxa_pure_virtual
+  vtable  27 File::GetAccessDate
+  vtable  28 __cxa_pure_virtual
+  vtable  29 File::SetNativeProperty
+  vtable  30 File::GetNativeProperty
+  vtable  31 __cxa_pure_virtual
+  vtable  32 __cxa_pure_virtual
+  vtable  33 __cxa_pure_virtual
+  vtable  34 __cxa_pure_virtual
+  vtable  35 __cxa_pure_virtual
+  vtable  36 __cxa_pure_virtual
+  vtable  37 __cxa_pure_virtual
+  vtable  38 __cxa_pure_virtual
+  vtable  39 __cxa_pure_virtual
+
+class File::Attributes size=0x2c dsize=0x2a align=4  # Afs/Rfs/File.hpp
+  0x00 m_defined BitVector<11>
+  0x04 m_bool_attribs BitVector<4>
+  0x08 m_size UINT32
+  0x0c m_creation_date Date
+  0x10 m_creation_time Time
+  0x16 m_modification_date Date
+  0x1a m_modification_time Time
+  0x20 m_access_date Date
+  0x24 m_access_time Time
+
+class File::FileState size=0x14 dsize=0x11 align=4  # Afs/Rfs/File.hpp
+  0x00 m_open_mode File::OpenMode
+  0x01 m_temporary BOOLEAN
+  0x04 m_cur_file_pos UINT32
+  0x08 m_chunk_size UINT8
+  0x09 m_send_progress_messages BOOLEAN
+  0x0c m_chunk_operator FileChunkOperator *
+  0x10 m_last_error File::Error
+
+class FilePack size=0xc align=4  # Gui/FilePack.hpp
+  0x00 base DataPack
+  0x08 m_cust_file_data CustFileData *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 FilePack::~FilePack
+  vtable   3 FilePack::~FilePack
+
+class FlipMsg size=0x8 dsize=0x7 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_flip_open BOOLEAN
+  vtable   0 0
+  vtable   1 0
+  vtable   2 FlipMsg::~FlipMsg
+  vtable   3 FlipMsg::~FlipMsg
+  vtable   4 FlipMsg::GetMetaData
+  vtable   5 FlipMsg::Clone
+
+class FocusObtainer size=0x8 align=4  # Kernel/System.hpp
+  0x00 base SemObtainer
+
+class Font size=0x4 align=4  # Gui/Font.hpp
+  0x00 _vptr.Font int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+  vtable   8 __cxa_pure_virtual
+  vtable   9 __cxa_pure_virtual
+
+class FontEntry size=0x14 align=4  # Gui/FontEntry.hpp
+  0x00 base Font
+  0x04 m_data const FontData *
+  0x08 m_glyphs const GlyphData *
+  0x0c m_invalid_glyph Glyph
+  vtable   0 0
+  vtable   1 0
+  vtable   2 FontEntry::~FontEntry
+  vtable   3 FontEntry::~FontEntry
+  vtable   4 FontEntry::GetName
+  vtable   5 FontEntry::GetGlyph
+  vtable   6 FontEntry::GetHeight
+  vtable   7 FontEntry::GetBaseline
+  vtable   8 FontEntry::GetGapToNextChar
+  vtable   9 FontEntry::SupportsTextAttr
+
+class FontPack size=0x10 align=4  # Gui/FontPack.hpp
+  0x00 base DataPack
+  0x08 m_font_pack_data FontPackData *
+  0x0c m_fonts FontEntry **
+  vtable   0 0
+  vtable   1 0
+  vtable   2 FontPack::~FontPack
+  vtable   3 FontPack::~FontPack
+
+class FontRes size=0x24 align=4  # Gui/Font.hpp
+  0x00 height XYDIM
+  0x02 baseline XYDIM
+  0x04 gap_to_next_char XYDIM
+  0x08 normal_glyph_index_tab const GlyphIndexTab *
+  0x0c italic_glyph_index_tab const GlyphIndexTab *
+  0x10 bold_glyph_index_tab const GlyphIndexTab *
+  0x14 italic_bold_glyph_index_tab const GlyphIndexTab *
+  0x18 name const WCHAR *
+  0x1c invalid_glyph Glyph
+
+class GetFocusMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ControlMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 GetFocusMsg::~GetFocusMsg
+  vtable   3 GetFocusMsg::~GetFocusMsg
+  vtable   4 GetFocusMsg::GetMetaData
+  vtable   5 GetFocusMsg::Clone
+
+class Glyph size=0x8 align=4  # Gui/Font.hpp
+  0x00 m_width INT
+  0x04 m_data const UINT8 *
+
+class GlyphHeader size=0x4 align=2  # Gui/Font.hpp
+  0x00 m_offset UINT16
+  0x02 m_low_byte UINT8
+  0x03 m_width UINT8
+
+class GlyphIndexTab size=0x500 align=4  # Gui/Font.hpp
+  0x00 m_glyph_count UINT8[256]
+  0x100 m_glyph_tab const GlyphHeader *[256]
+
+class GuiObjectFactory size=0x1 dsize=0x0 align=1  # stub/Config/GuiObjectFactory.hpp
+
+class IconSet size=0x10 align=4  # Gui/IconSet.hpp
+  0x00 m_default_icon ImageObtainer
+  0x0c m_icon_vec Vector<IconSet::IconElem> *
+
+class IconSet::IconElem size=0x10 align=4  # Gui/IconSet.hpp
+  0x00 state IconState
+  0x04 icon ImageObtainer
+
+class IconState size=0x1 align=1  # Gui/IconState.hpp
+  0x00 m_state UINT8
+
+class ImageBox size=0x60 align=4  # Gui/ImageBox.hpp
+  0x00 base DrawableObject
+  0x24 m_bits <anonymous struct> size=0x4
+    0x24:0:1 buffering_enabled UINT
+    0x24:1:1 buffer_available UINT
+    0x24:2:1 finished_decoding UINT
+    0x24:3:1 is_decoding UINT
+    0x24:4:1 bounds_set_by_props UINT
+    0x24:5:1 cleanup_buffer UINT
+    0x24:6:1 play_only_once UINT
+    0x24:7:2 state UINT
+    0x25:1:1 registered_dec_msg UINT
+    0x25:2:1 show_preview UINT
+    0x25:3:1 rotated UINT
+    0x25:4:1 currently_rotating UINT
+  0x28 m_bmp_buffer Bitmap **
+  0x2c m_frame INT
+  0x30 m_frame_count INT
+  0x34 m_overall_progress UINT8
+  0x35 m_decoded_frame UINT8
+  0x36 m_repeat_idx UINT8
+  0x37 m_transformation DeviceContext::TransformationMode
+  0x38 m_obtainer ImageObtainer
+  0x44 m_anim_timer TriggerTimer<ImageBox>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ImageBox::~ImageBox
+  vtable   3 ImageBox::~ImageBox
+  vtable   4 Dispatcher::RouteMessage
+  vtable   5 ImageBox::OnMessage
+  vtable   6 DrawableObject::SetParent
+  vtable   7 ImageBox::IsInstanceOf
+  vtable   8 ImageBox::GetDefaultWidth
+  vtable   9 ImageBox::GetDefaultHeight
+  vtable  10 ImageBox::Refresh
+  vtable  11 ImageBox::Cleanup
+  vtable  12 Component::CreateModel
+  vtable  13 ImageBox::OnMove
+  vtable  14 ImageBox::OnResize
+  vtable  15 DrawableObject::OnThemeChanged
+  vtable  16 DrawableObject::OnLanguageChanged
+  vtable  17 Component::DestroyModel
+  vtable  18 DrawableObject::AdjustThemeDependencies
+  vtable  19 DrawableObject::AdjustStrings
+
+class ImageBoxView size=0x8 align=4  # Gui/ImageBox.hpp
+  0x00 base DrawableObjectView
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ImageBoxView::~ImageBoxView
+  vtable   3 ImageBoxView::~ImageBoxView
+  vtable   4 ImageBoxView::Draw
+  vtable   5 View::Update
+
+class ImageObtainer size=0xc align=4  # Gui/ImageObtainer.hpp
+  0x00 base ObjectObtainer
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ImageObtainer::~ImageObtainer
+  vtable   3 ImageObtainer::~ImageObtainer
+
+class InputCharMsg size=0x8 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_character WCHAR
+  vtable   0 0
+  vtable   1 0
+  vtable   2 InputCharMsg::~InputCharMsg
+  vtable   3 InputCharMsg::~InputCharMsg
+  vtable   4 InputCharMsg::GetMetaData
+  vtable   5 InputCharMsg::Clone
+
+class InternalTracer size=0x1 dsize=0x0 align=1  # Kernel/Os/InternalTracer.hpp
+
+class InternalTracer::AttachData size=0x34 align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 app const void *
+  0x04 container const void *
+  0x08 appId UINT8
+  0x0a appName WCHAR[20]
+
+class InternalTracer::DataTraceHeader size=0x10 align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 h InternalTracer::TraceHeader
+  0x0c traceHelperAdr const void *
+
+class InternalTracer::DelData size=0x8 align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 adr1 const void *
+  0x04 ptr const void *
+
+class InternalTracer::DetachData size=0x8 align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 app const void *
+  0x04 appId UINT8
+
+class InternalTracer::NewData size=0xc align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 adr1 const void *
+  0x04 ptr const void *
+  0x08 size UINT16
+
+class InternalTracer::TestStateData size=0x10 align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 h InternalTracer::TraceHeader
+  0x0c testID UINT16
+
+class InternalTracer::TraceHeader size=0xc align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 id UINT16
+  0x02 nestedLevel UINT8
+  0x03 appId UINT8
+  0x04 ts InternalTracer::TsStruct
+  0x08 codeAdr const void *
+
+class InternalTracer::TraceMessageData size=0x10 align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 h InternalTracer::TraceHeader
+  0x0c message_id UINT16
+
+class InternalTracer::TsStruct size=0x4 align=4  # Kernel/Os/InternalTracer.hpp
+  0x00 ts UINT32
+
+class Item size=0x20 align=4  # Gui/Item.hpp
+  0x00 _vptr.Item int (**)(...)
+  0x04 m_bits <anonymous struct> size=0x4
+    0x04:0:1 enabled UINT
+    0x04:1:1 is_separator UINT
+    0x04:2:1 sync_mode_enabled UINT
+    0x04:3:1 block_notification UINT
+    0x04:4:1 retranslate_enabled UINT
+    0x04:5:8 language_id UINT
+    0x05:5:1 marked UINT
+  0x08 m_dispatcher Dispatcher *
+  0x0c m_text WString
+  0x10 m_icon_set IconSet
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Item::~Item
+  vtable   3 Item::~Item
+  vtable   4 Item::SetText
+  vtable   5 Item::GetText
+  vtable   6 Item::SetIcon
+  vtable   7 Item::GetIcon
+  vtable   8 Item::SetEnabled
+  vtable   9 Item::IsEnabled
+  vtable  10 Item::SetDispatcher
+  vtable  11 Item::IsInstanceOf
+  vtable  12 Item::IsEqual
+  vtable  13 Item::OnLanguageChanged
+
+class ItemPropertiesChangedMsg size=0x10 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x08 m_item Item *
+  0x0c m_property_id INT
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ItemPropertiesChangedMsg::~ItemPropertiesChangedMsg
+  vtable   3 ItemPropertiesChangedMsg::~ItemPropertiesChangedMsg
+  vtable   4 ItemPropertiesChangedMsg::GetMetaData
+  vtable   5 ItemPropertiesChangedMsg::Clone
+
+class JmpBuf size=0x2c align=4  # Kernel/Os/Nuc32/Scheduler.hpp
+  0x00 jb_std jmp_buf
+  0x00 jb _JUMP_BUFFER
+
+class KeyAutoRepeatMsg size=0x8 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_key_code KeyCode
+  vtable   0 0
+  vtable   1 0
+  vtable   2 KeyAutoRepeatMsg::~KeyAutoRepeatMsg
+  vtable   3 KeyAutoRepeatMsg::~KeyAutoRepeatMsg
+  vtable   4 KeyAutoRepeatMsg::GetMetaData
+  vtable   5 KeyAutoRepeatMsg::Clone
+
+class KeyDownMsg size=0x8 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_key_code KeyCode
+  vtable   0 0
+  vtable   1 0
+  vtable   2 KeyDownMsg::~KeyDownMsg
+  vtable   3 KeyDownMsg::~KeyDownMsg
+  vtable   4 KeyDownMsg::GetMetaData
+  vtable   5 KeyDownMsg::Clone
+
+class KeyUpMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_key_code KeyCode
+  0x08 m_duration UINT32
+  vtable   0 0
+  vtable   1 0
+  vtable   2 KeyUpMsg::~KeyUpMsg
+  vtable   3 KeyUpMsg::~KeyUpMsg
+  vtable   4 KeyUpMsg::GetMetaData
+  vtable   5 KeyUpMsg::Clone
+
+class Keyboard size=0xc align=4  # Devices/SGold/Keyboard.hpp
+  0x00 base AbstractDevice
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Keyboard::~Keyboard
+  vtable   3 Keyboard::~Keyboard
+  vtable   4 Keyboard::GetName
+  vtable   5 Keyboard::OnStart
+  vtable   6 AbstractDevice::OnStop
+
+class Keyboard::BitStruct size=0x4 align=4  # Devices/SGold/Keyboard.hpp
+  0x00:0:1 locked UINT
+  0x00:1:1 multi_key_mode UINT
+  0x00:2:1 illumination_status UINT
+  0x00:3:2 illumination_mode UINT
+
+class LanguageChangedMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 LanguageChangedMsg::~LanguageChangedMsg
+  vtable   3 LanguageChangedMsg::~LanguageChangedMsg
+  vtable   4 LanguageChangedMsg::GetMetaData
+  vtable   5 LanguageChangedMsg::Clone
+
+class LanguageManager size=0x1 dsize=0x0 align=1  # Gui/LanguageManager.hpp
+
+class Linkable<AbstractAppContext> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<AbstractAppContext>::~Linkable
+  vtable   3 Linkable<AbstractAppContext>::~Linkable
+
+class Linkable<Application> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<Application>::~Linkable
+  vtable   3 Linkable<Application>::~Linkable
+
+class Linkable<DispatcherAction> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<DispatcherAction>::~Linkable
+  vtable   3 Linkable<DispatcherAction>::~Linkable
+
+class Linkable<ObexHeader> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<ObexHeader>::~Linkable
+  vtable   3 Linkable<ObexHeader>::~Linkable
+
+class Linkable<ObexServerInfo> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<ObexServerInfo>::~Linkable
+  vtable   3 Linkable<ObexServerInfo>::~Linkable
+
+class Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > > size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > >::~Linkable
+  vtable   3 Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > >::~Linkable
+
+class Linkable<Timer> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<Timer>::~Linkable
+  vtable   3 Linkable<Timer>::~Linkable
+
+class LinkableBase size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 _vptr.LinkableBase int (**)(...)
+  0x04 m_next LinkableBase *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 LinkableBase::~LinkableBase
+  vtable   3 LinkableBase::~LinkableBase
+
+class LinkedList<AbstractAppContext> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
+class LinkedList<ObexHeader> size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
+class LinkedListBase size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 m_anchor LinkableBase *
+
+class LockedKeyDownMsg size=0x8 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_key_code KeyCode
+  vtable   0 0
+  vtable   1 0
+  vtable   2 LockedKeyDownMsg::~LockedKeyDownMsg
+  vtable   3 LockedKeyDownMsg::~LockedKeyDownMsg
+  vtable   4 LockedKeyDownMsg::GetMetaData
+  vtable   5 LockedKeyDownMsg::Clone
+
+class LockedKeyMsg size=0xc dsize=0xa align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_flag Keyboard::Flag
+  0x08 m_key_code KeyCode
+  vtable   0 0
+  vtable   1 0
+  vtable   2 LockedKeyMsg::~LockedKeyMsg
+  vtable   3 LockedKeyMsg::~LockedKeyMsg
+  vtable   4 LockedKeyMsg::GetMetaData
+  vtable   5 LockedKeyMsg::Clone
+
+class LongKeyPressMsg size=0x8 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_key_code KeyCode
+  vtable   0 0
+  vtable   1 0
+  vtable   2 LongKeyPressMsg::~LongKeyPressMsg
+  vtable   3 LongKeyPressMsg::~LongKeyPressMsg
+  vtable   4 LongKeyPressMsg::GetMetaData
+  vtable   5 LongKeyPressMsg::Clone
+
+class LoseFocusMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ControlMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 LoseFocusMsg::~LoseFocusMsg
+  vtable   3 LoseFocusMsg::~LoseFocusMsg
+  vtable   4 LoseFocusMsg::GetMetaData
+  vtable   5 LoseFocusMsg::Clone
+
+class Message size=0x8 dsize=0x6 align=4  # Kernel/Message.hpp
+  0x00 _vptr.Message int (**)(...)
+  0x04:0:1 m_focus_transfer UINT
+  0x04:1:15 m_refcount INT
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+
+class MessageMapContainer<ObexEventHandler> size=0xc align=4  # Kernel/MessageMap.hpp
+  0x00 base AbstractMessageMapContainer
+  0x04 m_dispatcher ObexEventHandler *
+  0x08 m_msg_map const MessageMap<ObexEventHandler> *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 MessageMapContainer<ObexEventHandler>::Register
+  vtable   3 MessageMapContainer<ObexEventHandler>::Unregister
+  vtable   4 MessageMapContainer<ObexEventHandler>::Execute
+  vtable   5 MessageMapContainer<ObexEventHandler>::Init
+
+class MessageMapDispatcher size=0xc align=4  # Kernel/MessageMapDispatcher.hpp
+  0x00 base UserDispatcher
+  0x08 m_msg_map_container const AbstractMessageMapContainer *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 MessageMapDispatcher::~MessageMapDispatcher
+  vtable   3 MessageMapDispatcher::~MessageMapDispatcher
+  vtable   4 Dispatcher::RouteMessage
+  vtable   5 MessageMapDispatcher::OnMessage
+  vtable   6 MessageMapDispatcher::RegisterMessages
+  vtable   7 MessageMapDispatcher::UnregisterMessages
+
+class MessageRouter size=0x1 dsize=0x0 align=1  # Kernel/MessageRouter.hpp
+
+class MsgMetaData size=0x6 align=2  # Kernel/MsgCategory.hpp
+  0x00 msg_id MsgId
+  0x02 msg_class MsgCategory
+  0x04 msg_origin MsgOrigin
+
+class Mutex size=0x14 align=4  # Kernel/Os/Mutex.hpp
+  0x00 base NonCloneable
+  0x04 m_count INT
+  0x08 m_sem Semaphore
+  0x10 m_thread_id ThreadId
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Mutex::~Mutex
+  vtable   3 Mutex::~Mutex
+
+class NiSharedPtr<ObexServerPort> size=0x4 align=4  # Auxiliary/NiSharedPtr.hpp
+  0x00 m_itemRef NiSharedPtr<ObexServerPort>::ItemRef *
+
+class NiSharedPtr<ObexServerPort>::ItemRef size=0x8 align=4  # Auxiliary/NiSharedPtr.hpp
+  0x00 m_ptr ObexServerPort *
+  0x04 m_count UINT
+
+class NiSharedPtr<StorageDevice> size=0x4 align=4  # Auxiliary/NiSharedPtr.hpp
+  0x00 m_itemRef NiSharedPtr<StorageDevice>::ItemRef *
+
+class NoMessage size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 NoMessage::~NoMessage
+  vtable   3 NoMessage::~NoMessage
+  vtable   4 NoMessage::GetMetaData
+  vtable   5 NoMessage::Clone
+
+class NonCloneable size=0x4 align=4  # Auxiliary/NonCloneable.hpp
+  0x00 _vptr.NonCloneable int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 NonCloneable::~NonCloneable
+  vtable   3 NonCloneable::~NonCloneable
+
+class ObexBuffer size=0x10 dsize=0xd align=4  # Obex/ObexBuffer.hpp
+  0x00 m_data_ptr ObexBuffer::DataPtr
+  0x04 m_capacity ObexBuffer::Size
+  0x08 m_data_size ObexBuffer::Size
+  0x0c m_auto_free BOOLEAN
+
+class ObexBuffer::Factory size=0x4 align=4  # Obex/ObexBuffer.hpp
+  0x00 base NonCloneable
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+
+class ObexBuffer::Reader size=0x8 align=4  # Obex/ObexBuffer.hpp
+  0x00 m_buffer ObexBuffer &
+  0x04 m_offset ObexBuffer::Size
+
+class ObexBuffer::Writer size=0x4 align=4  # Obex/ObexBuffer.hpp
+  0x00 m_buffer ObexBuffer &
+
+class ObexDataServer size=0xa8 dsize=0xa6 align=4  # Obex/ObexDataServer.hpp
+  0x00 base ObexServer
+  0x74 m_buffer ObexBuffer
+  0x84 m_request ObexObject
+  0x88 m_response ObexObject
+  0x8c m_data_snk_ptr DataSink *
+  0x90 m_data_src_ptr BinData *
+  0x94 m_op_state_ptr const ObexDataServer::OperState *
+  0x98 m_data_progress UINT32
+  0x9c m_data_size UINT32
+  0xa0 m_frag_size UINT
+  0xa4 m_is_event_pending BOOLEAN
+  0xa5 m_is_event_handled BOOLEAN
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObexDataServer::~ObexDataServer
+  vtable   3 ObexDataServer::~ObexDataServer
+  vtable   4 ObexServerDispatcher::IsValidContext
+  vtable   5 ObexServerDispatcher::OnObexMsg
+  vtable   6 ObexServerDispatcher::OnObexAddrMsg
+  vtable   7 ObexServerDispatcher::OnObexTransportMsg
+  vtable   8 ObexDataServer::Init
+  vtable   9 ObexServerDispatcher::Open
+  vtable  10 ObexServerDispatcher::Close
+  vtable  11 ObexServerDispatcher::HangUp
+  vtable  12 ObexServerDispatcher::OnBind
+  vtable  13 ObexServerDispatcher::OnRelease
+  vtable  14 ObexServerDispatcher::OnClose
+  vtable  15 ObexServer::OnChannelsMatch
+  vtable  16 ObexServer::OpenAction
+  vtable  17 ObexDataServer::CloseAction
+  vtable  18 ObexDataServer::OnConnect
+  vtable  19 ObexDataServer::OnDisconnect
+  vtable  20 ObexDataServer::OnPut
+  vtable  21 ObexDataServer::OnGet
+  vtable  22 ObexDataServer::OnAbort
+  vtable  23 ObexDataServer::OnSetPath
+  vtable  24 ObexDataServer::OnComplete
+  vtable  25 ObexDataServer::OnDataProcessed
+  vtable  26 ObexServer::OnDisconnected
+  vtable  27 ObexServer::IsRequestForMe
+  vtable  28 ObexServer::OnBeginOperation
+  vtable  29 ObexServer::GetDefaultServerId
+  vtable  30 ObexDataServer::OnConnect
+  vtable  31 ObexDataServer::OnDisconnect
+  vtable  32 ObexDataServer::OnPutIncoming
+  vtable  33 ObexDataServer::OnGetIncoming
+  vtable  34 ObexDataServer::OnPutHeaders
+  vtable  35 ObexDataServer::OnGetHeaders
+  vtable  36 ObexDataServer::OnSetPath
+  vtable  37 ObexDataServer::OnAbort
+  vtable  38 ObexDataServer::OnDelete
+  vtable  39 ObexDataServer::OnDataAvailable
+  vtable  40 ObexDataServer::OnDataComplete
+  vtable  41 ObexDataServer::OnDataRequested
+  vtable  42 ObexDataServer::OnPutComplete
+  vtable  43 ObexDataServer::OnGetComplete
+
+class ObexDispatcher size=0x24 dsize=0x21 align=4  # Obex/ObexDispatcher.hpp
+  0x00 base MessageMapDispatcher
+  0x0c m_msg_map_container ObexDispatcher::ObexMsgMapContainer
+  0x18 m_ctx_ptr ExecutionContext *
+  0x1c m_handler_ptr ObexEventHandler *
+  0x20 c_type_id const ObexProtocolId
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObexDispatcher::~ObexDispatcher
+  vtable   3 ObexDispatcher::~ObexDispatcher
+  vtable   4 Dispatcher::RouteMessage
+  vtable   5 MessageMapDispatcher::OnMessage
+  vtable   6 MessageMapDispatcher::RegisterMessages
+  vtable   7 MessageMapDispatcher::UnregisterMessages
+  vtable   8 ObexDispatcher::Init
+
+class ObexEventHandler size=0x4 align=4  # Obex/ObexDispatcher.hpp
+  0x00 _vptr.ObexEventHandler int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+
+class ObexHeader size=0x10 align=4  # Obex/ObexHeader.hpp
+  0x00 base Linkable<ObexHeader>
+  0x08 m_hi UINT8
+  0x0c m_hv ObexHeader::HeaderVariant
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObexHeader::~ObexHeader
+  vtable   3 ObexHeader::~ObexHeader
+
+class ObexHeader::HeaderVariant size=0x4 align=4  # Obex/ObexHeader.hpp
+  0x00 unicode_ptr WString *
+  0x00 byteseq_ptr ByteBuffer *
+  0x00 byte_value UINT8
+  0x00 long_value UINT32
+
+class ObexHeaderList size=0x4 align=4  # Obex/ObexHeaderList.hpp
+  0x00 base LinkedList<ObexHeader>
+
+class ObexHeaderList::ConstIterator size=0x4 align=4  # Obex/ObexHeaderList.hpp
+  0x00 m_ptr const ObexHeader *
+
+class ObexObject size=0x4 align=4  # Obex/ObexObject.hpp
+  0x00 m_data_ptr ObexObjectData *
+
+class ObexOperationId size=0x2 align=2  # Obex/ObexOperationId.hpp
+  0x00 m_seq_nr UINT16
+
+class ObexResult size=0x1 align=1  # Obex/ObexResult.hpp
+  0x00 m_code ObexResult::ErrorCode
+
+class ObexServer size=0x74 dsize=0x72 align=4  # Obex/ObexServer.hpp
+  0x00 base ObexServerDispatcher
+  0x40 m_server_info ObexServer::ServerInfo
+  0x60 m_abort_request ObexObject
+  0x64 m_connection_id UINT32
+  0x68 m_data_progress UINT32
+  0x6c m_active_oper_id ObexOperationId
+  0x6e m_active_oper_type ObexServer::Operation
+  0x6f m_connected BOOLEAN
+  0x70 m_final_response BOOLEAN
+  0x71 m_oper_state ObexServer::OperState
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObexServer::~ObexServer
+  vtable   3 ObexServer::~ObexServer
+  vtable   4 ObexServerDispatcher::IsValidContext
+  vtable   5 ObexServerDispatcher::OnObexMsg
+  vtable   6 ObexServerDispatcher::OnObexAddrMsg
+  vtable   7 ObexServerDispatcher::OnObexTransportMsg
+  vtable   8 ObexServer::Init
+  vtable   9 ObexServerDispatcher::Open
+  vtable  10 ObexServerDispatcher::Close
+  vtable  11 ObexServerDispatcher::HangUp
+  vtable  12 ObexServerDispatcher::OnBind
+  vtable  13 ObexServerDispatcher::OnRelease
+  vtable  14 ObexServerDispatcher::OnClose
+  vtable  15 ObexServer::OnChannelsMatch
+  vtable  16 ObexServer::OpenAction
+  vtable  17 ObexServer::CloseAction
+  vtable  18 ObexServer::OnConnect
+  vtable  19 ObexServer::OnDisconnect
+  vtable  20 ObexServer::OnPut
+  vtable  21 ObexServer::OnGet
+  vtable  22 ObexServer::OnAbort
+  vtable  23 ObexServer::OnSetPath
+  vtable  24 ObexServer::OnComplete
+  vtable  25 ObexServer::OnDataProcessed
+  vtable  26 ObexServer::OnDisconnected
+  vtable  27 ObexServer::IsRequestForMe
+  vtable  28 ObexServer::OnBeginOperation
+  vtable  29 ObexServer::GetDefaultServerId
+
+class ObexServer::ServerInfo size=0x20 align=4  # Obex/ObexServer.hpp
+  0x00 base ObexServerInfo
+  0x0c m_server ObexServer &
+  0x10 m_target ByteBuffer
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObexServer::ServerInfo::~ServerInfo
+  vtable   3 ObexServer::ServerInfo::~ServerInfo
+  vtable   4 ObexServer::ServerInfo::Accept
+
+class ObexServerDispatcher size=0x40 align=4  # Obex/ObexServerDispatcher.hpp
+  0x00 base ObexEventHandler
+  0x04 m_server_state BitField8
+  0x05 m_server_flags UINT8
+  0x06 m_server_excl_set ObexTransportSet
+  0x07 m_server_port_cnt UINT8
+  0x08 m_dispatcher ObexDispatcher
+  0x2c m_obex_url_str String
+  0x30 m_active_port_ptr ObexServerDispatcher::ServerPortPtr
+  0x34 m_server_port_tab ObexServerDispatcher::ServerPortPtr[3]
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 ObexServerDispatcher::IsValidContext
+  vtable   5 ObexServerDispatcher::OnObexMsg
+  vtable   6 ObexServerDispatcher::OnObexAddrMsg
+  vtable   7 ObexServerDispatcher::OnObexTransportMsg
+  vtable   8 ObexServerDispatcher::Init
+  vtable   9 ObexServerDispatcher::Open
+  vtable  10 ObexServerDispatcher::Close
+  vtable  11 ObexServerDispatcher::HangUp
+  vtable  12 ObexServerDispatcher::OnBind
+  vtable  13 ObexServerDispatcher::OnRelease
+  vtable  14 ObexServerDispatcher::OnClose
+  vtable  15 __cxa_pure_virtual
+  vtable  16 ObexServerDispatcher::OpenAction
+  vtable  17 ObexServerDispatcher::CloseAction
+
+class ObexServerInfo size=0xc dsize=0x9 align=4  # Obex/ObexServerInfo.hpp
+  0x00 base Linkable<ObexServerInfo>
+  0x08 m_server_id ObexServerId
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+
+class ObexTransportSet size=0x1 align=1  # Obex/ObexTransportSet.hpp
+  0x00 m_bitset BitField8
+
+class ObexTransportSet::Iterator size=0x8 dsize=0x5 align=4  # Obex/ObexTransportSet.hpp
+  0x00 m_ptr ObexTransportSet *
+  0x04 m_pos ObexTransportId
+
+class ObjectObtainer size=0xc align=4  # Auxiliary/ObjectObtainer.hpp
+  0x00 _vptr.ObjectObtainer int (**)(...)
+  0x04 m_disposable BOOLEAN
+  0x05 m_object_hint UINT8
+  0x08 m_object ObtainableObject *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObjectObtainer::~ObjectObtainer
+  vtable   3 ObjectObtainer::~ObjectObtainer
+
+class ObtainableObject size=0x1c align=4  # Auxiliary/ObjectObtainer.hpp
+  0x00 _vptr.ObtainableObject int (**)(...)
+  0x04 m_obtain_count INT
+  0x08 m_mutex Mutex
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ObtainableObject::~ObtainableObject
+  vtable   3 ObtainableObject::~ObtainableObject
+
+class Os size=0x1 dsize=0x0 align=1  # Kernel/Os/OsClass.hpp
+
+class Path size=0x8 align=4  # Afs/Rfs/Path.hpp
+  0x00 m_storage_device_Id WString
+  0x04 m_pathname Pathname
+
+class Pathname size=0x4 align=4  # Afs/Rfs/Pathname.hpp
+  0x00 m_str_pathname WString
+
+class Pathname::Iterator size=0x8 align=4  # Afs/Rfs/Pathname.hpp
+  0x00 m_str_pathname const WString *
+  0x04 m_pos UINT
+
+class Pathname::ReverseIterator size=0x8 align=4  # Afs/Rfs/Pathname.hpp
+  0x00 m_str_pathname const WString *
+  0x04 m_pos UINT
+
+class Pen size=0x5 align=1  # Gui/Pen.hpp
+  0x00 m_style Pen::PenStyle
+  0x01 m_color Color
+
+class PenDownMsg size=0xc dsize=0xa align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_pos_x XYDIM
+  0x08 m_pos_y XYDIM
+  vtable   0 0
+  vtable   1 0
+  vtable   2 PenDownMsg::~PenDownMsg
+  vtable   3 PenDownMsg::~PenDownMsg
+  vtable   4 PenDownMsg::GetMetaData
+  vtable   5 PenDownMsg::Clone
+
+class PenUpMsg size=0xc dsize=0xa align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_pos_x XYDIM
+  0x08 m_pos_y XYDIM
+  vtable   0 0
+  vtable   1 0
+  vtable   2 PenUpMsg::~PenUpMsg
+  vtable   3 PenUpMsg::~PenUpMsg
+  vtable   4 PenUpMsg::GetMetaData
+  vtable   5 PenUpMsg::Clone
+
+class Point size=0x4 align=2  # Gui/Point.hpp
+  0x00 m_x XYDIM
+  0x02 m_y XYDIM
+
+class PowerOffMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 PowerOffMsg::~PowerOffMsg
+  vtable   3 PowerOffMsg::~PowerOffMsg
+  vtable   4 PowerOffMsg::GetMetaData
+  vtable   5 PowerOffMsg::Clone
+
+class PowerOnMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 PowerOnMsg::~PowerOnMsg
+  vtable   3 PowerOnMsg::~PowerOnMsg
+  vtable   4 PowerOnMsg::GetMetaData
+  vtable   5 PowerOnMsg::Clone
+
+class PowerWakeupMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 PowerWakeupMsg::~PowerWakeupMsg
+  vtable   3 PowerWakeupMsg::~PowerWakeupMsg
+  vtable   4 PowerWakeupMsg::GetMetaData
+  vtable   5 PowerWakeupMsg::Clone
+
+class Rect size=0x8 align=2  # Gui/Rect.hpp
+  0x00 m_left XYDIM
+  0x02 m_top XYDIM
+  0x04 m_right XYDIM
+  0x06 m_bottom XYDIM
+
+class ReferableObject size=0x8 align=4  # Auxiliary/ObjectReferrer.hpp
+  0x00 _vptr.ReferableObject int (**)(...)
+  0x04 m_refcount INT
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ReferableObject::~ReferableObject
+  vtable   3 ReferableObject::~ReferableObject
+  vtable   4 ReferableObject::RefCount
+  vtable   5 ReferableObject::AddRef
+  vtable   6 ReferableObject::Release
+  vtable   7 ReferableObject::OnZeroReferrers
+
+class RootFileSystem size=0x1 dsize=0x0 align=1  # Afs/Rfs/RootFileSystem.hpp
+
+class RtcAlarmReachedMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 RtcAlarmReachedMsg::~RtcAlarmReachedMsg
+  vtable   3 RtcAlarmReachedMsg::~RtcAlarmReachedMsg
+  vtable   4 RtcAlarmReachedMsg::GetMetaData
+  vtable   5 RtcAlarmReachedMsg::Clone
+
+class RtcDateChangedMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 RtcDateChangedMsg::~RtcDateChangedMsg
+  vtable   3 RtcDateChangedMsg::~RtcDateChangedMsg
+  vtable   4 RtcDateChangedMsg::GetMetaData
+  vtable   5 RtcDateChangedMsg::Clone
+
+class RtcTimeChangedMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 RtcTimeChangedMsg::~RtcTimeChangedMsg
+  vtable   3 RtcTimeChangedMsg::~RtcTimeChangedMsg
+  vtable   4 RtcTimeChangedMsg::GetMetaData
+  vtable   5 RtcTimeChangedMsg::Clone
+
+class Scheduler size=0x40 align=4  # Kernel/Os/Nuc32/Scheduler.hpp
+  0x00 base AbstractScheduler
+  0x14 m_jmpbuf JmpBuf
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Scheduler::~Scheduler
+  vtable   3 Scheduler::~Scheduler
+  vtable   4 Scheduler::CreateAppContext
+  vtable   5 Scheduler::StartUp
+  vtable   6 Scheduler::SendMsg
+  vtable   7 Scheduler::Reschedule
+  vtable   8 Scheduler::Wait
+  vtable   9 AbstractScheduler::ShutDown
+
+class SemObtainer size=0x8 align=4  # Kernel/Os/SemObtainer.hpp
+  0x00 m_obtained BOOLEAN
+  0x04 m_sem Semaphore *
+
+class Semaphore size=0x8 align=4  # Kernel/Os/Nuc32/Semaphore.hpp
+  0x00 base NonCloneable
+  0x04 m_sem TimerSem *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Semaphore::~Semaphore
+  vtable   3 Semaphore::~Semaphore
+
+class ServiceThreadTerminateMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ServiceThreadTerminateMsg::~ServiceThreadTerminateMsg
+  vtable   3 ServiceThreadTerminateMsg::~ServiceThreadTerminateMsg
+  vtable   4 ServiceThreadTerminateMsg::GetMetaData
+  vtable   5 ServiceThreadTerminateMsg::Clone
+
+class SharedTimerMsg size=0x10 align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  0x0c m_arg INT
+  vtable   0 0
+  vtable   1 0
+  vtable   2 SharedTimerMsg::~SharedTimerMsg
+  vtable   3 SharedTimerMsg::~SharedTimerMsg
+  vtable   4 SharedTimerMsg::GetMetaData
+  vtable   5 SharedTimerMsg::Clone
+
+class ShutDown size=0x1 dsize=0x0 align=1  # Devices/ShutDown.hpp
+
+class ShutdownRequestMsg size=0xc align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ShutdownRequestMsg::~ShutdownRequestMsg
+  vtable   3 ShutdownRequestMsg::~ShutdownRequestMsg
+  vtable   4 ShutdownRequestMsg::GetMetaData
+  vtable   5 ShutdownRequestMsg::Clone
+
+class SimpleMap<WString, NiSharedPtr<StorageDevice> > size=0xc align=4  # Auxiliary/SimpleMap.hpp
+  0x00 base NonCloneable
+  0x04 m_ok BOOLEAN
+  0x08 m_head SimpleMap<WString, NiSharedPtr<StorageDevice> >::Pair *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 SimpleMap<WString, NiSharedPtr<StorageDevice> >::~SimpleMap
+  vtable   3 SimpleMap<WString, NiSharedPtr<StorageDevice> >::~SimpleMap
+
+class SimpleMapElem<WString, NiSharedPtr<StorageDevice> > size=0x10 align=4  # Auxiliary/SimpleMap.hpp
+  0x00 base Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > >
+  0x08 m_key WString
+  0x0c m_value NiSharedPtr<StorageDevice>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 SimpleMapElem<WString, NiSharedPtr<StorageDevice> >::~SimpleMapElem
+  vtable   3 SimpleMapElem<WString, NiSharedPtr<StorageDevice> >::~SimpleMapElem
+
+class SingleArgHook<const Message&> size=0x8 align=4  # Auxiliary/SingleArgHook.hpp
+  0x00 _vptr.SingleArgHook int (**)(...)
+  0x04 m_hook SingleArgHook<const Message&>::HookFn
+  vtable   0 0
+  vtable   1 0
+  vtable   2 SingleArgHook<const Message&>::~SingleArgHook
+  vtable   3 SingleArgHook<const Message&>::~SingleArgHook
+
+class Size size=0x4 align=2  # Gui/Size.hpp
+  0x00 m_width XYDIM
+  0x02 m_height XYDIM
+
+class SortedLinkedListBase size=0x4 align=4  # Auxiliary/LinkedList.hpp
+  0x00 base LinkedListBase
+
+class StartUp size=0x1 dsize=0x0 align=1  # Devices/StartUp.hpp
+
+class StartUp::Data size=0x1 align=1  # Devices/StartUp.hpp
+  0x00 m_bits BitField8
+
+class StartUp::Table size=0x10 align=4  # Devices/StartUp.hpp
+  0x00 enabled BOOLEAN
+  0x04 app Application *
+  0x08 app_cont_idx INT
+  0x0c stacksize UINT
+
+class StorageDevice size=0x18 align=4  # Afs/Rfs/StorageDevice.hpp
+  0x00 _vptr.StorageDevice int (**)(...)
+  0x04 m_last_error File::Error
+  0x08 m_device_Id const WString &
+  0x0c m_name const WString &
+  0x10 m_open_file_counter UINT
+  0x14 m_device_capabilities BitVector<5>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 StorageDevice::SetMediaName
+  vtable   5 StorageDevice::GetMediaName
+  vtable   6 StorageDevice::GetMediaAvailableStatus
+  vtable   7 __cxa_pure_virtual
+  vtable   8 __cxa_pure_virtual
+  vtable   9 __cxa_pure_virtual
+  vtable  10 StorageDevice::GetSectorSize
+  vtable  11 StorageDevice::GetClusterSize
+  vtable  12 __cxa_pure_virtual
+  vtable  13 __cxa_pure_virtual
+  vtable  14 __cxa_pure_virtual
+  vtable  15 StorageDevice::Flush
+  vtable  16 __cxa_pure_virtual
+  vtable  17 StorageDevice::ScanDisk
+  vtable  18 StorageDevice::GetLastError
+  vtable  19 __cxa_pure_virtual
+  vtable  20 __cxa_pure_virtual
+  vtable  21 __cxa_pure_virtual
+  vtable  22 StorageDevice::SetNativeProperty
+  vtable  23 StorageDevice::GetNativeProperty
+  vtable  24 StorageDevice::GetOpenFilesCounter
+  vtable  25 StorageDevice::OnNotifyMediaAvailableStatus
+  vtable  26 __cxa_pure_virtual
+  vtable  27 __cxa_pure_virtual
+  vtable  28 StorageDevice::Shutdown
+
+class StrData size=0x4 align=2  # Auxiliary/String.hpp
+  0x00 m_refcount UINT8
+  0x01 m_len UINT8
+  0x02 m_bufsize UINT16
+
+class String size=0x4 align=4  # Auxiliary/String.hpp
+  0x00 m_strdata CHAR *
+
+class System size=0x1 dsize=0x0 align=1  # Kernel/System.hpp
+
+class SystemTimer size=0x1c align=4  # Kernel/Os/Nuc32/SystemTimer.hpp
+  0x00 m_active BOOLEAN
+  0x01 m_autotimer BOOLEAN
+  0x04 m_timeout UINT32
+  0x08 m_hdl tic_timer_s *
+  0x0c m_started Ticks
+  0x10 m_callback SystemTimer::_call_back
+
+class SystemTimer::_call_back size=0xc align=4  # Kernel/Os/Nuc32/SystemTimer.hpp
+  0x00 fn SystemTimer::CallBackFn
+  0x04 arg void *
+  0x08 m_system_timer SystemTimer *
+
+class TextFormat size=0x8 align=4  # Gui/TextFormat.hpp
+  0x00 m_bits <anonymous struct> size=0x4
+    0x00:0:2 text_align UINT
+    0x00:2:4 text_attr UINT
+    0x00:6:2 font_align UINT
+    0x01:0:1 use_system_font UINT
+  0x04 <anonymous> <anonymous struct> size=0x4
+    0x04 m_font const Font *
+    0x04 m_system_font_id INT
+
+class TextPack size=0x10 align=4  # Gui/TextPack.hpp
+  0x00 base DataPack
+  0x08 m_text_pack_data TextPackData *
+  0x0c m_languages AcacLanguage **
+  vtable   0 0
+  vtable   1 0
+  vtable   2 TextPack::~TextPack
+  vtable   3 TextPack::~TextPack
+
+class TextPackConnector size=0x1 dsize=0x0 align=1  # Gui/TextPackConnector.hpp
+
+class ThemeChangedMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ThemeChangedMsg::~ThemeChangedMsg
+  vtable   3 ThemeChangedMsg::~ThemeChangedMsg
+  vtable   4 ThemeChangedMsg::GetMetaData
+  vtable   5 ThemeChangedMsg::Clone
+
+class Thread size=0x20 align=4  # Kernel/Os/Nuc32/Thread.hpp
+  0x00 _vptr.Thread int (**)(...)
+  0x04 m_status Thread::Status
+  0x08 m_priority INT
+  0x0c m_requested_stacksize UINT32
+  0x10 m_stack StackAtom *
+  0x14 m_name CHAR[8]
+  0x1c m_thread_data NU_TASK_STRUCT *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+
+class ThreadletNotificationMsg size=0x10 align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  0x0c m_threadlet Threadlet *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ThreadletNotificationMsg::~ThreadletNotificationMsg
+  vtable   3 ThreadletNotificationMsg::~ThreadletNotificationMsg
+  vtable   4 ThreadletNotificationMsg::GetMetaData
+  vtable   5 ThreadletNotificationMsg::Clone
+
+class TickValue size=0x4 align=4  # Kernel/Os/TickValue.hpp
+  0x00 m_tick_value UINT32
+
+class Ticks size=0x4 align=4  # Kernel/Os/Nuc32/Ticks.hpp
+  0x00 m_ticks UINT32
+
+class Time size=0x6 align=2  # Auxiliary/Time.hpp
+  0x00 m_hour UINT8
+  0x01 m_minute UINT8
+  0x02 m_second UINT8
+  0x04 m_millisecond UINT16
+
+class Time::Persist size=0x3 align=1  # Auxiliary/Time.hpp
+  0x00 m_hour UINT8
+  0x01 m_minute UINT8
+  0x02 m_second UINT8
+
+class Timer size=0x18 align=4  # Kernel/Timer.hpp
+  0x00 base Linkable<Timer>
+  0x08 m_context ExecutionContext *
+  0x0c m_bits <anonymous struct> size=0x4
+    0x0c:0:1 autotimer UINT
+    0x0c:1:1 active UINT
+    0x0c:2:1 stopped UINT
+  0x10 m_timeout Ticks
+  0x14 m_expire Ticks
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Timer::~Timer
+  vtable   3 Timer::~Timer
+  vtable   4 Timer::OnTimer
+
+class TimerTimeoutMsg size=0x10 align=4  # Kernel/MsgTypes.hpp
+  0x00 base ContextMsg
+  0x0c m_timer Timer *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 TimerTimeoutMsg::~TimerTimeoutMsg
+  vtable   3 TimerTimeoutMsg::~TimerTimeoutMsg
+  vtable   4 TimerTimeoutMsg::GetMetaData
+  vtable   5 TimerTimeoutMsg::Clone
+
+class Trap size=0x1 dsize=0x0 align=1  # Kernel/Os/Nuc32/Trap.hpp
+
+class TriggerTimer<ImageBox> size=0x1c align=4  # Auxiliary/TriggerTimer.hpp
+  0x00 base Timer
+  0x18 m_t ImageBox *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 TriggerTimer<ImageBox>::~TriggerTimer
+  vtable   3 TriggerTimer<ImageBox>::~TriggerTimer
+  vtable   4 TriggerTimer<ImageBox>::OnTimer
+
+class UserDispatcher size=0x8 align=4  # Kernel/UserDispatcher.hpp
+  0x00 base Dispatcher
+  0x04 m_next UserDispatcher *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 Dispatcher::RouteMessage
+  vtable   5 __cxa_pure_virtual
+  vtable   6 UserDispatcher::RegisterMessages
+  vtable   7 UserDispatcher::UnregisterMessages
+
+class VeryLongKeyPressMsg size=0x8 align=4  # Kernel/MsgTypes.hpp
+  0x00 base Message
+  0x06 m_key_code KeyCode
+  vtable   0 0
+  vtable   1 0
+  vtable   2 VeryLongKeyPressMsg::~VeryLongKeyPressMsg
+  vtable   3 VeryLongKeyPressMsg::~VeryLongKeyPressMsg
+  vtable   4 VeryLongKeyPressMsg::GetMetaData
+  vtable   5 VeryLongKeyPressMsg::Clone
+
+class View size=0x8 align=4  # Gui/View.hpp
+  0x00 _vptr.View int (**)(...)
+  0x04 m_default_width XYDIM
+  0x06 m_default_height XYDIM
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 View::Update
+
+class WStrData size=0x4 align=2  # Auxiliary/WString.hpp
+  0x00 m_refcount UINT8
+  0x01 m_len UINT8
+  0x02 m_bufsize UINT16
+
+class WString size=0x4 align=4  # Auxiliary/WString.hpp
+  0x00 m_strdata WCHAR *
+
+class Window size=0x58 align=4  # Gui/Window.hpp
+  0x00 base Control
+  0x40 m_bits <anonymous struct> size=0x4
+    0x40:0:1 is_open UINT
+    0x40:1:1 modal UINT
+    0x40:2:1 has_default_size UINT
+    0x40:3:1 sync_softkeys UINT
+    0x40:4:1 is_transparent UINT
+    0x40:5:8 focus_priority UINT
+    0x41:5:1 keep_anim_title UINT
+    0x41:6:2 frame_layout_hint UINT
+  0x44 m_exit_code INT
+  0x48 m_title WString
+  0x4c m_sk_actions Action *[2]
+  0x54 m_softkey_bar SoftkeyBar *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Window::~Window
+  vtable   3 Window::~Window
+  vtable   4 Control::RouteMessage
+  vtable   5 Window::OnMessage
+  vtable   6 Control::SetParent
+  vtable   7 Window::IsInstanceOf
+  vtable   8 Window::GetDefaultWidth
+  vtable   9 Window::GetDefaultHeight
+  vtable  10 Window::Refresh
+  vtable  11 Control::Cleanup
+  vtable  12 Component::CreateModel
+  vtable  13 Window::OnMove
+  vtable  14 Window::OnResize
+  vtable  15 Window::OnThemeChanged
+  vtable  16 Window::OnLanguageChanged
+  vtable  17 Component::DestroyModel
+  vtable  18 Window::Maximize
+  vtable  19 Window::GetClientRect
+  vtable  20 Control::DrawLayer
+  vtable  21 Window::OnGetFocus
+  vtable  22 Window::OnLoseFocus
+  vtable  23 Control::OnPaint
+  vtable  24 Window::OnLayoutClient
+  vtable  25 Window::OnKeyDown
+  vtable  26 Control::OnKeyUp
+  vtable  27 Control::OnKeyAutoRepeat
+  vtable  28 Control::OnLongKeyPress
+  vtable  29 Control::OnTimeout
+  vtable  30 Control::OnFocusNextControl
+  vtable  31 Control::OnFocusPreviousControl
+  vtable  32 Window::GetFrameView
+  vtable  33 Control::OnInputMap
+  vtable  34 Control::OnConfirm
+  vtable  35 Control::OnCancel
+  vtable  36 Window::OnSoftkeyPressed
+  vtable  37 Control::OnSoftkeyReleased
+  vtable  38 Control::OnInputChar
+  vtable  39 Window::SetTitle
+  vtable  40 Window::GetTitle
+  vtable  41 Window::OpenModeless
+  vtable  42 Window::OpenModal
+  vtable  43 Window::Close
+  vtable  44 Window::SetSoftkey
+  vtable  45 Window::SetDefaultSize
+  vtable  46 Window::OnOpen
+  vtable  47 Window::OnClose
+  vtable  48 Window::OnActionExecuted
+  vtable  49 Window::OnLayoutFrame
+
+class _ApplicationTracer size=0x1 dsize=0x0 align=1  # Kernel/ApplicationTracer.hpp
+
+class _NullApplicationTracer size=0x1 dsize=0x0 align=1  # Kernel/ApplicationTracer.hpp
+
+class _NullFunctionTracer size=0x1 dsize=0x0 align=1  # Kernel/FunctionTracer.hpp
+
+class tagCPGlyph size=0x3 align=1  # Gui/AcacTypes.hpp
+  0x00 size UINT8
+  0x01 width UINT8
+  0x02 data UINT8[1]
+
+class tagCustFileData size=0x50 align=4  # Gui/AcacTypes.hpp
+  0x00 size UINT32
+  0x04 mime_type UINT8
+  0x05 padding UINT8[3]
+  0x08 file_name WCHAR[32]
+  0x48 file_size UINT32
+  0x4c data UINT8[1]
+
+class tagCustomizationPack size=0x10 align=4  # Gui/AcacTypes.hpp
+  0x00 size UINT32
+  0x04 header UINT32
+  0x08 version UINT8
+  0x09 running_version UINT8
+  0x0a data_pack_count UINT8
+  0x0b padding UINT8
+  0x0c data_pack UINT8[1]
+
+class tagDataPackHeader size=0x10 align=4  # Gui/AcacTypes.hpp
+  0x00 size UINT32
+  0x04 entry_count UINT16
+  0x06 padding UINT16
+  0x08 data_pack_id DataPackId
+  0x0c data_pack_data UINT8[1]
+
+class tagFilePackData size=0x1 align=1  # Gui/AcacTypes.hpp
+  0x00 cust_file UINT8[1]
+
+class tagFont size=0x158 align=4  # Gui/AcacTypes.hpp
+  0x00 size UINT32
+  0x04 id EntryId
+  0x05 baseline UINT8
+  0x06 height UINT8
+  0x07 gap_to_next_char UINT8
+  0x08 name WCHAR[16]
+  0x28 font_family FontFamily
+  0x4c table_count UINT8
+  0x4d bold_index UINT8
+  0x4e italic_index UINT8
+  0x4f padding2 UINT8
+  0x50 num_glyphs UINT16
+  0x52 padding3 UINT8[2]
+  0x54 index_table UINT8[256]
+  0x154 offset_table UINT32[1]
+
+class tagFontFamily size=0x24 align=2  # Gui/AcacTypes.hpp
+  0x00 family_name WCHAR[16]
+  0x20 serif BOOLEAN
+  0x21 padding UINT8[3]
+
+class tagFontPack size=0x1 align=1  # Gui/AcacTypes.hpp
+  0x00 font UINT8[1]
+
+class tagGlyphData size=0x4 align=4  # Gui/AcacTypes.hpp
+  0x00 data_table UINT8 *
+
+class tagLanguage size=0x4c align=4  # Gui/AcacTypes.hpp
+  0x00 size UINT32
+  0x04 id EntryId
+  0x05 padding UINT8
+  0x06 string_count UINT16
+  0x08 name WCHAR[16]
+  0x28 native_name WCHAR[16]
+  0x48 offset_table UINT16[1]
+
+class tagLdbData size=0x10 align=4  # Gui/AcacTypes.hpp
+  0x00 size UINT32
+  0x04 ldb_size UINT32
+  0x08 ldb_id UINT16
+  0x0a padding UINT8[2]
+  0x0c data UINT8[1]
+
+class tagT9Pack size=0x1 align=1  # Gui/AcacTypes.hpp
+  0x00 t9_pack UINT8[1]
+
+class tagTextPack size=0x1 align=1  # Gui/AcacTypes.hpp
+  0x00 language UINT8[1]
+
+class tagTranslationTable size=0x2 align=2  # Gui/AcacTypes.hpp
+  0x00 data WCHAR[1]
