@@ -27,6 +27,16 @@ class AbstractMessageMapContainer {
 
 template<class T> class MessageMapContainer : public AbstractMessageMapContainer {
     public:
+#if APOXI_HAS_MESSAGE_MAP_CONTEXT
+        MessageMapContainer(T *dispatcher = 0, const MessageMap<T> *msg_map = 0, ExecutionContext *context = 0) :
+            m_dispatcher(dispatcher), m_context(context), m_msg_map(msg_map) { }
+
+        virtual void Init(T *dispatcher, const MessageMap<T> *msg_map, ExecutionContext *context = 0) {
+            m_dispatcher = dispatcher;
+            m_context = context;
+            m_msg_map = msg_map;
+        }
+#else
         MessageMapContainer(T *dispatcher = 0, const MessageMap<T> *msg_map = 0) :
             m_dispatcher(dispatcher), m_msg_map(msg_map) { }
 
@@ -34,13 +44,20 @@ template<class T> class MessageMapContainer : public AbstractMessageMapContainer
             m_dispatcher = dispatcher;
             m_msg_map = msg_map;
         }
+#endif
         
         virtual void Register() const
         {
             ASSERT_ALWAYS(m_dispatcher != 0 && m_msg_map != 0);
 
             INT i = 0;
+#if APOXI_HAS_MESSAGE_MAP_CONTEXT
+            if (m_context == 0)
+                m_context = &ExecutionContext::GetCurrentContext();
+            ExecutionContext* app = m_context;
+#else
             Application* app = System::GetActiveApplication();
+#endif
 
             while (m_msg_map[i].msg_id != NoMessage::ID) {
                 ASSERT_DEBUG(m_msg_map[i].func != 0);
@@ -54,7 +71,13 @@ template<class T> class MessageMapContainer : public AbstractMessageMapContainer
             ASSERT_ALWAYS(m_dispatcher != 0 && m_msg_map != 0);
 
             INT i = 0;
+#if APOXI_HAS_MESSAGE_MAP_CONTEXT
+            if (m_context == 0)
+                m_context = &ExecutionContext::GetCurrentContext();
+            ExecutionContext* app = m_context;
+#else
             Application* app = System::GetActiveApplication();
+#endif
 
             while (m_msg_map[i].msg_id != NoMessage::ID) {
                 ASSERT_DEBUG(m_msg_map[i].func != 0);
@@ -80,6 +103,9 @@ template<class T> class MessageMapContainer : public AbstractMessageMapContainer
 
     private:
         T *m_dispatcher;
+#if APOXI_HAS_MESSAGE_MAP_CONTEXT
+        mutable ExecutionContext* m_context;
+#endif
         const MessageMap<T>* m_msg_map;
 };
 

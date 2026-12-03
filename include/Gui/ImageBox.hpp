@@ -137,6 +137,9 @@ class ImageBox : public DrawableObject {
         
         INT m_frame;
         INT m_frame_count;
+#if APOXI_HAS_IMAGEBOX_DECODED_FRAME_COUNT
+        INT m_decoded_frame_count;
+#endif
 
         UINT8 m_overall_progress;
         UINT8 m_decoded_frame;

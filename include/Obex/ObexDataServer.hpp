@@ -47,10 +47,21 @@ class ObexDataServer : private ObexServer {
 
         ObexResult          PostResponse();
 
+#if APOXI_HAS_OBEX_MORE_DATA
+        ObexResult          AcceptData(DataSink *   data_sink_ptr,
+                                       UINT32       max_data_size,
+                                       BOOLEAN      more_data = FALSE);
+#else
         ObexResult          AcceptData(DataSink *   data_sink_ptr,
                                        UINT32       max_data_size);
+#endif
 
+#if APOXI_HAS_OBEX_MORE_DATA
+        ObexResult          ProvideData(BinData *   data_src_ptr,
+                                        BOOLEAN     more_data = FALSE);
+#else
         ObexResult          ProvideData(BinData *   data_src_ptr);
+#endif
 
         UINT32              GetProgressInBytes() const;
 
@@ -124,10 +135,16 @@ class ObexDataServer : private ObexServer {
         BinData *           m_data_src_ptr;
         const OperState *   m_op_state_ptr;
         mutable UINT32      m_data_progress;
+#if APOXI_HAS_OBEX_MORE_DATA
+        UINT32              m_buffer_read_pos;
+#endif
         UINT32              m_data_size;
         UINT                m_frag_size;
         BOOLEAN             m_is_event_pending;
         BOOLEAN             m_is_event_handled;
+#if APOXI_HAS_OBEX_MORE_DATA
+        BOOLEAN             m_more_data;
+#endif
 
         void                InitClass();
         void                SetOperState(const OperState &  next_state);

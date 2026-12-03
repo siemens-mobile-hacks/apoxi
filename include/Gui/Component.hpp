@@ -168,6 +168,10 @@ class Component : public Dispatcher {
 #endif // APOXI_COMPAT_1_8_0
 
     private:
+#if APOXI_HAS_COMPONENT_FLAGS
+        UINT m_delete_on_cleanup : 1;
+        UINT m_parent_area : 1;
+#endif
         INT m_id;
         Control* m_parent;
         mutable Model* m_model;

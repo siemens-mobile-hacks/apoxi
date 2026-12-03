@@ -13,6 +13,9 @@
 #include <Auxiliary/BitVector.hpp>
 #include <Afs/Rfs/RootFileSystem.hpp>
 #include <Afs/Rfs/File.hpp>
+#if APOXI_HAS_MEDIA_NOTIFICATION_TCC
+#include <Kernel/ThreadContextConsumer.hpp>
+#endif
 
 class StorageDevice
 {
@@ -148,6 +151,18 @@ class StorageDevice
         UINT m_open_file_counter;
 
         BitVector<DEVICE_CAPABILITY_COUNT> m_device_capabilities;
+#if APOXI_HAS_MEDIA_NOTIFICATION_TCC
+        class MediaNotificationTcc : public ThreadContextConsumer {
+            public:
+                MediaNotificationTcc(StorageDevice &owner);
+
+            private:
+                StorageDevice &m_owner;
+                BOOLEAN m_media_present;
+        };
+
+        MediaNotificationTcc m_media_notification_tcc;
+#endif
 };
 
 #endif  // Apoxi_StorageDevice_hpp

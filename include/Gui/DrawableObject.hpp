@@ -49,9 +49,13 @@ class DrawableObject : public Component {
 
         void Invalidate(BOOLEAN erase = TRUE);
 
+#if !APOXI_HAS_COMPONENT_FLAGS
         void SetParentArea(ParentArea parent_area) { m_parent_area = parent_area; }
+#endif
 
+#if !APOXI_HAS_COMPONENT_FLAGS
         ParentArea GetParentArea() const { return m_parent_area; }
+#endif
 
         void SetNext(DrawableObject* next) { m_next = next; }
 
@@ -77,7 +81,9 @@ class DrawableObject : public Component {
         virtual void OnResize(XYDIM dx, XYDIM dy);
 
     private:
+#if !APOXI_HAS_COMPONENT_FLAGS
         ParentArea m_parent_area;
+#endif
         DrawableObject* m_next;
         
         friend class Control;   // a control must be able to invoke the methods Refresh and Cleanup from a drawable obj.

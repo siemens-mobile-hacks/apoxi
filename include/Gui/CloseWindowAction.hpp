@@ -44,6 +44,9 @@ class CloseWindowAction : public Action {
 
     private:
         Window* m_win;
+#if APOXI_HAS_CLOSE_WINDOW_EXIT_CODE
+        INT m_exit_code;
+#endif
 };
 
 #endif  // Apoxi_CloseWindowAction_hpp
