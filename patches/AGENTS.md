@@ -1,0 +1,44 @@
+# Patches
+
+How to write in-place firmware patches. This adds to the repository's `AGENTS.md`, whose purpose, code style, and header rules apply here too.
+
+## Reuse the firmware
+
+The firmware already contains most of what a patch needs, tested on the device. Calling it keeps the patch small and its behavior consistent with the rest of the phone.
+
+- Before writing code, look for it in the firmware. If the firmware has it, call it.
+- If a function has no address yet, find it and add it to the symbol file: `targets/<fw>/apoxi.ld` for the APOXI API, `<patch>/firmware.ld` for everything else.
+- If a class does not match its header, fix the header (see `AGENTS.md`) or find the compile flags that reproduce the firmware. A cast, raw offset, or private copy of the class would hide the mismatch and break silently elsewhere.
+- Write an own implementation only when the firmware lacks the code or its code is wrong for the patch.
+
+## Call the firmware through declarations
+
+A declaration lets the compiler check every call and access; a raw address or offset is checked by nothing.
+
+- Firmware code is called only through declared functions and classes: no raw addresses, `void *` wrappers, or vtable offsets.
+- Firmware classes outside APOXI are declared in `<patch>/include/`, one header per class, verified like APOXI classes, and their layout is checked with `static_assert`. A region the patch never touches is one padding array named after its offset (`m_pad_1d0c`); every member the patch uses has its real name.
+- Change as little firmware state as possible, and access a reused firmware field through a named member.
+- A symbol file contains `PROVIDE(<symbol> = <address>);` lines grouped under `/* <section name> */` headings; evidence about the address belongs in Ghidra, not in the file. Thumb functions carry bit 0 in their address; ARM functions and data do not. A symbol points at an entry, never inside a function or at a literal pool.
+
+## Assembler
+
+Assembler cannot be type-checked, so it does only what C++ cannot: change firmware code in place and bridge to the patch.
+
+- Each in-place change is one `PATCH <name>, <address>, <max size>` (code) or `PATCH_DATA` (data, vtable slots) from `patch.inc`, named after what it changes.
+- An in-place change stays inside the firmware function it patches: its branches target that function. Logic and decisions happen in C++; the in-place change hands objects and values to it as arguments.
+- Where an in-place change must read a firmware field itself, the offset comes from a macro that the C++ code checks against the declaration with `static_assert`.
+- Each patch takes its free flash area with one `PATCH_FREE <origin>, <length>` line in its `hooks.S`. Record the area in the tables of `patches/README.md`; areas of patches installed together must not overlap.
+- Patch code is out of Thumb `BL` range from the firmware, so the firmware reaches it through a `VENEER` or a vtable slot. A veneer goes into firmware code that the patch made unreachable (for example, a block skipped by a patched branch); show that nothing else reaches that block before using it.
+- Macros shared between assembler and C++ live in a header with only preprocessor content, so that the assembler can include it.
+
+## Runtime constraints
+
+- The patch has no RAM of its own: no writable globals, no function-local statics, no static constructors. A header template that keeps a static is called through the firmware's instance (`extern template`).
+- The firmware's `operator new` returns `NULL` when the heap is exhausted; the toolchain builds with `-fcheck-new`. Check every `new`, unless the result goes straight into a smart pointer that every receiver checks with `IsValid()`.
+- Trace output and debug-only code are removed before a patch is delivered.
+
+## Build and VKP
+
+- A change of a toolchain flag needs a fresh build directory.
+- A VKP always carries the old bytes, so that applying it checks the flash and reverting it is possible. Never write a VKP over flash that does not match its old bytes.
+- Deliver one VKP that reverts the build on the phone and applies the new one, made with `patches/tools/vkp_combine.py`, with its path and md5. Ask which build is on the phone if it is not known.
