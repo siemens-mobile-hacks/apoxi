@@ -130,7 +130,9 @@ class ObexServer : public ObexServerDispatcher {
         ServerInfo          m_server_info;
         ObexObject          m_abort_request;
         UINT32              m_connection_id;
+#if !APOXI_NO_OBEX_PROGRESS
         UINT32              m_data_progress;
+#endif
         ObexOperationId     m_active_oper_id;
         Operation           m_active_oper_type;
         BOOLEAN             m_connected;

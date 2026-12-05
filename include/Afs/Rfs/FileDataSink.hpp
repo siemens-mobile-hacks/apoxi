@@ -12,6 +12,7 @@
 
 #include <Auxiliary/DataSink.hpp>
 
+#if !APOXI_NO_RFS_DATA_ADAPTERS
 class Path;
 class File;
 class FileDataSink;
@@ -47,6 +48,7 @@ class FileDataSink : public DataSink
         const UINT32 m_initial_size;
         const BOOLEAN m_overwrite_existing_file;
 };
+#endif
 
 #endif  // Apoxi_FileDataSink_hpp
 

@@ -53,7 +53,9 @@ class BinData {
 
         virtual void ReleaseInstance();
 
+#if !APOXI_NO_BINDATA_CLONE
         virtual BinData* Clone() const;
+#endif
         
         virtual MemMap* ObtainMemMap(UINT32 idx, UINT32 size) const;
         

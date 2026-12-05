@@ -134,7 +134,9 @@ class ObexDataServer : private ObexServer {
         DataSink *          m_data_snk_ptr;
         BinData *           m_data_src_ptr;
         const OperState *   m_op_state_ptr;
+#if !APOXI_NO_OBEX_PROGRESS
         mutable UINT32      m_data_progress;
+#endif
 #if APOXI_HAS_OBEX_MORE_DATA
         UINT32              m_buffer_read_pos;
 #endif

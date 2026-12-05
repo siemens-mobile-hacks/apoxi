@@ -281,7 +281,9 @@ class File
 
         virtual BOOLEAN Open(OpenMode open_mode) = 0;
 
+#if !APOXI_NO_FILE_STREAMING
         virtual BOOLEAN OpenStreaming(OpenMode open_mode) = 0;
+#endif
 
         BOOLEAN IsOpenInMode(OpenMode open_mode) const;
 
@@ -291,7 +293,9 @@ class File
 
         virtual BOOLEAN Create(UINT32 size) = 0;
         
+#if !APOXI_NO_FILE_STREAMING
         virtual BOOLEAN CreateStreaming() = 0;
+#endif
 
         virtual BOOLEAN CreateDir() = 0;
 
@@ -300,7 +304,9 @@ class File
 
         virtual BOOLEAN Delete() = 0;
 
+#if !APOXI_NO_FILE_MOVE
         virtual BOOLEAN Move(const Pathname &dest_pathname);
+#endif
 
         BOOLEAN Copy(const Path &dest_path,
             UINT32 copy_buf_size = c_copy_buf_size);
@@ -309,8 +315,10 @@ class File
             const WString &dest_device_Id = L"rfs",
             UINT32 copy_buf_size = c_copy_buf_size);
 
+#if !APOXI_NO_FILE_SPLIT
         virtual BOOLEAN Split(UINT32 offset, const Pathname &new_file,
             UINT32 copy_buf_size = c_copy_buf_size);
+#endif
 
         virtual BOOLEAN Rename(const WString &new_name) = 0;
 
@@ -324,9 +332,11 @@ class File
 
         virtual BOOLEAN IsHidden() const = 0;
         
+#if !APOXI_NO_FILE_ARCHIVE
         virtual BOOLEAN SetArchive(BOOLEAN archive) = 0;
 
         virtual BOOLEAN IsArchive() const = 0;
+#endif
 
         BOOLEAN IsDirectory() const;
 
@@ -338,18 +348,22 @@ class File
 
         WString GetName() const;
 
+#if !APOXI_NO_FILE_ATTRIBUTES
         virtual BOOLEAN GetAttributes(Attributes &attributes) const
             { return FALSE; }
+#endif
 
         virtual BOOLEAN GetCreationDate(Date &date) const = 0;
 
         virtual BOOLEAN GetModificationDate(Date &date) const = 0;
 
+#if !APOXI_NO_FILE_ACCESS_DATE
         virtual BOOLEAN GetAccessDate(Date &date) const
         {
             MyState().m_last_error = OperationNotAllowedError;
             return FALSE;
         }
+#endif
 
         BOOLEAN Seek(INT32 offset, SeekOrigin origin);
 
@@ -421,6 +435,7 @@ class File
         virtual BOOLEAN DoWrite(const void HUGE *buffer, UINT32 offset,
             UINT32 count) = 0;
 
+#if !APOXI_NO_FILE_STREAMING
         virtual BOOLEAN DoReadStreaming(void HUGE *buffer, UINT32 count,
             UINT32 &bytes_read) = 0;
 
@@ -431,6 +446,7 @@ class File
 
         virtual BOOLEAN DoWriteStreamingAsync(const void HUGE *buffer, UINT32 count,
             StreamingCallback) = 0;
+#endif
 
         BOOLEAN CopyContentsTo(const FilePtr &dest_file, UINT32 copy_buf_size);
 

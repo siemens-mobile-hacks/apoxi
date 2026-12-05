@@ -18,7 +18,11 @@ UINT    WStrLen(const WCHAR *s);
 WCHAR * WStrCpy(WCHAR *dest, const WCHAR *src);
 WCHAR * WStrnCpy(WCHAR *dest, const WCHAR *src, UINT maxlen);
 INT     WStrCmp(const WCHAR *s1, const WCHAR *s2);
+#if !APOXI_NO_WXSTRCMP_LOCALE
 INT     WXStrCmp(const WCHAR *s1, const WCHAR *s2, BOOLEAN ignore_case = TRUE, BOOLEAN locale_sensitive = TRUE);
+#else
+INT     WXStrCmp(const WCHAR *s1, const WCHAR *s2, BOOLEAN ignore_case = TRUE);
+#endif
 INT     WStrnCmp(const WCHAR *s1, const WCHAR *s2, UINT maxlen);
 WCHAR * WStrCat(WCHAR *dest, const WCHAR *src);
 WCHAR * WStrnCat(WCHAR *dest, const WCHAR *src, UINT maxlen);

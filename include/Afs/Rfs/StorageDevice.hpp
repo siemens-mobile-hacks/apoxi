@@ -25,8 +25,12 @@ class StorageDevice
             Removable = 1,
             ReadOnly = 2,
             ExchangeableMedia = 3,
+#if !APOXI_NO_STORAGE_MEDIA_STATUS
             MediaAvailableStatusNotification = 4,
             DEVICE_CAPABILITY_COUNT = 5
+#else
+            DEVICE_CAPABILITY_COUNT = 4
+#endif
         };
 
         enum ScanResult {
@@ -61,8 +65,10 @@ class StorageDevice
 
         virtual BOOLEAN GetMediaName(WString &name) const;
 
+#if !APOXI_NO_STORAGE_MEDIA_STATUS
         virtual BOOLEAN GetMediaAvailableStatus(BOOLEAN &media_present) const
             { return FALSE; }
+#endif
 
         virtual UINT32 GetFreeVolumeSize() const = 0;
 
@@ -70,11 +76,13 @@ class StorageDevice
 
         virtual UINT32 GetUsedVolumeSize() const = 0;
 
+#if !APOXI_NO_STORAGE_GEOMETRY
         virtual BOOLEAN GetSectorSize(UINT32 &size) const
             { return FALSE; }
 
         virtual BOOLEAN GetClusterSize(UINT32 &size) const
             { return FALSE; }
+#endif
 
         virtual BOOLEAN IsReady() const = 0;
 
@@ -89,11 +97,15 @@ class StorageDevice
 
         virtual BOOLEAN Format(BOOLEAN quick = FALSE) = 0;
 
+#if !APOXI_NO_STORAGE_SCANDISK
         virtual ScanResult ScanDisk(BOOLEAN do_repair = FALSE)
             { return ScanNotSupported; }
+#endif
 
+#if !APOXI_NO_RFS_LAST_ERROR
         virtual File::Error GetLastError() const 
             { return m_last_error; }
+#endif
 
         virtual WString GetNativeFilePathname(const Pathname &pathname) const
             = 0;
@@ -103,13 +115,17 @@ class StorageDevice
 
         virtual UINT8 GetDefaultChunkSize() const = 0;
 
+#if !APOXI_NO_STORAGE_NATIVE_PROPERTY
         virtual BOOLEAN SetNativeProperty(UINT prop_id, const void *val)
             { return FALSE; }
 
         virtual BOOLEAN GetNativeProperty(UINT prop_id, void *val) const
             { return FALSE; }
+#endif
 
+#if !APOXI_NO_STORAGE_OPEN_FILE_COUNTER
         virtual BOOLEAN GetOpenFilesCounter(UINT &counter) const;
+#endif
 
     protected:
         static BOOLEAN Register(StorageDevicePtr device);
@@ -117,8 +133,10 @@ class StorageDevice
         void SetDeviceCapability(DeviceCapability device_capability,
             BOOLEAN value);
 
+#if !APOXI_NO_STORAGE_MEDIA_STATUS
         virtual void OnNotifyMediaAvailableStatus(BOOLEAN media_present)
             { }
+#endif
 
         void NotifyMediaAvailableStatus(BOOLEAN media_present);
 
@@ -128,8 +146,11 @@ class StorageDevice
             const Pathname &dir_pathname, const FileFilterPtr &filter) const
             = 0;
 
+#if !APOXI_NO_STORAGE_SHUTDOWN
         virtual BOOLEAN Shutdown();
+#endif
 
+#if !APOXI_NO_STORAGE_OPEN_FILE_COUNTER
         void IncrementOpenFileCounter() {
             ++m_open_file_counter;
         }
@@ -137,18 +158,23 @@ class StorageDevice
         void DecrementOpenFileCounter() {
             --m_open_file_counter;
         }
+#endif
 
         friend class RootFileSystem;
         friend class File;
 
+#if !APOXI_NO_RFS_LAST_ERROR
         // The last error returned by the driver
         mutable File::Error m_last_error;
+#endif
 
     private:
         const WString &m_device_Id;
         const WString &m_name;
 
+#if !APOXI_NO_STORAGE_OPEN_FILE_COUNTER
         UINT m_open_file_counter;
+#endif
 
         BitVector<DEVICE_CAPABILITY_COUNT> m_device_capabilities;
 #if APOXI_HAS_MEDIA_NOTIFICATION_TCC

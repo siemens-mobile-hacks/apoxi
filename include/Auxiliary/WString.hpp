@@ -144,6 +144,7 @@ class WString {
 
         void Insert(INT pos, const WString & str);
 
+#if !APOXI_NO_WXSTRCMP_LOCALE
         INT CompareTo(const WString& other_str,
                       BOOLEAN ignore_case = TRUE,
                       BOOLEAN locale_sensitive = TRUE) const
@@ -165,6 +166,26 @@ class WString {
         {
             return WXStrCmp(s1.GetCString(), s2.GetCString(), ignore_case, locale_sensitive);
         }
+#else
+        INT CompareTo(const WString& other_str,
+                      BOOLEAN ignore_case = TRUE) const
+        {
+            return WXStrCmp(m_strdata, other_str.GetCString(), ignore_case);
+        }
+
+        INT CompareTo(const WCHAR* other_str,
+                      BOOLEAN ignore_case = TRUE) const
+        {
+            return WXStrCmp(m_strdata, other_str, ignore_case);
+        }
+
+        static INT Compare(const WString& s1,
+                           const WString& s2,
+                           BOOLEAN ignore_case = TRUE)
+        {
+            return WXStrCmp(s1.GetCString(), s2.GetCString(), ignore_case);
+        }
+#endif
 
         void Format(const WCHAR* format,...);
 

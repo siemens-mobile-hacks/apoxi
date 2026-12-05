@@ -20,7 +20,9 @@ class DirectoryIterator
 
         BOOLEAN IsValid() const;
 
+#if !APOXI_NO_RFS_LAST_ERROR
         virtual File::Error GetLastError() const;
+#endif
 
         virtual const Pathname& GetPathname() const;
 
@@ -43,7 +45,9 @@ class DirectoryIterator
 
         FileFilterPtr m_filter;
 
+#if !APOXI_NO_RFS_LAST_ERROR
         mutable File::Error m_last_error;
+#endif
 };
 
 #endif  // Apoxi_DirectoryIterator_hpp

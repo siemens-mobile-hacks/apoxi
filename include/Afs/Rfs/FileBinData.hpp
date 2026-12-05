@@ -13,6 +13,7 @@
 #include <Auxiliary/BinData.hpp>
 #include <Auxiliary/NiSharedPtr.hpp>
 
+#if !APOXI_NO_RFS_DATA_ADAPTERS
 class Path;
 class File;
 
@@ -40,6 +41,7 @@ class FileBinData : public BinData
 
         FilePtr m_file;
 };
+#endif
 
 #endif  // Apoxi_FileBinData_hpp
 

@@ -12,6 +12,7 @@
 
 #include <Auxiliary/DataSource.hpp>
 
+#if !APOXI_NO_RFS_DATA_ADAPTERS
 class Path;
 class File;
 class FileDataSource;
@@ -47,6 +48,7 @@ class FileDataSource : public DataSource
     protected:
         FilePtr m_file;
 };
+#endif
 
 #endif  // Apoxi_FileDataSource_hpp
 

@@ -551,6 +551,22 @@ class DataSink size=0x8 dsize=0x6 align=4  # Auxiliary/DataSink.hpp
   vtable   8 __cxa_pure_virtual
   vtable   9 __cxa_pure_virtual
 
+class DataSource size=0x8 dsize=0x6 align=4  # Auxiliary/DataSource.hpp
+  0x00 _vptr.DataSource int (**)(...)
+  0x04 m_drm_asset const DrmAsset
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+  vtable   8 __cxa_pure_virtual
+  vtable   9 __cxa_pure_virtual
+  vtable  10 __cxa_pure_virtual
+  vtable  11 __cxa_pure_virtual
+
 class Date size=0x4 align=2  # Auxiliary/Date.hpp
   0x00 m_day UINT8
   0x01 m_month UINT8
@@ -839,6 +855,22 @@ class FileDataSink size=0x14 dsize=0x11 align=4  # Afs/Rfs/FileDataSink.hpp
   vtable   7 FileDataSink::Write
   vtable   8 FileDataSink::Write
   vtable   9 FileDataSink::GetSize
+
+class FileDataSource size=0xc align=4  # Afs/Rfs/FileDataSource.hpp
+  0x00 base DataSource
+  0x08 m_file FilePtr
+  vtable   0 0
+  vtable   1 0
+  vtable   2 FileDataSource::~FileDataSource
+  vtable   3 FileDataSource::~FileDataSource
+  vtable   4 FileDataSource::Open
+  vtable   5 FileDataSource::Close
+  vtable   6 FileDataSource::IsOpen
+  vtable   7 FileDataSource::Read
+  vtable   8 FileDataSource::Read
+  vtable   9 FileDataSource::Read
+  vtable  10 FileDataSource::Read
+  vtable  11 FileDataSource::GetSize
 
 class FileFilter size=0x4 align=4  # Afs/Rfs/FileFilter.hpp
   0x00 _vptr.FileFilter int (**)(...)

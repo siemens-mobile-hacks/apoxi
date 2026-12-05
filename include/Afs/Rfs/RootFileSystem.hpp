@@ -65,10 +65,12 @@ class RootFileSystem
         static BOOLEAN MoveFile(const Path &from_file_path,
             const Path &to_path);
 
+#if !APOXI_NO_RFS_DELETE_FILE
         static BOOLEAN DeleteFile(const Pathname &file_pathname,
             const WString &device_Id = L"rfs");
 
         static BOOLEAN DeleteFile(const Path &filepath);
+#endif
 
         //
         // Iterator Operations
