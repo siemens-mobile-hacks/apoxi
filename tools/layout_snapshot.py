@@ -15,8 +15,8 @@ LIBC_INCLUDE = ROOT / "libc"
 BASELINE_DIR = ROOT / "targets" / "baseline"
 TOOLCHAIN = ROOT / "cmake" / "toolchain.cmake"
 FEATURES = APOXI_INCLUDE / "ApoxiFeatures.hpp"
-FEATURE = re.compile(r"\bAPOXI_HAS_\w+")
-FEATURE_DEFINE = re.compile(r"^\s*#\s*define\s+(APOXI_HAS_\w+)(?:\s+(\S+))?", re.M)
+FEATURE = re.compile(r"\bAPOXI_(?:HAS|NO)_\w+")
+FEATURE_DEFINE = re.compile(r"^\s*#\s*define\s+(APOXI_(?:HAS|NO)_\w+)(?:\s+(\S+))?", re.M)
 INCLUDE_LINE = re.compile(r'^\s*#\s*include\s*<([^>]+)>', re.M)
 
 
@@ -46,7 +46,7 @@ def snapshot_headers():
 
 
 def registered_features():
-	return set(re.findall(r"^#if !defined\((APOXI_HAS_\w+)\)", FEATURES.read_text(), re.M))
+	return set(re.findall(r"^#if !defined\((APOXI_(?:HAS|NO)_\w+)\)", FEATURES.read_text(), re.M))
 
 
 def registry_errors(features):

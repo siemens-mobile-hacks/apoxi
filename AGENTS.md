@@ -53,7 +53,7 @@ Everything a header or a patch relies on is established from the firmware itself
 1. Verify the class against the firmware: `sizeof` and member offsets from the constructor (and live RAM, with permission), virtual slots from the vtable, non-virtual functions by their code.
 2. If an existing define reproduces the firmware, use it. Otherwise edit the header in `include/`; never copy it.
 3. Check the same class in every APOXI firmware you can access and note which ones have the change; name the firmwares you could not check in the report.
-4. Put the change under one flag named after it: `#if APOXI_HAS_<CHANGE>`, or `#if !APOXI_HAS_<CHANGE>` around a removed declaration. Differences that appear together in every checked firmware are one change and share one flag.
+4. Put the change under one flag named after it: `#if APOXI_HAS_<FEATURE>` around declarations the firmware adds to the 2.10.0 headers, `#if !APOXI_NO_<FEATURE>` around declarations it lacks. The parts of one change share one flag: a member together with the methods that use it, or the declarations of one feature. Unrelated changes get separate flags even when every checked firmware has them together; a flag that stands for everything a version or branch lacks is a version condition.
 5. Register the flag in `include/ApoxiFeatures.hpp`, in this form:
    ```
    // <Class>: <what changed, with offsets>.
@@ -61,8 +61,8 @@ Everything a header or a patch relies on is established from the firmware itself
    // Found: <APOXI version string> (<function and address that proves it>).
    // Confirmed: <version strings where present>.
    // Not in: <version strings where absent>.
-   #if !defined(APOXI_HAS_<CHANGE>) || (APOXI_HAS_<CHANGE> != 0 && APOXI_HAS_<CHANGE> != 1)
-   #error "APOXI_HAS_<CHANGE> must be defined as 0 or 1"
+   #if !defined(<FLAG>) || (<FLAG> != 0 && <FLAG> != 1)
+   #error "<FLAG> must be defined as 0 or 1"
    #endif
    ```
    When a further firmware is checked, add it to `Confirmed:` or `Not in:` of every flag.
