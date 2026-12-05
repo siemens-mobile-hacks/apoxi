@@ -28,7 +28,7 @@ Assembler cannot be type-checked, so it does only what C++ cannot: change firmwa
 - An in-place change stays inside the firmware function it patches: its branches target that function. Logic and decisions happen in C++; the in-place change hands objects and values to it as arguments.
 - Where an in-place change must read a firmware field itself, the offset comes from a macro that the C++ code checks against the declaration with `static_assert`.
 - Each patch takes its free flash area with one `PATCH_FREE <origin>, <length>` line in its `hooks.S`. Record the area in the tables of `patches/README.md`; areas of patches installed together must not overlap.
-- Patch code is out of Thumb `BL` range from the firmware, so the firmware reaches it through a `VENEER` or a vtable slot. A veneer goes into firmware code that the patch made unreachable (for example, a block skipped by a patched branch); show that nothing else reaches that block before using it.
+- Patch code is out of Thumb `BL` range from the firmware, so the firmware reaches it through a `VENEER` or a vtable slot. A veneer goes into firmware code that the patch made unreachable (for example, a block skipped by a patched branch); show that nothing else reaches that block before using it. `VENEER` takes 12 bytes and is called with `BL`; where only 8 bytes are free, `ARM_VENEER` is called with `BLX`.
 - Macros shared between assembler and C++ live in a header with only preprocessor content, so that the assembler can include it.
 
 ## Runtime constraints

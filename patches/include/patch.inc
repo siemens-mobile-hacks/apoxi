@@ -23,3 +23,12 @@
 	.word \target
 	.thumb
 .endm
+
+.macro ARM_VENEER name, target
+	.p2align 2
+	.arm
+\name:
+	ldr pc, [pc, #-4]
+	.word \target
+	.thumb
+.endm
