@@ -26,7 +26,9 @@ set(OBEX_SOURCES
 	src/storage_space.cpp)
 set(OBEX_SOURCES_VS7VQ21A
 	src/bind_retry.cpp
-	src/bt_stack.cpp)
+	src/bt_stack.cpp
+	src/pfe_thumbnail.cpp
+	src/PfeThumbnailThreadlet.cpp)
 
 foreach(firmware IN LISTS OBEX_FIRMWARES)
 	apoxi_patch(obex_${firmware}

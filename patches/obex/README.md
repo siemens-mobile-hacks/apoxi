@@ -20,6 +20,9 @@ The build gives one `obex_<firmware>.vkp` per supported firmware.
 These changes apply to the whole phone:
 
 - My Stuff accepts files of any type up to 0xFF0000 bytes, the limit of its database. Stock limits are 1 MB, and 300 KB for Java.
+- Pictures larger than 1600×1200 or 1 MB get a thumbnail and open in the viewer. Above 1600×1200 they are decoded in software, which takes about 25 s for a 2000×4000 photo.
+- The software JPEG decoder takes its memory from the main heap instead of a 158 KB heap, for the camera and MMS too.
+- My Stuff makes thumbnails in the background after the save. Until the thumbnail is done, the file is not listed and cannot be deleted, and the viewer waits for it.
 
 ### Transfer speed
 

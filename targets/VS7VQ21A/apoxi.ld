@@ -129,3 +129,21 @@ PROVIDE(_ZNK14ObexHeaderList4FindEN10ObexHeader8HeaderIdENS_13ConstIteratorE = 0
 PROVIDE(_ZNK10ObexHeader6ToLongEv = 0xA0A0C6ED);
 PROVIDE(_ZNK10ObexHeader9ToWStringEv = 0xA0A0C65F);
 PROVIDE(_ZNK10ObexHeader8ToStringEv = 0xA0A0C69D);
+
+/* Kernel: Threadlet, System */
+PROVIDE(_ZN9ThreadletC2Ev = 0xA0829C29);
+PROVIDE(_ZN9ThreadletD2Ev = 0xA0829C49);
+PROVIDE(_ZN9Threadlet7ExecuteEc = 0xA0829C7B);
+PROVIDE(_ZNK9Threadlet15GetReqStackSizeEv = 0xA0829D05);
+PROVIDE(_ZN9Threadlet15ReleaseInstanceEv = 0xA0829D0B);
+PROVIDE(_ZN6System20GetActiveApplicationEv = 0xA0815617);
+
+/* Gui: Image, Bitmap, BitmapDc, Rect */
+PROVIDE(_ZN6BitmapC1EssctcciPtcc = 0xA081E7B1);
+PROVIDE(_ZN6BitmapD1Ev = 0xA081E861);
+PROVIDE(_ZN4RectC1Ev = 0xA08137A5);
+PROVIDE(_ZN8BitmapDcC1EP6Bitmap = 0xA0844AAF);
+PROVIDE(_ZN8BitmapDcD1Ev = 0xA0844ACF);
+PROVIDE(_ZN8BitmapDc18AdjustBoundingRectEv = 0xA0844B03);
+PROVIDE(_ZN12ImageFactory11CreateImageEP7BinDataPc = 0xA090ABED);
+PROVIDE(_ZN12ImageFactory12DestroyImageEP5Image = 0xA090AC93);

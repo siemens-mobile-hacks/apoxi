@@ -341,6 +341,60 @@ class BitVector<4> size=0x4 align=4  # Auxiliary/BitVector.hpp
 class BitVector<5> size=0x4 align=4  # Auxiliary/BitVector.hpp
   0x00 bits UINT[1]
 
+class Bitmap size=0x14 align=4  # Gui/Bitmap.hpp
+  0x00 m_flags <anonymous struct> size=0x4
+    0x00:0:1 transparent UINT
+    0x00:1:1 compressed UINT
+    0x00:2:1 copyrighted UINT
+    0x00:3:1 alpha_blending_enabled UINT
+    0x00:4:1 has_native_img_data UINT
+    0x00:5:1 free_external_buffer UINT
+    0x00:6:1 external_buffer UINT
+    0x00:7:1 alpha_external_buffer UINT
+    0x01:0:1 alpha_free_external_buffer UINT
+  0x04 m_width XYDIM
+  0x06 m_height XYDIM
+  0x08 m_bits DDrvAtomPtr
+  0x0c m_transparent_color ColorValue
+  0x10 m_alphamask DDrvAtomPtr
+
+class BitmapDc size=0x40 align=4  # Gui/BitmapDc.hpp
+  0x00 base DeviceContext
+  0x38 m_bitmap Bitmap *
+  0x3c m_display VirtualDisplay *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 BitmapDc::~BitmapDc
+  vtable   3 BitmapDc::~BitmapDc
+  vtable   4 DeviceContext::SetAbsX
+  vtable   5 DeviceContext::SetAbsY
+  vtable   6 DeviceContext::SetWidth
+  vtable   7 DeviceContext::SetHeight
+  vtable   8 BitmapDc::AdjustBoundingRect
+
+class BitmapRes size=0x14 align=4  # Gui/Bitmap.hpp
+  0x00 m_flags <anonymous struct> size=0x4
+    0x00:0:1 transparent UINT
+    0x00:1:1 compressed UINT
+    0x00:2:1 copyrighted UINT
+    0x00:3:1 alpha_blending_enabled UINT
+    0x00:4:1 has_native_img_data UINT
+  0x04 m_width XYDIM
+  0x06 m_height XYDIM
+  0x08 m_bits const DDrvAtomPtr
+  0x0c m_transparent_color ColorValue
+  0x10 m_alphamask const DDrvAtomPtr
+
+class BooleanCondition size=0xc align=4  # Kernel/Condition.hpp
+  0x00 base Condition
+  0x04 m_is_true BOOLEAN
+  0x08 m_context ExecutionContext *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 BooleanCondition::~BooleanCondition
+  vtable   3 BooleanCondition::~BooleanCondition
+  vtable   4 BooleanCondition::IsTrue
+
 class Brush size=0x5 align=1  # Gui/Brush.hpp
   0x00 m_style Brush::BrushStyle
   0x01 m_color Color
@@ -414,6 +468,14 @@ class Component size=0x1c align=4  # Gui/Component.hpp
   vtable  15 __cxa_pure_virtual
   vtable  16 __cxa_pure_virtual
   vtable  17 Component::DestroyModel
+
+class Condition size=0x4 align=4  # Kernel/Condition.hpp
+  0x00 _vptr.Condition int (**)(...)
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
 
 class ContextExecuteMsg size=0x14 align=4  # Kernel/MsgTypes.hpp
   0x00 base ContextMsg
@@ -1012,6 +1074,54 @@ class IconSet::IconElem size=0x10 align=4  # Gui/IconSet.hpp
 class IconState size=0x1 align=1  # Gui/IconState.hpp
   0x00 m_state UINT8
 
+class Image size=0x38 align=4  # Gui/Image.hpp
+  0x00 base ObtainableObject
+  0x1c m_meta_data Image::MetaData
+  0x2c m_bits <anonymous struct> size=0x4
+    0x2c:0:1 previous_frame UINT
+    0x2c:1:1 is_currently_decoded UINT
+    0x2c:2:1 stop_decoding UINT
+    0x2c:3:1 send_progress UINT
+    0x2c:4:8 error_code UINT
+    0x2d:4:1 obtain_bgr_images UINT
+  0x30 m_threadlet_count INT
+  0x34 m_bmp_buffer Image::BitmapPtr *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 Image::IsInstanceOf
+  vtable   5 Image::Draw
+  vtable   6 __cxa_pure_virtual
+  vtable   7 __cxa_pure_virtual
+  vtable   8 Image::GetBinData
+  vtable   9 Image::IsCopyrighted
+  vtable  10 Image::DecodeSynchronously
+  vtable  11 Image::IsBufferingAllowed
+  vtable  12 Image::DrawCorruptImageSign
+  vtable  13 Image::BeginScanlineDrawing
+  vtable  14 Image::EndScanlineDrawing
+  vtable  15 Image::DrawScanline
+  vtable  16 Image::GetScanlineDiff
+  vtable  17 Image::IsTransparent
+  vtable  18 Image::HasAlphaChannel
+  vtable  19 Image::GetTransparentColor
+  vtable  20 Image::IsFullTraversingEnabled
+  vtable  21 Image::GetFrameXPos
+  vtable  22 Image::GetFrameWidth
+  vtable  23 Image::GetFrameHeight
+
+class Image::CleanupDrawingObtainer size=0x4 align=4  # Gui/Image.hpp
+  0x00 m_image const Image &
+
+class Image::MetaData size=0x10 align=4  # Gui/Image.hpp
+  0x00 m_width XYDIM
+  0x02 m_height XYDIM
+  0x04 m_bpp INT8
+  0x05 m_color_space INT8
+  0x08 m_frame_count INT
+  0x0c m_repeat_count INT
+
 class ImageBox size=0x60 align=4  # Gui/ImageBox.hpp
   0x00 base DrawableObject
   0x24 m_bits <anonymous struct> size=0x4
@@ -1066,6 +1176,8 @@ class ImageBoxView size=0x8 align=4  # Gui/ImageBox.hpp
   vtable   4 ImageBoxView::Draw
   vtable   5 View::Update
 
+class ImageFactory size=0x1 dsize=0x0 align=1  # AddOns/MultiMedia/ImageFactory.hpp
+
 class ImageFileFilter size=0x8 dsize=0x5 align=4  # Afs/Rfs/FileFilter.hpp
   0x00 base FileFilter
   0x04 m_filter_dirs BOOLEAN
@@ -1075,12 +1187,37 @@ class ImageFileFilter size=0x8 dsize=0x5 align=4  # Afs/Rfs/FileFilter.hpp
   vtable   3 ImageFileFilter::~ImageFileFilter
   vtable   4 ImageFileFilter::Complies
 
+class ImageIncrementalPdcUpdater size=0x18 dsize=0x17 align=4  # Gui/Image.hpp
+  0x00 base IncrementalPdcUpdater
+  vtable   0 0
+  vtable   1 0
+  vtable   2 ImageIncrementalPdcUpdater::~ImageIncrementalPdcUpdater
+  vtable   3 ImageIncrementalPdcUpdater::~ImageIncrementalPdcUpdater
+  vtable   4 ImageIncrementalPdcUpdater::SendProgressMsg
+  vtable   5 ImageIncrementalPdcUpdater::SendInterruptedMsg
+
 class ImageObtainer size=0xc align=4  # Gui/ImageObtainer.hpp
   0x00 base ObjectObtainer
   vtable   0 0
   vtable   1 0
   vtable   2 ImageObtainer::~ImageObtainer
   vtable   3 ImageObtainer::~ImageObtainer
+
+class IncrementalPdcUpdater size=0x18 dsize=0x17 align=4  # Gui/Image.hpp
+  0x00 _vptr.IncrementalPdcUpdater int (**)(...)
+  0x04 m_client const void *
+  0x08 m_max_delay INT
+  0x0c m_ticks Ticks
+  0x10 m_main_display Display *
+  0x14 m_to_main_display BOOLEAN
+  0x15 m_updated_main_display BOOLEAN
+  0x16 m_finished BOOLEAN
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 __cxa_pure_virtual
 
 class InputCharMsg size=0x8 align=4  # Kernel/MsgTypes.hpp
   0x00 base Message
@@ -1312,6 +1449,13 @@ class Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > > size=0x8 al
   vtable   1 0
   vtable   2 Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > >::~Linkable
   vtable   3 Linkable<SimpleMapElem<WString, NiSharedPtr<StorageDevice> > >::~Linkable
+
+class Linkable<Threadlet> size=0x8 align=4  # Auxiliary/Linkable.hpp
+  0x00 base LinkableBase
+  vtable   0 0
+  vtable   1 0
+  vtable   2 Linkable<Threadlet>::~Linkable
+  vtable   3 Linkable<Threadlet>::~Linkable
 
 class Linkable<Timer> size=0x8 align=4  # Auxiliary/Linkable.hpp
   0x00 base LinkableBase
@@ -2219,6 +2363,20 @@ class Thread size=0x20 align=4  # Kernel/Os/Nuc32/Thread.hpp
   vtable   3 0
   vtable   4 __cxa_pure_virtual
 
+class Threadlet size=0x1c align=4  # Kernel/Threadlet.hpp
+  0x00 base Linkable<Threadlet>
+  0x08 m_block BOOLEAN
+  0x0c m_context ExecutionContext *
+  0x10 m_condition BooleanCondition
+  vtable   0 0
+  vtable   1 0
+  vtable   2 0
+  vtable   3 0
+  vtable   4 __cxa_pure_virtual
+  vtable   5 Threadlet::OnEndOfExecute
+  vtable   6 Threadlet::GetReqStackSize
+  vtable   7 Threadlet::ReleaseInstance
+
 class ThreadletNotificationMsg size=0x10 align=4  # Kernel/MsgTypes.hpp
   0x00 base ContextMsg
   0x0c m_threadlet Threadlet *
@@ -2252,6 +2410,17 @@ class TimeSpan size=0x4 align=4  # Auxiliary/TimeSpan.hpp
 class TimeZone size=0x8 dsize=0x5 align=4  # Auxiliary/TimeZone.hpp
   0x00 m_offset INT
   0x04 m_dst_ind TimeZone::DstIndication
+
+class TimeoutCondition size=0x2c align=4  # Kernel/Condition.hpp
+  0x00 base BooleanCondition
+  0x0c m_timer_expired BOOLEAN
+  0x10 m_timer TriggerTimer<TimeoutCondition>
+  vtable   0 0
+  vtable   1 0
+  vtable   2 TimeoutCondition::~TimeoutCondition
+  vtable   3 TimeoutCondition::~TimeoutCondition
+  vtable   4 BooleanCondition::IsTrue
+  vtable   5 TimeoutCondition::OnTimer
 
 class Timer size=0x18 align=4  # Kernel/Timer.hpp
   0x00 base Linkable<Timer>
@@ -2288,6 +2457,15 @@ class TriggerTimer<ImageBox> size=0x1c align=4  # Auxiliary/TriggerTimer.hpp
   vtable   2 TriggerTimer<ImageBox>::~TriggerTimer
   vtable   3 TriggerTimer<ImageBox>::~TriggerTimer
   vtable   4 TriggerTimer<ImageBox>::OnTimer
+
+class TriggerTimer<TimeoutCondition> size=0x1c align=4  # Auxiliary/TriggerTimer.hpp
+  0x00 base Timer
+  0x18 m_t TimeoutCondition *
+  vtable   0 0
+  vtable   1 0
+  vtable   2 TriggerTimer<TimeoutCondition>::~TriggerTimer
+  vtable   3 TriggerTimer<TimeoutCondition>::~TriggerTimer
+  vtable   4 TriggerTimer<TimeoutCondition>::OnTimer
 
 class UserDispatcher size=0x8 align=4  # Kernel/UserDispatcher.hpp
   0x00 base Dispatcher

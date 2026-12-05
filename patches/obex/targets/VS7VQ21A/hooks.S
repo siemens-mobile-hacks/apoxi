@@ -35,6 +35,34 @@ PATCH conndisc_bound, 0xA0B1E7DC, 6
 PATCH lco_accept_connect, 0xA08CCEBA, 2
 	nop
 
+PATCH thumbnail_any_size, 0xA09B37CE, 2
+	b 0xa09b37f0
+
+PATCH thumbnail_veneer, 0xA09B37D0, 12
+	VENEER veneer_schedule_thumbnail, pfe_schedule_thumbnail
+
+PATCH thumbnail_in_background, 0xA09B7620, 4
+	bl veneer_schedule_thumbnail
+
+PATCH ms_register_without_thumbnail, 0xA09B7626, 2
+	b 0xa09b7632
+
+PATCH thumbnail_in_background_typed, 0xA09B773E, 4
+	bl veneer_schedule_thumbnail
+
+PATCH image_view_any_size, 0xA0A27AFA, 2
+	b 0xa0a27b22
+
+PATCH image_view_file_size_limit, 0xA0A65272, 4
+	movs r1, #MS_MAX_FILE_SIZE >> 16
+	lsls r1, r1, #16
+
+PATCH jpeg_get_small_main_heap, 0xA0B5BA1C, 2
+	movs r1, #0
+
+PATCH jpeg_get_large_main_heap, 0xA0B5BA36, 2
+	movs r1, #0
+
 PATCH ms_type_java_size_limit, 0xA09B188A, 4
 	movs r1, #MS_MAX_FILE_SIZE >> 16
 	lsls r1, r1, #16

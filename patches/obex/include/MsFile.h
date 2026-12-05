@@ -3,6 +3,7 @@
 #include <MsDateTime.h>
 #include <MsFileInfo.h>
 
+class BinData;
 
 #if defined(PANASONIC_VS7VQ21A)
 const INT MS_FILE_MODE = 7;
@@ -16,7 +17,11 @@ class MsFile {
 		~MsFile();
 		INT Open(UINT16 id, INT mode);
 		INT GetInfo(MsFileInfo &info);
+		INT Write(const void *data, UINT32 offset, UINT32 length);
 		INT Close();
+#if defined(PANASONIC_VS7VQ21A)
+		INT CreateThumbnail(BinData *source, INT write_mode, INT from_file, UINT16 id);
+#endif
 		INT GetFolderName(UINT16 folder, WCHAR *name, MsDateTime *date);
 #if !defined(PANASONIC_VS7VQ21A)
 		BOOLEAN FindFolder(const WString &name, INT category_type, UINT16 *folder);
