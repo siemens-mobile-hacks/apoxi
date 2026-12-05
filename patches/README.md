@@ -10,6 +10,7 @@ Erased flash:
 |---|---|---|
 | 705PVA57 | 0xA198029E | 0xA1E80000 |
 | 705PVA58 | 0xA198027E | 0xA1E80000 |
+| VS7VQ21A | 0xA0EE689C | 0xA0FA0000 |
 
 Taken by patches:
 
@@ -17,3 +18,4 @@ Taken by patches:
 |---|---|---|---|
 | 705PVA57 | obex | 0xA1981000 | 0x8000 |
 | 705PVA58 | obex | 0xA1981000 | 0x8000 |
+| VS7VQ21A | obex | 0xA0EE7000 | 0x8000 |

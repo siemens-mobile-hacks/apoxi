@@ -13,6 +13,15 @@ PROVIDE(sprintf = 0xA029ECF5);
 PROVIDE(strcmp = 0xA02A0DD4);
 PROVIDE(strlen = 0xA029E481);
 
+/* Auxiliary: BinData */
+PROVIDE(_ZN7BinDataC2Es = 0xA0E07FD7);
+PROVIDE(_ZN7BinDataD2Ev = 0xA0E07FEF);
+PROVIDE(_ZN7BinDataD0Ev = 0xA0E07FF1);
+PROVIDE(_ZN7BinData15ReleaseInstanceEv = 0xA0E07FB7);
+PROVIDE(_ZNK7BinData5CloneEv = 0xA0E07FC9);
+PROVIDE(_ZNK7BinData12ObtainMemMapEmm = 0xA0E07FCF);
+PROVIDE(_ZNK7BinData13ReleaseMemMapEPP6MemMap = 0xA0E07FD5);
+
 /* Auxiliary: WString, String */
 PROVIDE(_ZN7WStringC1Ev = 0xA0FBB5C5);
 PROVIDE(_ZN7WStringC2Ev = 0xA0FBB5C5);
@@ -121,6 +130,7 @@ PROVIDE(_ZN11FileBinData14CreateInstanceERK11NiSharedPtrI4FileE = 0xA1097143);
 
 /* Obex */
 PROVIDE(_ZNK10ObexServer15IsBoundToTargetEv = 0xA106E569);
+PROVIDE(_ZN14ObexDataServer14SetGetFragSizeEj = 0xA118BF0F);
 PROVIDE(_ZN14ObexDataServer21GetResponseHeaderListEv = 0xA118BF2D);
 PROVIDE(_ZN14ObexDataServer10AcceptDataEP8DataSinkmc = 0xA118BFF9);
 PROVIDE(_ZN14ObexDataServer11ProvideDataEP7BinDatac = 0xA118C081);
@@ -128,4 +138,5 @@ PROVIDE(_ZN14ObexHeaderList9AddHeaderEiRK7WString = 0xA10C474B);
 PROVIDE(_ZN14ObexHeaderList9AddHeaderEim = 0xA10C4881);
 PROVIDE(_ZNK14ObexHeaderList4FindEN10ObexHeader8HeaderIdENS_13ConstIteratorE = 0xA10C4949);
 PROVIDE(_ZNK10ObexHeader9ToWStringEv = 0xA10B7349);
+PROVIDE(_ZNK10ObexHeader8ToStringEv = 0xA10B7395);
 PROVIDE(_ZNK10ObexHeader6ToLongEv = 0xA10B73F5);

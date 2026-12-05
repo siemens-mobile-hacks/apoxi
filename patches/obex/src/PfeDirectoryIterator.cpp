@@ -52,5 +52,7 @@ void PfeDirectoryIterator::Load() {
 	}
 	delete reader;
 	current.Reset();
+#if !APOXI_NO_RFS_LAST_ERROR
 	m_last_error = File::EndOfDirectoryError;
+#endif
 }

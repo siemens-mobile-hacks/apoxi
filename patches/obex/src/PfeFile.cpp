@@ -91,12 +91,14 @@ BOOLEAN PfeFile::DoRead(void *buffer, UINT32 offset, UINT32 max_count, UINT32 &b
 	return TRUE;
 }
 
+#if !APOXI_NO_FILE_STREAMING
 BOOLEAN PfeFile::DoReadStreaming(void *buffer, UINT32 count, UINT32 &bytes_read) {
 	if (!DoRead(buffer, m_state.m_cur_file_pos, count, bytes_read))
 		return FALSE;
 	m_state.m_cur_file_pos += bytes_read;
 	return TRUE;
 }
+#endif
 
 BOOLEAN PfeFile::Fail(Error error) const {
 	m_state.m_last_error = error;

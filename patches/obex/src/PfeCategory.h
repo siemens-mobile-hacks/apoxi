@@ -9,3 +9,5 @@ struct PfeCategory {
 
 extern const PfeCategory PFE_CATEGORIES[];
 extern const uint32_t PFE_CATEGORY_COUNT;
+
+bool PfeIsCategoryFolder(uint16_t folder);
