@@ -1009,18 +1009,18 @@ class IconSet::IconElem size=0x10 align=4  # Gui/IconSet.hpp
 class IconState size=0x1 align=1  # Gui/IconState.hpp
   0x00 m_state UINT8
 
-class Image size=0x38 align=4  # Gui/Image.hpp
+class Image size=0x24 align=4  # Gui/Image.hpp
   0x00 base ObtainableObject
-  0x1c m_meta_data Image::MetaData
-  0x2c m_bits <anonymous struct> size=0x4
-    0x2c:0:1 previous_frame UINT
-    0x2c:1:1 is_currently_decoded UINT
-    0x2c:2:1 stop_decoding UINT
-    0x2c:3:1 send_progress UINT
-    0x2c:4:8 error_code UINT
-    0x2d:4:1 obtain_bgr_images UINT
-  0x30 m_threadlet_count INT
-  0x34 m_bmp_buffer Image::BitmapPtr *
+  0x08 m_meta_data Image::MetaData
+  0x18 m_bits <anonymous struct> size=0x4
+    0x18:0:1 previous_frame UINT
+    0x18:1:1 is_currently_decoded UINT
+    0x18:2:1 stop_decoding UINT
+    0x18:3:1 send_progress UINT
+    0x18:4:8 error_code UINT
+    0x19:4:1 obtain_bgr_images UINT
+  0x1c m_threadlet_count INT
+  0x20 m_bmp_buffer Image::BitmapPtr *
   vtable   0 0
   vtable   1 0
   vtable   2 0
@@ -1900,10 +1900,9 @@ class ObjectObtainer size=0xc align=4  # Auxiliary/ObjectObtainer.hpp
   vtable   2 ObjectObtainer::~ObjectObtainer
   vtable   3 ObjectObtainer::~ObjectObtainer
 
-class ObtainableObject size=0x1c align=4  # Auxiliary/ObjectObtainer.hpp
+class ObtainableObject size=0x8 align=4  # Auxiliary/ObjectObtainer.hpp
   0x00 _vptr.ObtainableObject int (**)(...)
   0x04 m_obtain_count INT
-  0x08 m_mutex Mutex
   vtable   0 0
   vtable   1 0
   vtable   2 ObtainableObject::~ObtainableObject

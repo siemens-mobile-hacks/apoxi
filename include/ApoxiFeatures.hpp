@@ -237,6 +237,17 @@
 #error "APOXI_NO_WXSTRCMP_LOCALE must be defined as 0 or 1"
 #endif
 
+// ObtainableObject: no Mutex m_mutex (size 8, so Image is 0x24 with m_meta_data @+0x8).
+// Headers: Auxiliary/ObjectObtainer.hpp.
+// Found: LEOPARD_V3_2.3.19.9 (VS7 ObtainableObject ctor a0843664, Image ctor a08461d8).
+// Confirmed: LEOPARD_V2_2.3.16.4 (VS3 ObtainableObject ctor a077ce4c).
+// Not in: VENUS_V1_2.10.27, VENUS_V1_2.10.26, MERCURY_V1_2.10.37, MERCURY_V1_2.10.38, GAIA_V1_02.10.41,
+// GAIA_V1_02.10.42, SON80_V1_2.10.15, SON80_V1_2.10.15.26, 2.13.0 (705p ObtainableObject ctor a0f0b97c constructs
+// the Mutex @+0x8).
+#if !defined(APOXI_NO_OBTAINABLE_OBJECT_MUTEX) || (APOXI_NO_OBTAINABLE_OBJECT_MUTEX != 0 && APOXI_NO_OBTAINABLE_OBJECT_MUTEX != 1)
+#error "APOXI_NO_OBTAINABLE_OBJECT_MUTEX must be defined as 0 or 1"
+#endif
+
 // ImageBox: INT m_decoded_frame_count after m_frame_count.
 // Headers: Gui/ImageBox.hpp.
 // Found: VENUS_V1_2.10.27 (705p OnMessage a0fd463c, InitProperties a0fd346c).

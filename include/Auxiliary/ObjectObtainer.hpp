@@ -21,7 +21,9 @@ class ObtainableObject {
 
     private:
         INT m_obtain_count;
+#if !APOXI_NO_OBTAINABLE_OBJECT_MUTEX
         Mutex m_mutex;
+#endif
 
         friend class ObjectObtainer;
         void AddObtainCount(INT cnt);
