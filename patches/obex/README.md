@@ -1,6 +1,6 @@
 # obex
 
-OBEX FTP over Bluetooth to the phone's file systems, for 705P and VS7.
+OBEX FTP over Bluetooth to the phone's file systems, for 705P and VS7. On VS7 the patch also changes the phone outside OBEX.
 
 ```
 cmake -S patches/obex -B patches/obex/build
@@ -16,6 +16,10 @@ The build gives one `obex_<firmware>.vkp` per supported firmware.
 - A PUT that does not fit gets `Request Entity Too Large`, and the old file stays. A PUT that ends with an error, an abort or a disconnect leaves no file behind.
 
 ## VS7 only
+
+These changes apply to the whole phone:
+
+- My Stuff accepts files of any type up to 0xFF0000 bytes, the limit of its database. Stock limits are 1 MB, and 300 KB for Java.
 
 ### Transfer speed
 

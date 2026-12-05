@@ -4,6 +4,8 @@
 PATCH_FREE 0xA0EE7000, 0x8000
 
 	.equ OBEX_RESP_OK, 0x20
+	.equ MS_MAX_FILE_SIZE, 0xFF0000
+	.equ MS_MAX_STORED_SIZE, 0xFFFFFF
 
 	.equ NAME_FORMAT_STR, 0xA08CEBD0
 	.equ NAME_FORMAT_ADD, 0xA08CE8DC
@@ -32,6 +34,44 @@ PATCH conndisc_bound, 0xA0B1E7DC, 6
 
 PATCH lco_accept_connect, 0xA08CCEBA, 2
 	nop
+
+PATCH ms_type_java_size_limit, 0xA09B188A, 4
+	movs r1, #MS_MAX_FILE_SIZE >> 16
+	lsls r1, r1, #16
+
+PATCH ms_type_size_limit, 0xA09B1894, 4
+	movs r1, #MS_MAX_FILE_SIZE >> 16
+	lsls r1, r1, #16
+
+PATCH_DATA ms_type_video_size_limit, 0xA09B19D8, 4
+	.word MS_MAX_STORED_SIZE
+
+PATCH ms_create_java_size_limit, 0xA09B4436, 4
+	movs r2, #MS_MAX_FILE_SIZE >> 16
+	lsls r2, r2, #16
+
+PATCH ms_create_size_limit, 0xA09B4456, 4
+	movs r2, #MS_MAX_FILE_SIZE >> 16
+	lsls r2, r2, #16
+
+PATCH_DATA ms_create_video_size_limit, 0xA09B45E8, 4
+	.word MS_MAX_STORED_SIZE
+
+PATCH lco_put_large_limit, 0xA08CDEB8, 2
+	nop
+
+PATCH_DATA lco_put_size_limit, 0xA08CE1F0, 4
+	.word MS_MAX_FILE_SIZE
+
+PATCH lco_put_headers_large_limit, 0xA09BCA78, 2
+	nop
+
+PATCH_DATA lco_put_headers_size_limit, 0xA09BCB7C, 4
+	.word MS_MAX_FILE_SIZE
+
+PATCH lco_put_headers_other_size_limit, 0xA09BCD80, 4
+	movs r1, #MS_MAX_FILE_SIZE >> 16
+	lsls r1, r1, #16
 
 PATCH root_on_connect, 0xA08CDC1E, 2
 	movs r1, #FOLDER_ROOT
