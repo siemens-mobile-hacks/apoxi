@@ -27,6 +27,7 @@ set(OBEX_SOURCES
 set(OBEX_SOURCES_VS7VQ21A
 	src/bind_retry.cpp
 	src/bt_stack.cpp
+	src/ffs_reserved_space.cpp
 	src/pfe_thumbnail.cpp
 	src/PfeThumbnailThreadlet.cpp)
 

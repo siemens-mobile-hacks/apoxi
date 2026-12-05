@@ -35,6 +35,18 @@ PATCH conndisc_bound, 0xA0B1E7DC, 6
 PATCH lco_accept_connect, 0xA08CCEBA, 2
 	nop
 
+PATCH_DATA ffs_no_typed_reservations, 0xA06F2D30, 0x114
+	.space 0x114
+
+PATCH ffs_free_space_any_type, 0xA0536F18, 8
+	.arm
+	mov r0, #0
+	nop
+	.thumb
+
+PATCH ffs_reserved_space, 0xA0536CBC, 12
+	ARM_VENEER veneer_ffs_reserved_space, ffs_reserved_space_by_type
+
 PATCH thumbnail_any_size, 0xA09B37CE, 2
 	b 0xa09b37f0
 
