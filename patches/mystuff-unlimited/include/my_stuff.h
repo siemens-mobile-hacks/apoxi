@@ -30,8 +30,10 @@ enum MsResult {
 
 INT MsGetSubfolders(INT client, UINT16 *ids, UINT32 bytes, UINT32 &count, INT category_type);
 INT MsGetFiles(INT client, UINT16 *ids, UINT32 bytes, UINT32 &count, INT folder);
-#if !defined(PANASONIC_VS7VQ21A)
+#if defined(PANASONIC_VS7VQ21A)
+INT MsGetFreeSpace(INT client, UINT32 &free_bytes, INT category_type, UINT32 *free_permille);
+#else
 INT MsGetFreeSpace(INT client, UINT32 &free_bytes);
+#endif
 
 extern UINT32 ms_capacity;
-#endif

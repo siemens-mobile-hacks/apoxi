@@ -25,22 +25,14 @@ void PfeStorageDevice::Install() {
 		Register(StorageDevicePtr(device));
 }
 
-#if defined(PANASONIC_VS7VQ21A)
-UINT32 PfeStorageDevice::GetFreeVolumeSize() const {
-	return VOLUME_SIZE_ERROR;
-}
-
-UINT32 PfeStorageDevice::GetTotalVolumeSize() const {
-	return VOLUME_SIZE_ERROR;
-}
-
-UINT32 PfeStorageDevice::GetUsedVolumeSize() const {
-	return VOLUME_SIZE_ERROR;
-}
-#else
 UINT32 PfeStorageDevice::GetFreeVolumeSize() const {
 	UINT32 free_bytes = 0;
-	return MsGetFreeSpace(MS_CLIENT_LCOBEX, free_bytes) == MsOk ? free_bytes : VOLUME_SIZE_ERROR;
+#if defined(PANASONIC_VS7VQ21A)
+	INT result = MsGetFreeSpace(MS_CLIENT_LCOBEX, free_bytes, MsCategoryPictures, nullptr);
+#else
+	INT result = MsGetFreeSpace(MS_CLIENT_LCOBEX, free_bytes);
+#endif
+	return result == MsOk ? free_bytes : VOLUME_SIZE_ERROR;
 }
 
 UINT32 PfeStorageDevice::GetTotalVolumeSize() const {
@@ -53,7 +45,6 @@ UINT32 PfeStorageDevice::GetUsedVolumeSize() const {
 		return VOLUME_SIZE_ERROR;
 	return free_bytes < ms_capacity ? ms_capacity - free_bytes : 0;
 }
-#endif
 
 BOOLEAN PfeStorageDevice::IsDirectory(const Pathname &pathname) const {
 	PfeNode::Kind kind = PfeNode::Resolve(pathname).kind;

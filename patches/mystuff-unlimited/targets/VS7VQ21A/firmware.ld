@@ -16,6 +16,8 @@ PROVIDE(MyStuffServiceGuid = 0xA0BE684C);
 PROVIDE(_ZTV22MyStuffDeleteFileInput = 0xA0D403B4);
 PROVIDE(_ZN22MyStuffDeleteFileInputD1Ev = 0xA0B980E9);
 PROVIDE(_ZN22MyStuffDeleteFileInputD2Ev = 0xA0B980E9);
+PROVIDE(_Z14MsGetFreeSpaceiRmiPm = 0xA09B137F);
+PROVIDE(ms_capacity = 0xB0BE17F8);
 
 /* MMI */
 PROVIDE(_Z12FitImageSizePK5ImagePsS2_ = 0xA0924645);
