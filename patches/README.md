@@ -19,6 +19,9 @@ Taken by patches:
 | 705PVA57 | obex | 0xA1981000 | 0x8000 |
 | 705PVA58 | obex | 0xA1981000 | 0x8000 |
 | VS7VQ21A | obex | 0xA0EE7000 | 0x8000 |
+| 705PVA57 | storage-fixes | 0xA1989000 | 0x2000 |
+| 705PVA58 | storage-fixes | 0xA1989000 | 0x2000 |
+| VS7VQ21A | storage-fixes | 0xA0EEF000 | 0x1000 |
 | 705PVA57 | bt-speedup | 0xA198B000 | 0x1000 |
 | 705PVA58 | bt-speedup | 0xA198B000 | 0x1000 |
 | VS7VQ21A | bt-speedup | 0xA0EF0000 | 0x800 |
