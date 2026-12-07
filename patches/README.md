@@ -19,3 +19,6 @@ Taken by patches:
 | 705PVA57 | obex | 0xA1981000 | 0x8000 |
 | 705PVA58 | obex | 0xA1981000 | 0x8000 |
 | VS7VQ21A | obex | 0xA0EE7000 | 0x8000 |
+| 705PVA57 | bt-speedup | 0xA198B000 | 0x1000 |
+| 705PVA58 | bt-speedup | 0xA198B000 | 0x1000 |
+| VS7VQ21A | bt-speedup | 0xA0EF0000 | 0x800 |
