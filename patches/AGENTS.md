@@ -28,7 +28,10 @@ Assembler cannot be type-checked, so it does only what C++ cannot: change firmwa
 - An in-place change stays inside the firmware function it patches: its branches target that function. Logic and decisions happen in C++; the in-place change hands objects and values to it as arguments.
 - Where an in-place change must read a firmware field itself, the offset comes from a macro that the C++ code checks against the declaration with `static_assert`.
 - Each patch takes its free flash area with one `PATCH_FREE <origin>, <length>` line in its `hooks.S`. Record the area in the tables of `patches/README.md`; areas of patches installed together must not overlap.
-- Patch code is out of Thumb `BL` range from the firmware, so the firmware reaches it through a `VENEER` or a vtable slot. A veneer goes into firmware code that the patch made unreachable (for example, a block skipped by a patched branch); show that nothing else reaches that block before using it. `VENEER` takes 12 bytes and is called with `BL`; where only 8 bytes are free, `ARM_VENEER` is called with `BLX`.
+- Patch code is out of Thumb `BL` range from the firmware, so Thumb code reaches it through a vtable slot, a long call inside the in-place change, or a `VENEER`, in this order of preference. ARM code reaches it with a plain `B` or `BL`, whose ±32 MB cover the whole flash.
+  - A bridge in patch code that an in-place change jumps to may branch back to a point of the same firmware function where its paths join.
+  - A long call loads the address from a literal in the same `PATCH` and calls it: `ldr rX, 1f`, `blx rX`, then `.p2align 2` and `1: .word <symbol>`. Start such a `PATCH` at a 4-aligned address, so that the assembler computes the literal offset as the CPU does, and use a register the firmware code does not need afterwards.
+  - A veneer goes into firmware code that the same patch made unreachable (for example, a block skipped by a patched branch); show that nothing else reaches that block before using it. `VENEER` takes 12 bytes and is called with `BL`; where only 8 bytes are free, `ARM_VENEER` is called with `BLX`. Patches never share a veneer.
 - Macros shared between assembler and C++ live in a header with only preprocessor content, so that the assembler can include it.
 
 ## Runtime constraints
