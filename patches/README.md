@@ -1,5 +1,14 @@
 # Firmware patches
 
+| Patch | For users | What it does |
+|---|---|---|
+| [obex-ftp](obex-ftp/README.md) | OBEX FTP | OBEX FTP over Bluetooth to every storage device |
+| [bt-speedup](bt-speedup/README.md) | Fast Bluetooth | faster link to the Bluetooth chip, larger stack packets, EDR on 705P |
+| [storage-fixes](storage-fixes/README.md) | Storage fixes | FFS as one pool, storage device methods that assert or lie in the firmware |
+| [mystuff-unlimited](mystuff-unlimited/README.md) | My Stuff unlimited | My Stuff as the storage device `pfe`, no size limits, large pictures, thumbnails after the save |
+
+Each patch is meant to work installed alone; installed together they give the full speed and access. Only the four together on 705P have been tested on a phone.
+
 ## Free flash
 
 Patches installed together must not overlap.
@@ -16,9 +25,9 @@ Taken by patches:
 
 | Firmware | Patch | Origin | Length |
 |---|---|---|---|
-| 705PVA57 | obex | 0xA1981000 | 0x8000 |
-| 705PVA58 | obex | 0xA1981000 | 0x8000 |
-| VS7VQ21A | obex | 0xA0EE7000 | 0x8000 |
+| 705PVA57 | obex-ftp | 0xA1981000 | 0x8000 |
+| 705PVA58 | obex-ftp | 0xA1981000 | 0x8000 |
+| VS7VQ21A | obex-ftp | 0xA0EE7000 | 0x8000 |
 | 705PVA57 | storage-fixes | 0xA1989000 | 0x2000 |
 | 705PVA58 | storage-fixes | 0xA1989000 | 0x2000 |
 | VS7VQ21A | storage-fixes | 0xA0EEF000 | 0x1000 |

@@ -4,6 +4,7 @@
 PATCH_FREE 0xA1981000, 0x8000
 
 	.equ OBEX_RESP_OK, 0x20
+	.equ GOEP_RESEND_DELAY_MS, 1
 	.equ GOEP_LINK_POLICY_NO_SNIFF, 0x1c87
 
 	.equ NAME_FORMAT_STR, 0xA0FB77C8
@@ -56,6 +57,59 @@ PATCH lco_connect_no_pim2, 0xA0FB6058, 2
 	nop
 PATCH lco_connect_no_pim3, 0xA0FB605A, 2
 	nop
+
+PATCH goep_buffer_alloc, 0xA0129F1C, 24
+	b 0xa0129f40
+	movs r0, r4
+	ldr r3, 1f
+	blx r3
+	cmp r0, #0
+	bne 0xa0129f3a
+	b 0xa0129f34
+	.p2align 2
+1:	.word fs_bt_goep_buffer
+
+PATCH obex_handle_buffer, 0xA012221C, 24
+	adds r0, r0, #1
+	strb r0, [r2, #1]
+	ldr r0, [r6, #12]
+	str r0, [r4, #4]
+	movs r0, r4
+	movs r1, r6
+	ldr r2, 1f
+	blx r2
+	mov r3, sp
+	b 2f
+	.p2align 2
+1:	.word fs_bt_obex_handle_buffer
+2:
+
+PATCH_DATA goep_param_resend_delay, 0xA1971C0C, 4
+	.word GOEP_RESEND_DELAY_MS
+PATCH_DATA goep_param_max_packet, 0xA1971C14, 4
+	.word OBEX_MAX_PACKET
+
+PATCH obex_server_credit_threshold, 0xA01221E8, 2
+	movs r2, #RFCOMM_CREDIT_THRESHOLD
+PATCH obex_server_credit_grant, 0xA01221EA, 2
+	movs r1, #RFCOMM_CREDIT_GRANT
+PATCH obex_server_max_frame, 0xA01221F4, 2
+	movs r2, #RFCOMM_MAX_FRAME / 4
+PATCH obex_server_max_frame_scale, 0xA01221FA, 2
+	lsls r2, r2, #2
+
+PATCH obex_body_room, 0xA0ED8722, 2
+	subs r0, #OBEX_BODY_RESERVE
+PATCH obex_in_buffer_size, 0xA0ED8CE2, 2
+	lsls r1, r1, #OBEX_MAX_PACKET_SHIFT
+PATCH obex_in_room_check, 0xA0ED8E64, 2
+	lsls r1, r1, #OBEX_MAX_PACKET_SHIFT
+PATCH obex_in_request, 0xA0ED8EB6, 2
+	lsls r2, r2, #OBEX_MAX_PACKET_SHIFT
+PATCH obex_put_room_check, 0xA0EBE2C6, 2
+	lsls r1, r1, #OBEX_MAX_PACKET_SHIFT
+PATCH obex_put_request, 0xA0EBE2F8, 2
+	lsls r2, r2, #OBEX_MAX_PACKET_SHIFT
 
 PATCH_DATA goep_max_packet, 0xA0121758, 4
 	.word OBEX_MAX_PACKET
@@ -113,7 +167,24 @@ PATCH cave_transfer, 0xA0FB6250, 2
 	b 0xa0fb6288
 PATCH veneers2, 0xA0FB6254, 0x34
 	VENEER veneer_conndisc_bound, obex_conndisc_bound
+	VENEER veneer_release_request_mutex, release_request_mutex_bridge
 
+PATCH release_request_mutex_call, 0xA1017F54, 4
+	bl veneer_release_request_mutex
+
+	.text
+	.thumb_func
+release_request_mutex_bridge:
+	movs r1, r7
+	movs r2, r5
+	ldr r3, =fs_release_request_mutex
+	bx r3
+	.ltorg
+
+PATCH_DATA vt_on_bind, 0xA170F0B8, 4
+	.word fs_on_bind
+PATCH_DATA vt_on_close, 0xA170F0C0, 4
+	.word fs_on_close
 PATCH_DATA vt_on_connect, 0xA170F100, 4
 	.word fs_on_connect
 PATCH_DATA vt_on_put_headers, 0xA170F110, 4
@@ -137,5 +208,3 @@ PATCH_DATA vt_app_put_del, 0xA173FC5C, 4
 	.word fs_app_put_del
 PATCH_DATA vt_app_put_data_comp, 0xA173FC60, 4
 	.word fs_app_put_data_comp
-PATCH_DATA vt_app_put_comp, 0xA173FC64, 4
-	.word fs_app_put_comp

@@ -1,5 +1,6 @@
 #pragma once
 #include <Auxiliary/WString.hpp>
+#include <FsBindRetry.h>
 
 class DataSink;
 
@@ -14,4 +15,8 @@ struct LcObexPutInfo {
 	};
 	WString name;
 	UINT16 id;
+	FsBindRetry bind_retry;
 };
+
+static_assert(__builtin_offsetof(LcObexPutInfo, bind_retry) == 0xe, "LcObexPutInfo layout");
+static_assert(sizeof(LcObexPutInfo) == 0x10, "LcObexPutInfo size");

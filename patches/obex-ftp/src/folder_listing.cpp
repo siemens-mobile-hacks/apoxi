@@ -8,11 +8,26 @@
 #include <string.h>
 #include <LcObexXmlBuffer.h>
 #include "folder_listing.h"
-#include "PfeCategory.h"
+#include "obex.h"
 
 namespace {
 
 const uint32_t MAX_ENTRIES = 2000;
+
+struct Category {
+	const wchar_t *name;
+	uint16_t folder;
+};
+
+const Category CATEGORIES[] = {
+	{L"Pictures", FOLDER_PICTURES},
+	{L"Sounds", FOLDER_SOUNDS},
+	{L"Videos", FOLDER_VIDEOS},
+#if !defined(PANASONIC_VS7VQ21A)
+	{L"Games", FOLDER_GAMES},
+	{L"Templates", FOLDER_TEMPLATES},
+#endif
+};
 
 const wchar_t *XmlEntity(wchar_t c) {
 	switch (c) {
@@ -93,9 +108,16 @@ bool FsListDirectory(const Path &dir) {
 	return true;
 }
 
+bool FsIsCategoryFolder(uint16_t folder) {
+	for (const Category &category : CATEGORIES) {
+		if (category.folder == folder)
+			return true;
+	}
+	return false;
+}
+
 bool FsListCategories() {
-	for (uint32_t i = 0; i < PFE_CATEGORY_COUNT; i++) {
-		const PfeCategory &category = PFE_CATEGORIES[i];
+	for (const Category &category : CATEGORIES) {
 		char number[8];
 		sprintf(number, "%.2d ", category.folder);
 		WString name(number);

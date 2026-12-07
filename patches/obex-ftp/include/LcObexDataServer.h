@@ -4,7 +4,6 @@
 #include <LcObexSetPathInfo.h>
 #include <LcObexPutInfo.h>
 #include <LcObexGetInfo.h>
-#include <FsBindRetry.h>
 
 class String;
 
@@ -30,9 +29,6 @@ class LcObexDataServer : public ObexDataServer {
 		virtual void OnPutComplete(ObexResult result);
 
 		UINT8 m_state;
-#if defined(PANASONIC_VS7VQ21A)
-		FsBindRetry m_bind_retry;
-#endif
 		LcObexSetPathInfo m_setpath;
 		LcObexPutInfo m_put;
 		LcObexGetInfo m_get;
@@ -40,7 +36,6 @@ class LcObexDataServer : public ObexDataServer {
 
 #if defined(PANASONIC_VS7VQ21A)
 static_assert(__builtin_offsetof(LcObexDataServer, m_state) == 0x9e, "LcObexDataServer layout");
-static_assert(__builtin_offsetof(LcObexDataServer, m_bind_retry) == 0x9f, "LcObexDataServer layout");
 static_assert(__builtin_offsetof(LcObexDataServer, m_put) == 0xa4, "LcObexDataServer layout");
 static_assert(__builtin_offsetof(LcObexDataServer, m_get) == 0xb4, "LcObexDataServer layout");
 static_assert(sizeof(LcObexDataServer) == 0xc0, "LcObexDataServer size");

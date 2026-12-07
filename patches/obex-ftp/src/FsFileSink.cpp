@@ -1,21 +1,32 @@
 #include <string.h>
+#include <Afs/Rfs/RootFileSystem.hpp>
+#include <Afs/Rfs/StorageDevice.hpp>
 #include "FsFileSink.h"
 #include "obex.h"
 
-#if APOXI_NO_RFS_DATA_ADAPTERS
 namespace {
 
 const uint32_t MIN_BUFFER_SIZE = 0x4000;
-const uint32_t FFS_SECTOR_DATA = 1022;
 const uint32_t PACKET_SIZE = OBEX_MAX_PACKET > MIN_BUFFER_SIZE ? OBEX_MAX_PACKET : MIN_BUFFER_SIZE;
-const uint32_t BUFFER_SIZE = PACKET_SIZE / FFS_SECTOR_DATA * FFS_SECTOR_DATA;
+
+uint32_t BufferSize(const FilePtr &file) {
+#if !APOXI_NO_STORAGE_GEOMETRY
+	StorageDevicePtr device = RootFileSystem::GetStorageDevice(file->GetStorageDeviceId());
+	UINT32 cluster = 0;
+	if (device.IsValid() && device->GetClusterSize(cluster) && cluster && cluster <= PACKET_SIZE)
+		return PACKET_SIZE / cluster * cluster;
+#endif
+	return PACKET_SIZE;
+}
 
 }
 
 FsFileSink::FsFileSink(const FilePtr &file, ExecutionContext *context, ContextExecuteMsg::CallbackFn flush,
 	void *flush_arg) :
 	DataSink(c_drm_invalid_local_id), m_file(file), m_context(context), m_flush(flush),
-	m_flush_arg(flush_arg), m_size(0), m_buffers{new uint8_t[BUFFER_SIZE], new uint8_t[BUFFER_SIZE]},
+	m_flush_arg(flush_arg), m_size(0),
+	m_buffer_size(BufferSize(file)),
+	m_buffers{new uint8_t[m_buffer_size], new uint8_t[m_buffer_size]},
 	m_active(m_buffers[0]), m_buffered(0), m_pending(nullptr), m_pending_offset(0), m_failed(false) {
 }
 
@@ -64,7 +75,7 @@ UINT32 FsFileSink::Write(UINT32 offset, const void *buf, UINT32 nbytes) {
 	const uint8_t *data = static_cast<const uint8_t *>(buf);
 	uint32_t left = nbytes;
 	while (left) {
-		uint32_t part = BUFFER_SIZE - m_buffered;
+		uint32_t part = m_buffer_size - m_buffered;
 		if (part > left)
 			part = left;
 		memcpy(m_active + m_buffered, data, part);
@@ -72,7 +83,7 @@ UINT32 FsFileSink::Write(UINT32 offset, const void *buf, UINT32 nbytes) {
 		m_size += part;
 		data += part;
 		left -= part;
-		if (m_buffered == BUFFER_SIZE) {
+		if (m_buffered == m_buffer_size) {
 			if (!FlushPending())
 				return 0;
 			QueueActive();
@@ -91,7 +102,7 @@ bool FsFileSink::FlushPending() {
 		return !m_failed;
 	uint8_t *pending = m_pending;
 	m_pending = nullptr;
-	if (!m_file->Write(pending, m_pending_offset, BUFFER_SIZE))
+	if (!m_file->Write(pending, m_pending_offset, m_buffer_size))
 		m_failed = true;
 	return !m_failed;
 }
@@ -106,10 +117,9 @@ bool FsFileSink::FlushActive() {
 
 void FsFileSink::QueueActive() {
 	m_pending = m_active;
-	m_pending_offset = m_size - BUFFER_SIZE;
+	m_pending_offset = m_size - m_buffer_size;
 	m_active = m_active == m_buffers[0] ? m_buffers[1] : m_buffers[0];
 	m_buffered = 0;
 	ContextExecuteMsg msg(m_context, m_flush, m_flush_arg);
 	MessageRouter::Post(msg);
 }
-#endif

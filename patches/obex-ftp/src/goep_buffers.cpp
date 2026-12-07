@@ -1,0 +1,56 @@
+#include <Kernel/Os/OsClass.hpp>
+#include <GoepConnection.h>
+#include <ObexHandle.h>
+#include <ObexRegisterServerReq.h>
+#include "obex.h"
+
+namespace {
+
+const UINT16 GOEP_CONNECTIONS = 2;
+const int OBEX_HANDLES = 4;
+
+UINT8 **ObexHandleBuffers(UINT8 *goep_buffers) {
+	return reinterpret_cast<UINT8 **>(goep_buffers + GOEP_CONNECTIONS * OBEX_MAX_PACKET);
+}
+
+UINT8 *AllocGoepBuffers() {
+	UINT32 size = GOEP_CONNECTIONS * OBEX_MAX_PACKET + OBEX_HANDLES * sizeof(UINT8 *);
+	UINT8 *buffers = static_cast<UINT8 *>(Os::Alloc(size));
+	if (!buffers)
+		return nullptr;
+	UINT8 **handle_buffers = ObexHandleBuffers(buffers);
+	for (int i = 0; i < OBEX_HANDLES; i++)
+		handle_buffers[i] = nullptr;
+	return buffers;
+}
+
+}
+
+extern "C" {
+
+UINT8 *fs_bt_goep_buffer(UINT32 index) {
+	UINT8 *buffer = index ? goep_connections[0].buffer + index * OBEX_MAX_PACKET : AllocGoepBuffers();
+	goep_connections[index].buffer = buffer;
+	return buffer;
+}
+
+void fs_bt_obex_handle_buffer(ObexHandle *handle, const ObexRegisterServerReq *req) {
+	handle->is_client = FALSE;
+	UINT8 *goep_buffers = goep_connections[0].buffer;
+	UINT8 *buffer = nullptr;
+	if (goep_buffers) {
+		UINT8 *&handle_buffer = ObexHandleBuffers(goep_buffers)[handle - obex_handles];
+		if (!handle_buffer)
+			handle_buffer = static_cast<UINT8 *>(Os::Alloc(OBEX_MAX_PACKET));
+		buffer = handle_buffer;
+	}
+	if (!buffer) {
+		handle->buffer = req->header_buffer;
+		handle->buffer_room = req->header_buffer_size - OBEX_HANDLE_RESERVE;
+		return;
+	}
+	handle->buffer = buffer;
+	handle->buffer_room = OBEX_MAX_PACKET - OBEX_HANDLE_RESERVE;
+}
+
+}

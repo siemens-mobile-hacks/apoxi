@@ -141,10 +141,10 @@ These rules apply to all code in the repository except the APOXI headers in `inc
 
 ## Review and commit
 
-- Build a project in `build/` next to its `CMakeLists.txt` (`cmake -S patches/obex -B patches/obex/build`); `build/` is ignored by git, and nothing from it is committed.
+- Build a project in `build/` next to its `CMakeLists.txt` (`cmake -S patches/obex-ftp -B patches/obex-ftp/build`); `build/` is ignored by git, and nothing from it is committed.
 - Before reporting a change as done: read every changed file and the whole diff (behavior first, then style), run `git diff --check`, and build with no warnings from the repository's own code outside `include/`.
 - Commit only after the user approves that commit.
-- Commit message: one line, `<area>: <lowercase imperative summary>`, at most 60 characters. `<area>` is the top-level directory or the patch (`include`, `obex`, `targets/705PVA58`, `tools`). One logical change per commit; the last commit of a series builds, the commits before it need not.
+- Commit message: one line, `<area>: <lowercase imperative summary>`, at most 60 characters. `<area>` is the top-level directory or the patch (`include`, `obex-ftp`, `targets/705PVA58`, `tools`). One logical change per commit; the last commit of a series builds, the commits before it need not.
 
 ## Documentation
 

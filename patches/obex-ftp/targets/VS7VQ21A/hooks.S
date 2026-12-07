@@ -4,8 +4,6 @@
 PATCH_FREE 0xA0EE7000, 0x8000
 
 	.equ OBEX_RESP_OK, 0x20
-	.equ MS_MAX_FILE_SIZE, 0xFF0000
-	.equ MS_MAX_STORED_SIZE, 0xFFFFFF
 
 	.equ NAME_FORMAT_STR, 0xA08CEBD0
 	.equ NAME_FORMAT_ADD, 0xA08CE8DC
@@ -34,84 +32,6 @@ PATCH conndisc_bound, 0xA0B1E7DC, 6
 
 PATCH lco_accept_connect, 0xA08CCEBA, 2
 	nop
-
-PATCH_DATA ffs_no_typed_reservations, 0xA06F2D30, 0x114
-	.space 0x114
-
-PATCH ffs_free_space_any_type, 0xA0536F18, 8
-	.arm
-	mov r0, #0
-	nop
-	.thumb
-
-PATCH ffs_reserved_space, 0xA0536CBC, 12
-	ARM_VENEER veneer_ffs_reserved_space, ffs_reserved_space_by_type
-
-PATCH thumbnail_any_size, 0xA09B37CE, 2
-	b 0xa09b37f0
-
-PATCH thumbnail_veneer, 0xA09B37D0, 12
-	VENEER veneer_schedule_thumbnail, pfe_schedule_thumbnail
-
-PATCH thumbnail_in_background, 0xA09B7620, 4
-	bl veneer_schedule_thumbnail
-
-PATCH ms_register_without_thumbnail, 0xA09B7626, 2
-	b 0xa09b7632
-
-PATCH thumbnail_in_background_typed, 0xA09B773E, 4
-	bl veneer_schedule_thumbnail
-
-PATCH image_view_any_size, 0xA0A27AFA, 2
-	b 0xa0a27b22
-
-PATCH image_view_file_size_limit, 0xA0A65272, 4
-	movs r1, #MS_MAX_FILE_SIZE >> 16
-	lsls r1, r1, #16
-
-PATCH jpeg_get_small_main_heap, 0xA0B5BA1C, 2
-	movs r1, #0
-
-PATCH jpeg_get_large_main_heap, 0xA0B5BA36, 2
-	movs r1, #0
-
-PATCH ms_type_java_size_limit, 0xA09B188A, 4
-	movs r1, #MS_MAX_FILE_SIZE >> 16
-	lsls r1, r1, #16
-
-PATCH ms_type_size_limit, 0xA09B1894, 4
-	movs r1, #MS_MAX_FILE_SIZE >> 16
-	lsls r1, r1, #16
-
-PATCH_DATA ms_type_video_size_limit, 0xA09B19D8, 4
-	.word MS_MAX_STORED_SIZE
-
-PATCH ms_create_java_size_limit, 0xA09B4436, 4
-	movs r2, #MS_MAX_FILE_SIZE >> 16
-	lsls r2, r2, #16
-
-PATCH ms_create_size_limit, 0xA09B4456, 4
-	movs r2, #MS_MAX_FILE_SIZE >> 16
-	lsls r2, r2, #16
-
-PATCH_DATA ms_create_video_size_limit, 0xA09B45E8, 4
-	.word MS_MAX_STORED_SIZE
-
-PATCH lco_put_large_limit, 0xA08CDEB8, 2
-	nop
-
-PATCH_DATA lco_put_size_limit, 0xA08CE1F0, 4
-	.word MS_MAX_FILE_SIZE
-
-PATCH lco_put_headers_large_limit, 0xA09BCA78, 2
-	nop
-
-PATCH_DATA lco_put_headers_size_limit, 0xA09BCB7C, 4
-	.word MS_MAX_FILE_SIZE
-
-PATCH lco_put_headers_other_size_limit, 0xA09BCD80, 4
-	movs r1, #MS_MAX_FILE_SIZE >> 16
-	lsls r1, r1, #16
 
 PATCH root_on_connect, 0xA08CDC1E, 2
 	movs r1, #FOLDER_ROOT
@@ -190,31 +110,30 @@ PATCH_DATA vt_app_put_del, 0xA0D50A0C, 4
 	.word fs_app_put_del
 PATCH_DATA vt_app_put_data_comp, 0xA0D50A10, 4
 	.word fs_app_put_data_comp
-PATCH_DATA vt_app_put_comp, 0xA0D50A14, 4
-	.word fs_app_put_comp
 
-PATCH bt_veneers, 0xA0175928, 0x46
-	VENEER veneer_bt_set_params, fs_bt_set_params
-	VENEER veneer_goep_buffer, goep_buffer_bridge
-	VENEER veneer_obex_handle_buffer, fs_bt_obex_handle_buffer
-PATCH goep_buffer_alloc, 0xA0037A56, 4
-	bl veneer_goep_buffer
-PATCH obex_handle_buffer, 0xA017B72C, 16
+PATCH goep_buffer_alloc, 0xA0037A54, 16
+	movs r0, r4
+	ldr r3, 1f
+	blx r3
+	cmp r0, #0
+	bne 0xa0037a6e
+	b 0xa0037a68
+	.p2align 2
+1:	.word fs_bt_goep_buffer
+
+PATCH obex_handle_buffer, 0xA017B72C, 20
 	ldr r0, [r6, #0xc]
 	str r0, [r4, #4]
 	movs r0, r4
 	movs r1, r6
-	bl veneer_obex_handle_buffer
+	ldr r2, 1f
+	blx r2
 	mov r3, sp
-	movs r1, #0x24
+	b 2f
+	.p2align 2
+1:	.word fs_bt_obex_handle_buffer
+2:
 
-	.text
-	.thumb_func
-goep_buffer_bridge:
-	movs r1, r4
-	ldr r3, =fs_bt_goep_buffer
-	bx r3
-	.ltorg
 PATCH_DATA goep_server_max_packet, 0xA017A9E0, 4
 	.word OBEX_MAX_PACKET
 
@@ -232,18 +151,6 @@ PATCH obex_put_room_check, 0xA0B541DE, 2
 PATCH obex_put_request, 0xA0B5420A, 2
 	lsls r2, r2, #OBEX_MAX_PACKET_SHIFT
 
-	.equ BT_UART_DIVISOR_921600, 0x0d
-	.equ BT_UART_RTS_TRIGGER_921600, 6
-
-PATCH uart_divisor_default, 0xA002B6B6, 2
-	movs r0, #BT_UART_DIVISOR_921600
-PATCH uart_baud_default, 0xA002B6EE, 2
-	str r2, [r5, #8]
-PATCH uart_baud_fallback, 0xA002B702, 2
-	str r2, [r5, #8]
-PATCH_DATA uart_rts_trigger_921600, 0xA070DC80, 4
-	.word BT_UART_RTS_TRIGGER_921600
-
 PATCH obex_server_credit_threshold, 0xA017B6F4, 2
 	movs r2, #RFCOMM_CREDIT_THRESHOLD
 PATCH obex_server_credit_grant, 0xA017B6F6, 2
@@ -252,9 +159,3 @@ PATCH obex_server_max_frame, 0xA017B700, 2
 	movs r2, #RFCOMM_MAX_FRAME / 4
 PATCH obex_server_max_frame_scale, 0xA017B706, 2
 	lsls r2, r2, #2
-
-PATCH bt_platform_static_alloc, 0xA003EC20, 8
-	.p2align 2
-	ldr r1, 1f
-	bx r1
-1:	.word fs_bt_platform_static_alloc

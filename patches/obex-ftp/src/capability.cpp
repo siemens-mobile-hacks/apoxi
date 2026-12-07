@@ -16,12 +16,11 @@ const wchar_t MODEL[] = L"705P";
 #endif
 
 void AddMemory(WString &xml, const WString &device_id) {
-	FsStorageSpace space;
-	if (!FsGetStorageSpace(device_id, space))
+	uint32_t free_bytes;
+	if (!FsGetFreeSpace(device_id, free_bytes))
 		return;
 	xml << L"<Memory>\r\n<MemType>" << device_id << L"</MemType>\r\n";
-	xml << L"<Free>" << static_cast<INT32>(space.free) << L"</Free>\r\n";
-	xml << L"<Used>" << static_cast<INT32>(space.used) << L"</Used>\r\n</Memory>\r\n";
+	xml << L"<Free>" << static_cast<INT32>(free_bytes) << L"</Free>\r\n</Memory>\r\n";
 }
 
 }

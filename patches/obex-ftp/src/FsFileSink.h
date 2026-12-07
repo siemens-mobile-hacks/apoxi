@@ -3,7 +3,6 @@
 #include <Afs/Rfs/File.hpp>
 #include <Kernel/MsgTypes.hpp>
 
-#if APOXI_NO_RFS_DATA_ADAPTERS
 class FsFileSink : public DataSink {
 	public:
 		FsFileSink(const FilePtr &file, ExecutionContext *context, ContextExecuteMsg::CallbackFn flush, void *flush_arg);
@@ -27,6 +26,7 @@ class FsFileSink : public DataSink {
 		ContextExecuteMsg::CallbackFn m_flush;
 		void *m_flush_arg;
 		uint32_t m_size;
+		const uint32_t m_buffer_size;
 		uint8_t *m_buffers[2];
 		uint8_t *m_active;
 		uint32_t m_buffered;
@@ -34,4 +34,3 @@ class FsFileSink : public DataSink {
 		uint32_t m_pending_offset;
 		bool m_failed;
 };
-#endif
