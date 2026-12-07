@@ -25,3 +25,6 @@ Taken by patches:
 | 705PVA57 | bt-speedup | 0xA198B000 | 0x1000 |
 | 705PVA58 | bt-speedup | 0xA198B000 | 0x1000 |
 | VS7VQ21A | bt-speedup | 0xA0EF0000 | 0x800 |
+| 705PVA57 | mystuff-unlimited | 0xA198C000 | 0x4000 |
+| 705PVA58 | mystuff-unlimited | 0xA198C000 | 0x4000 |
+| VS7VQ21A | mystuff-unlimited | 0xA0EF0800 | 0x4000 |

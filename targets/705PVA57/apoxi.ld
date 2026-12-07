@@ -54,7 +54,10 @@ PROVIDE(_ZN6StringD2Ev = 0xA0F78E91);
 PROVIDE(_ZNK6String9GetLengthEv = 0xA0F78ECD);
 
 /* Kernel */
+PROVIDE(_ZN17ContextExecuteMsgC1EP16ExecutionContextPFvPvES2_ = 0xA0F4E3A5);
+PROVIDE(_ZN17ContextExecuteMsgD1Ev = 0xA0F4E3C5);
 PROVIDE(_ZN13MessageRouter4PostERK7Message = 0xA0FBE899);
+PROVIDE(_ZN16ExecutionContext17GetCurrentContextEv = 0xA1072319);
 
 /* AddOns/Services */
 PROVIDE(_ZN13ServiceBroker9GetBrokerEv = 0xA0F7F76F);
@@ -140,3 +143,7 @@ PROVIDE(_ZNK14ObexHeaderList4FindEN10ObexHeader8HeaderIdENS_13ConstIteratorE = 0
 PROVIDE(_ZNK10ObexHeader9ToWStringEv = 0xA10B737D);
 PROVIDE(_ZNK10ObexHeader8ToStringEv = 0xA10B73C9);
 PROVIDE(_ZNK10ObexHeader6ToLongEv = 0xA10B7429);
+
+/* Gui: Bitmap */
+PROVIDE(_ZN6BitmapC1Essi = 0xA0FBCFB7);
+PROVIDE(_ZN6BitmapD1Ev = 0xA0FBD087);

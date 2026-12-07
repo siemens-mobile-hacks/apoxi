@@ -1,0 +1,25 @@
+/* My Stuff */
+PROVIDE(_ZN6MsFileC1Ei = 0xA09B1C09);
+PROVIDE(_ZN6MsFileD1Ev = 0xA09B1C43);
+PROVIDE(_ZN6MsFile4OpenEti = 0xA09B4D11);
+PROVIDE(_ZN6MsFile7GetInfoER10MsFileInfo = 0xA09B4C9F);
+PROVIDE(_ZN6MsFile5WriteEPKvmm = 0xA09B34E7);
+PROVIDE(_ZN6MsFile5CloseEv = 0xA09B3469);
+PROVIDE(_ZN6MsFile13GetFolderNameEtPwP10MsDateTime = 0xA09B654D);
+PROVIDE(_ZN6MsFile12CreateFolderERtPKwi = 0xA09B6349);
+PROVIDE(_ZN6MsFile12DeleteFolderEt = 0xA09B66EF);
+PROVIDE(_ZN6MsFile15CreateThumbnailEP7BinDataiit = 0xA09B36EB);
+PROVIDE(_Z15MsGetSubfoldersiPtmRmi = 0xA09B6ECB);
+PROVIDE(_Z10MsGetFilesiPtmRmi = 0xA09B0FFF);
+PROVIDE(_ZN12PFileBinData14CreateInstanceEit = 0xA09B70BB);
+PROVIDE(MyStuffServiceGuid = 0xA0BE684C);
+PROVIDE(_ZTV22MyStuffDeleteFileInput = 0xA0D403B4);
+PROVIDE(_ZN22MyStuffDeleteFileInputD1Ev = 0xA0B980E9);
+PROVIDE(_ZN22MyStuffDeleteFileInputD2Ev = 0xA0B980E9);
+
+/* MMI */
+PROVIDE(_Z12FitImageSizePK5ImagePsS2_ = 0xA0924645);
+PROVIDE(_Z22IsLocaleFeatureEnabledj = 0xA081A199);
+
+/* PanaFileDataSink */
+PROVIDE(_ZN16PanaFileDataSink14CreateInstanceEPKwmhi = 0xA09B72DB);

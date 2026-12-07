@@ -3,6 +3,7 @@
 #include "PfeNode.h"
 
 class BinData;
+class PanaFileDataSink;
 
 class PfeFile : public File {
 	public:
@@ -13,9 +14,9 @@ class PfeFile : public File {
 #if !APOXI_NO_FILE_STREAMING
 		virtual BOOLEAN OpenStreaming(OpenMode open_mode) { return Open(open_mode); }
 #endif
-		virtual BOOLEAN IsOpen() const { return m_data != nullptr; }
+		virtual BOOLEAN IsOpen() const { return m_data || m_sink; }
 		virtual BOOLEAN Close();
-		virtual BOOLEAN Create(UINT32) { return Fail(AccessDeniedError); }
+		virtual BOOLEAN Create(UINT32 size);
 #if !APOXI_NO_FILE_STREAMING
 		virtual BOOLEAN CreateStreaming() { return Fail(AccessDeniedError); }
 #endif
@@ -23,7 +24,7 @@ class PfeFile : public File {
 		virtual BOOLEAN Delete();
 		virtual BOOLEAN Rename(const WString &) { return Fail(AccessDeniedError); }
 		virtual BOOLEAN SetReadOnly(BOOLEAN) { return Fail(AccessDeniedError); }
-		virtual BOOLEAN IsReadOnly() const { return TRUE; }
+		virtual BOOLEAN IsReadOnly() const { return FALSE; }
 		virtual BOOLEAN SetHidden(BOOLEAN) { return Fail(AccessDeniedError); }
 		virtual BOOLEAN IsHidden() const { return FALSE; }
 #if !APOXI_NO_FILE_ARCHIVE
@@ -38,7 +39,7 @@ class PfeFile : public File {
 	protected:
 		virtual BOOLEAN DoRead(void *buffer, UINT32 offset, UINT32 count);
 		virtual BOOLEAN DoRead(void *buffer, UINT32 offset, UINT32 max_count, UINT32 &bytes_read);
-		virtual BOOLEAN DoWrite(const void *, UINT32, UINT32) { return Fail(AccessDeniedError); }
+		virtual BOOLEAN DoWrite(const void *buffer, UINT32 offset, UINT32 count);
 #if !APOXI_NO_FILE_STREAMING
 		virtual BOOLEAN DoReadStreaming(void *buffer, UINT32 count, UINT32 &bytes_read);
 		virtual BOOLEAN DoReadStreamingAsync(void *, UINT32, StreamingCallback) { return Fail(OperationNotAllowedError); }
@@ -50,9 +51,12 @@ class PfeFile : public File {
 
 	private:
 		BOOLEAN Fail(Error error) const;
+		PanaFileDataSink *CreateSink(const WString &name, UINT32 size) const;
 
 		FileState m_state;
 		PfeNode m_node;
 		BinData *m_data;
+		PanaFileDataSink *m_sink;
+		uint16_t m_sink_folder;
 		uint32_t m_size;
 };

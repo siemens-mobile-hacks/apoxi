@@ -6,7 +6,7 @@ PfeEntryReader::PfeEntryReader() : file(MS_FILE_MODE) {
 }
 
 bool PfeEntryReader::ReadFile(uint16_t id) {
-	if (file.Open(id, 0) != MsOk)
+	if (file.Open(id, MS_OPEN_READ) != MsOk)
 		return false;
 	bool read = file.GetInfo(info) == MsOk;
 	file.Close();

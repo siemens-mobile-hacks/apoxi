@@ -2,8 +2,6 @@
 #include <stdint.h>
 #include <Afs/Rfs/StorageDevice.hpp>
 
-class Path;
-
 struct PfeDeviceNames {
 	WString id;
 	WString name;
@@ -16,9 +14,8 @@ class PfeStorageDevice : private PfeDeviceNames, public StorageDevice {
 		static const wchar_t DEVICE_ID[];
 
 		static void Install();
-		static bool FindFolder(const Path &path, uint16_t &folder);
 
-		virtual UINT32 GetFreeVolumeSize() const { return 0; }
+		virtual UINT32 GetFreeVolumeSize() const;
 		virtual UINT32 GetTotalVolumeSize() const;
 		virtual UINT32 GetUsedVolumeSize() const;
 		virtual BOOLEAN IsReady() const { return TRUE; }

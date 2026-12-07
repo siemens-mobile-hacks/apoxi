@@ -19,7 +19,9 @@ struct MsFileInfo {
 #if defined(PANASONIC_VS7VQ21A)
 	UINT8 pad_4c[0x6c - 0x4c];
 #else
-	UINT8 pad_68[0x8c - 0x68];
+	UINT16 format;
+	UINT8 drm;
+	UINT8 pad_6b[0x8c - 0x6b];
 #endif
 };
 
