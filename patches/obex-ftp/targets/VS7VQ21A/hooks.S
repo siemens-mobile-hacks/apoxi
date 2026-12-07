@@ -119,7 +119,7 @@ PATCH goep_buffer_alloc, 0xA0037A54, 16
 	bne 0xa0037a6e
 	b 0xa0037a68
 	.p2align 2
-1:	.word fs_bt_goep_buffer
+1:	.word fs_bt_setup_goep_connection
 
 PATCH obex_handle_buffer, 0xA017B72C, 20
 	ldr r0, [r6, #0xc]

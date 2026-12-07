@@ -1,4 +1,5 @@
 #include <Kernel/Os/OsClass.hpp>
+#include <GoepConfig.h>
 #include <GoepConnection.h>
 #include <ObexHandle.h>
 #include <ObexRegisterServerReq.h>
@@ -7,6 +8,7 @@
 namespace {
 
 const UINT16 GOEP_CONNECTIONS = 2;
+const UINT16 GOEP_RESEND_DELAY_MS = 1;
 const int OBEX_HANDLES = 4;
 
 UINT8 **ObexHandleBuffers(UINT8 *goep_buffers) {
@@ -28,8 +30,15 @@ UINT8 *AllocGoepBuffers() {
 
 extern "C" {
 
-UINT8 *fs_bt_goep_buffer(UINT32 index) {
-	UINT8 *buffer = index ? goep_connections[0].buffer + index * OBEX_MAX_PACKET : AllocGoepBuffers();
+UINT8 *fs_bt_setup_goep_connection(UINT32 index) {
+	UINT8 *buffer;
+	if (index) {
+		buffer = goep_connections[0].buffer + index * OBEX_MAX_PACKET;
+	} else {
+		buffer = AllocGoepBuffers();
+		goep_config.resend_delay = GOEP_RESEND_DELAY_MS;
+		goep_config.max_packet = OBEX_MAX_PACKET;
+	}
 	goep_connections[index].buffer = buffer;
 	return buffer;
 }

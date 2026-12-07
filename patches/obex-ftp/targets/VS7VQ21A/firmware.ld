@@ -38,3 +38,4 @@ PROVIDE(_ZN18LcObexPCDataReqMsgD1Ev = 0xA0A6CB5D);
 /* BT stack */
 PROVIDE(obex_handles = 0xB0197440);
 PROVIDE(goep_connections = 0xB019C708);
+PROVIDE(goep_config = 0xB020D5F4);

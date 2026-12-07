@@ -4,7 +4,6 @@
 PATCH_FREE 0xA1981000, 0x8000
 
 	.equ OBEX_RESP_OK, 0x20
-	.equ GOEP_RESEND_DELAY_MS, 1
 	.equ GOEP_LINK_POLICY_NO_SNIFF, 0x1c87
 
 	.equ NAME_FORMAT_STR, 0xA0FB7794
@@ -67,7 +66,7 @@ PATCH goep_buffer_alloc, 0xA0129F1C, 24
 	bne 0xa0129f3a
 	b 0xa0129f34
 	.p2align 2
-1:	.word fs_bt_goep_buffer
+1:	.word fs_bt_setup_goep_connection
 
 PATCH obex_handle_buffer, 0xA012221C, 24
 	adds r0, r0, #1
@@ -83,11 +82,6 @@ PATCH obex_handle_buffer, 0xA012221C, 24
 	.p2align 2
 1:	.word fs_bt_obex_handle_buffer
 2:
-
-PATCH_DATA goep_param_resend_delay, 0xA1971BEC, 4
-	.word GOEP_RESEND_DELAY_MS
-PATCH_DATA goep_param_max_packet, 0xA1971BF4, 4
-	.word OBEX_MAX_PACKET
 
 PATCH obex_server_credit_threshold, 0xA01221E8, 2
 	movs r2, #RFCOMM_CREDIT_THRESHOLD

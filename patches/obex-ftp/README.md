@@ -25,6 +25,7 @@ OBEX knows nothing about the devices it serves: it reads and writes files throug
 | OBEX packet | 32 KB | fewer round trips |
 | RFCOMM credits | grant 192 when 63 remain | the sender never waits for credits; the 705 RFCOMM rejects a server whose threshold plus grant exceeds 255 |
 | GOEP and OBEX buffers | 32 KB, from the heap | the stock buffers hold one 2 KB packet |
+| GOEP resend delay | 1 ms instead of 200 ms | on VS7 10 ms instead of 200 ms raised a transfer from 36 to 41–44 KB/s |
 | PUT buffers | two, a multiple of the device's cluster size up to 32 KB | the next packet is received while the previous one is written |
 | New file | created empty | FFS fills a file created at full size with records: 23 s for 2 MB, and it fails above that |
 
@@ -32,5 +33,4 @@ The radio and the chip link are set by the [bt-speedup](../bt-speedup/README.md)
 
 ## Limits
 
-- On VS7 the GOEP resend delay (200 ms) and maximum packet (1316 bytes) stay at their stock values, so the VS7 speed above is not reached.
 - On VS7 a PUT into `pfe` fails: the VS7 My Stuff can only save a file whose size is known when it is created, and OBEX creates files empty.
