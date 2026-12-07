@@ -74,6 +74,7 @@ class Bitmap {
     public:
         Bitmap();
 
+#if !APOXI_NO_BITMAP_OPTIONS
         Bitmap(XYDIM width,
                XYDIM height,
                BOOLEAN transparent = FALSE,
@@ -84,6 +85,17 @@ class Bitmap {
                DDrvAtomPtr external_buffer = 0,
                BOOLEAN free_external_buffer = FALSE,
                BOOLEAN create_alpha_mask = FALSE);
+#else
+        Bitmap(XYDIM width,
+               XYDIM height,
+               INT display_idx = 0);
+
+        Bitmap(XYDIM width,
+               XYDIM height,
+               BOOLEAN compressed,
+               DDrvAtomPtr external_buffer,
+               BOOLEAN free_external_buffer);
+#endif
 
         ~Bitmap();
 

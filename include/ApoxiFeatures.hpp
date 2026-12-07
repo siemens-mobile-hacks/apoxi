@@ -257,4 +257,14 @@
 #error "APOXI_HAS_IMAGEBOX_DECODED_FRAME_COUNT must be defined as 0 or 1"
 #endif
 
+// Bitmap: no constructor with transparency, compression, copyright, display, buffer and alpha mask options; instead
+// Bitmap(width, height, display_idx) and Bitmap(width, height, compressed, external_buffer, free_external_buffer).
+// Headers: Gui/Bitmap.hpp.
+// Found: VENUS_V1_2.10.27 (705p Bitmap ctors a0fbcf82 and a0fbcfc2, the only ones besides Bitmap() a0fbcf1c).
+// Confirmed: VENUS_V1_2.10.26 (705p PVA48 Bitmap ctors a0fe828a and a0fe82ca).
+// Not in: LEOPARD_V3_2.3.19.9 (VS7 Bitmap ctor a081e7b0 takes all options).
+#if !defined(APOXI_NO_BITMAP_OPTIONS) || (APOXI_NO_BITMAP_OPTIONS != 0 && APOXI_NO_BITMAP_OPTIONS != 1)
+#error "APOXI_NO_BITMAP_OPTIONS must be defined as 0 or 1"
+#endif
+
 #endif  // Apoxi_ApoxiFeatures_hpp
