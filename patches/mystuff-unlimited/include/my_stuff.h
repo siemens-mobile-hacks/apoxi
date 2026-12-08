@@ -9,6 +9,8 @@ const UINT16 MS_CONTENT_BY_NAME = 1000;
 enum MsCategory {
 	MsCategoryPictures = 2,
 	MsCategorySounds = 3,
+	MsCategoryTextTemplates = 4,
+	MsCategoryJava = 5,
 	MsCategoryVideos = 6,
 #if MS_HAS_GAMES_CATEGORY
 	MsCategoryGames = 0x25,

@@ -84,6 +84,9 @@
 // MS_NAME_CHARS, MS_FILE_INFO_SIZE: MsFileInfo name length and size; format and drm follow the name
 // (VS7VQ21A PanaFileDataSink::RegisterFile a09b751c writes drm at info+0x4e).
 // MS_FILE_DATA_END: end of the data MsFile's constructor writes (705PVA58 a0433cac, VS7VQ21A a09b1c08).
+// MS_CARD_CATEGORY: category of the memory card folders, which has no files of its own; MsGetSubfolders lists them
+// (705PVA58 a0438450: type 0x2a, folders 0x2b to 0x34; VS7VQ21A a09b6eca: type 0x1c, folders 0x1d to 0x26) and
+// MsFile::GetFolderName names them from the card table (705PVA58 a043b77c, VS7VQ21A a09b6518).
 // MS_MAX_FILE_SIZE: chosen by mystuff-unlimited, the largest file its size checks in hooks.S accept.
 // BT_OBEX_IMPL_MUTEX_OFFSET: BtObexImpl's channel arrays differ in size (705PVA58 stride 0x11dc, VS7VQ21A 0x76c).
 // LCOBEXAPP_*_OFFSET: LcObexApp has different members after m_state (705PVA58 ctor a0fb86b0, VS7VQ21A a08cfbd0).
@@ -102,6 +105,9 @@
 #endif
 #if !defined(MS_FILE_DATA_END)
 #error "MS_FILE_DATA_END must be defined"
+#endif
+#if !defined(MS_CARD_CATEGORY)
+#error "MS_CARD_CATEGORY must be defined"
 #endif
 #if !defined(MS_MAX_FILE_SIZE)
 #error "MS_MAX_FILE_SIZE must be defined"
