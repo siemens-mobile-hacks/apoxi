@@ -11,6 +11,15 @@ OBEX FTP over Bluetooth to every storage device of the root file system (`ffs`, 
 
 The server offers 32 KB OBEX packets instead of 2 KB. With [bt-speedup](../bt-speedup/README.md): 705P about 65 KB/s PUT, limited by the flash, and 110 KB/s GET, limited by the radio; VS7 about 50 KB/s each way.
 
+On Linux a VS7 gets 43-byte RFCOMM frames and about 10 KB/s: `l2cap_mtu_auto` counts only EDR packets, and VS7 has none. No setting fixes it; the kernel needs these lines after the 3-DH1 check in `net/bluetooth/l2cap_core.c`:
+
+```c
+	if (conn->pkt_type & HCI_DH3)
+		chan->imtu = 183;
+	if (conn->pkt_type & HCI_DH5)
+		chan->imtu = 339;
+```
+
 | Decision | Why |
 |---|---|
 | GOEP resend delay 1 ms instead of 200 ms | on VS7, 10 ms instead of 200 ms raised a transfer from 36 to 41–44 KB/s |
