@@ -73,6 +73,14 @@ PATCH veneers, 0xA08CDE1C, 0x2c
 	ARM_VENEER veneer_change_to_id, fs_change_to_id
 	ARM_VENEER veneer_release_request_mutex, release_request_mutex_bridge
 
+PATCH obex_server_sdp_record, 0xA0B72C90, 20
+	adds r0, r4, #0
+	ldr r2, 1f
+	blx r2
+	b 0xa0b72cb6
+	.p2align 2
+1:	.word fs_bt_register_sdp_record
+
 PATCH release_request_mutex_call, 0xA09EEB36, 4
 	blx veneer_release_request_mutex
 
@@ -99,10 +107,6 @@ PATCH_DATA vt_on_data_available, 0xA0D278FC, 4
 	.word fs_on_data_available
 PATCH_DATA vt_on_put_complete, 0xA0D27908, 4
 	.word fs_on_put_complete
-PATCH_DATA vt_on_bind, 0xA0D27890, 4
-	.word fs_on_bind
-PATCH_DATA vt_on_close, 0xA0D27898, 4
-	.word fs_on_close
 
 PATCH_DATA vt_app_put_data, 0xA0D50A08, 4
 	.word fs_app_put_data

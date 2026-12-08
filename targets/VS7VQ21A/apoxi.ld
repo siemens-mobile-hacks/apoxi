@@ -43,6 +43,8 @@ PROVIDE(_ZN13MessageRouter4PostERK7Message = 0xA0815255);
 PROVIDE(_ZN17ContextExecuteMsgC1EP16ExecutionContextPFvPvES2_ = 0xA082927D);
 PROVIDE(_ZN17ContextExecuteMsgD1Ev = 0xA0829295);
 PROVIDE(_ZN5Mutex7ReleaseEv = 0xA0829AC9);
+PROVIDE(_ZN13MutexObtainerC1EP5Mutex = 0xA0829B5D);
+PROVIDE(_ZN13MutexObtainer7ReleaseEv = 0xA0829B93);
 PROVIDE(_ZN2Os5AllocEij = 0xA080BD29);
 
 /* Apc */

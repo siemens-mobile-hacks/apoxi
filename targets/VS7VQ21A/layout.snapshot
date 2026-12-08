@@ -1557,6 +1557,10 @@ class Mutex size=0x14 align=4  # Kernel/Os/Mutex.hpp
   vtable   2 Mutex::~Mutex
   vtable   3 Mutex::~Mutex
 
+class MutexObtainer size=0x8 align=4  # Kernel/Os/MutexObtainer.hpp
+  0x00 m_obtained BOOLEAN
+  0x04 m_mutex Mutex *
+
 class NamePatternFileFilter size=0xc dsize=0xa align=4  # Afs/Rfs/FileFilter.hpp
   0x00 base FileFilter
   0x04 m_name_pattern WString
@@ -1609,20 +1613,6 @@ class NonCloneable size=0x4 align=4  # Auxiliary/NonCloneable.hpp
   vtable   2 NonCloneable::~NonCloneable
   vtable   3 NonCloneable::~NonCloneable
 
-class ObexAddress size=0xc dsize=0x9 align=4  # Obex/ObexAddress.hpp
-  0x00 base ReferableObject
-  0x08 c_transport_id const ObexTransportId
-  vtable   0 0
-  vtable   1 0
-  vtable   2 0
-  vtable   3 0
-  vtable   4 ReferableObject::RefCount
-  vtable   5 ReferableObject::AddRef
-  vtable   6 ReferableObject::Release
-  vtable   7 ReferableObject::OnZeroReferrers
-  vtable   8 __cxa_pure_virtual
-  vtable   9 ObexAddress::ToString
-
 class ObexBuffer size=0x10 dsize=0xd align=4  # Obex/ObexBuffer.hpp
   0x00 m_data_ptr ObexBuffer::DataPtr
   0x04 m_capacity ObexBuffer::Size
@@ -1643,19 +1633,6 @@ class ObexBuffer::Reader size=0x8 align=4  # Obex/ObexBuffer.hpp
 
 class ObexBuffer::Writer size=0x4 align=4  # Obex/ObexBuffer.hpp
   0x00 m_buffer ObexBuffer &
-
-class ObexClientAddr size=0xc dsize=0x9 align=4  # Obex/ObexAddress.hpp
-  0x00 base ObexAddress
-  vtable   0 0
-  vtable   1 0
-  vtable   2 ObexClientAddr::~ObexClientAddr
-  vtable   3 ObexClientAddr::~ObexClientAddr
-  vtable   4 ReferableObject::RefCount
-  vtable   5 ReferableObject::AddRef
-  vtable   6 ReferableObject::Release
-  vtable   7 ReferableObject::OnZeroReferrers
-  vtable   8 ObexClientAddr::GetTypeId
-  vtable   9 ObexAddress::ToString
 
 class ObexDataServer size=0xa0 dsize=0x9e align=4  # Obex/ObexDataServer.hpp
   0x00 base ObexServer
@@ -1821,20 +1798,6 @@ class ObexServer::ServerInfo size=0x20 align=4  # Obex/ObexServer.hpp
   vtable   2 ObexServer::ServerInfo::~ServerInfo
   vtable   3 ObexServer::ServerInfo::~ServerInfo
   vtable   4 ObexServer::ServerInfo::Accept
-
-class ObexServerAddr size=0xc dsize=0x9 align=4  # Obex/ObexAddress.hpp
-  0x00 base ObexAddress
-  vtable   0 0
-  vtable   1 0
-  vtable   2 ObexServerAddr::~ObexServerAddr
-  vtable   3 ObexServerAddr::~ObexServerAddr
-  vtable   4 ReferableObject::RefCount
-  vtable   5 ReferableObject::AddRef
-  vtable   6 ReferableObject::Release
-  vtable   7 ReferableObject::OnZeroReferrers
-  vtable   8 ObexServerAddr::GetTypeId
-  vtable   9 ObexAddress::ToString
-  vtable  10 ObexServerAddr::IsAutoRegistered
 
 class ObexServerDispatcher size=0x40 align=4  # Obex/ObexServerDispatcher.hpp
   0x00 base ObexEventHandler

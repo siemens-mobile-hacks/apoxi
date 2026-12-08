@@ -8,7 +8,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(OBEX_FIRMWARES 705PVA57 705PVA58 VS7VQ21A)
 set(OBEX_SOURCES
-	src/bind_retry.cpp
 	src/capability.cpp
 	src/conndisc.cpp
 	src/folder_listing.cpp
@@ -18,6 +17,7 @@ set(OBEX_SOURCES
 	src/fs_handlers.cpp
 	src/fs_path.cpp
 	src/goep_buffers.cpp
+	src/sdp_retry.cpp
 	src/storage_space.cpp)
 
 foreach(firmware IN LISTS OBEX_FIRMWARES)

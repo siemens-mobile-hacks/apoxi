@@ -163,6 +163,14 @@ PATCH veneers2, 0xA0FB6220, 0x34
 	VENEER veneer_conndisc_bound, obex_conndisc_bound
 	VENEER veneer_release_request_mutex, release_request_mutex_bridge
 
+PATCH obex_server_sdp_record, 0xA0ED7BF0, 28
+	movs r0, r6
+	ldr r2, 1f
+	blx r2
+	b 0xa0ed7c0c
+	.p2align 2
+1:	.word fs_bt_register_sdp_record
+
 PATCH release_request_mutex_call, 0xA1017F20, 4
 	bl veneer_release_request_mutex
 
@@ -175,10 +183,6 @@ release_request_mutex_bridge:
 	bx r3
 	.ltorg
 
-PATCH_DATA vt_on_bind, 0xA170F098, 4
-	.word fs_on_bind
-PATCH_DATA vt_on_close, 0xA170F0A0, 4
-	.word fs_on_close
 PATCH_DATA vt_on_connect, 0xA170F0E0, 4
 	.word fs_on_connect
 PATCH_DATA vt_on_put_headers, 0xA170F0F0, 4

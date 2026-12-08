@@ -34,6 +34,10 @@ PROVIDE(_ZN20LcObexPCGetHeaderMsgD1Ev = 0xA118FDE7);
 PROVIDE(_ZN18LcObexPCDataReqMsgC1EP9LcObexAppRK13LcObexGetInfo = 0xA118FE59);
 PROVIDE(_ZN18LcObexPCDataReqMsgD1Ev = 0xA118FE8B);
 
+/* BtObexImpl */
+PROVIDE(_ZN10BtObexImpl11GetInstanceEv = 0xA0EAEECF);
+PROVIDE(_ZN10BtObexImpl17RegisterSdpRecordEt = 0xA0EBEDD9);
+
 /* BT stack */
 PROVIDE(obex_handles = 0xB0948420);
 PROVIDE(goep_connections = 0xB0A4C3D8);

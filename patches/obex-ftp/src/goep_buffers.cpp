@@ -4,6 +4,7 @@
 #include <ObexHandle.h>
 #include <ObexRegisterServerReq.h>
 #include "obex.h"
+#include "goep_buffers.h"
 
 namespace {
 
@@ -15,17 +16,26 @@ UINT8 **ObexHandleBuffers(UINT8 *goep_buffers) {
 	return reinterpret_cast<UINT8 **>(goep_buffers + GOEP_CONNECTIONS * OBEX_MAX_PACKET);
 }
 
+uint32_t *SdpRetryChannels(UINT8 *goep_buffers) {
+	return reinterpret_cast<uint32_t *>(ObexHandleBuffers(goep_buffers) + OBEX_HANDLES);
+}
+
 UINT8 *AllocGoepBuffers() {
-	UINT32 size = GOEP_CONNECTIONS * OBEX_MAX_PACKET + OBEX_HANDLES * sizeof(UINT8 *);
+	UINT32 size = GOEP_CONNECTIONS * OBEX_MAX_PACKET + OBEX_HANDLES * sizeof(UINT8 *) + sizeof(uint32_t);
 	UINT8 *buffers = static_cast<UINT8 *>(Os::Alloc(size));
 	if (!buffers)
 		return nullptr;
 	UINT8 **handle_buffers = ObexHandleBuffers(buffers);
 	for (int i = 0; i < OBEX_HANDLES; i++)
 		handle_buffers[i] = nullptr;
+	*SdpRetryChannels(buffers) = 0;
 	return buffers;
 }
 
+}
+
+uint32_t *FsFindSdpRetryChannels() {
+	return goep_connections && goep_connections[0].buffer ? SdpRetryChannels(goep_connections[0].buffer) : nullptr;
 }
 
 extern "C" {
