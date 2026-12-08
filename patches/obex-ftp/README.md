@@ -15,6 +15,7 @@ The build gives one `obex-ftp_<firmware>.vkp` per supported firmware.
 - `x-obex/capability` gives the free bytes of each storage device.
 - A PUT that does not fit gets `Request Entity Too Large`, and the old file stays. A PUT that ends with an error, an abort or a disconnect leaves no file behind.
 - A client that connects with the PC Suite target gets the firmware's own server, with the My Stuff categories as folders.
+- The phone accepts a Bluetooth connection without asking, on any screen and with the keypad locked. On 705P Object Push also receives on any screen.
 
 OBEX knows nothing about the devices it serves: it reads and writes files through the root file system, so every device works the same way.
 

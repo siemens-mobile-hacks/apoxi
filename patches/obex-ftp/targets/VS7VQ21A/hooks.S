@@ -16,8 +16,9 @@ PATCH bt_auto_accept, 0xA08D061E, 4
 	adds r0, #0x7c
 	ldr r2, [r0]
 
-PATCH lco_no_idle_check, 0xA08CDBC6, 2
-	b 0xa08cdbce
+PATCH lco_connect_any_screen, 0xA08CDC02, 4
+	movs r0, #OBEX_RESP_OK
+	nop
 
 PATCH lco_keep_btgoep, 0xA08CD9F6, 4
 	nop

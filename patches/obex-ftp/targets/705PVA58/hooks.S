@@ -26,8 +26,15 @@ PATCH bt_no_keylock, 0xA0FCCF6E, 2
 PATCH bt_no_flag_68fc, 0xA0FCCF74, 2
 	b 0xa0fccf7e
 
-PATCH lco_no_idle_check, 0xA0FB2EFE, 2
-	b 0xa0fb2f06
+PATCH lco_connect_any_screen, 0xA0FB5FE8, 4
+	movs r0, #OBEX_RESP_OK
+	nop
+PATCH lco_pc_any_screen, 0xA0FB2F0E, 4
+	movs r0, #OBEX_RESP_OK
+	nop
+PATCH lco_opp_any_screen, 0xA0FB31F0, 4
+	movs r0, #OBEX_RESP_OK
+	nop
 
 PATCH lco_keep_btgoep, 0xA0FB5E2E, 4
 	nop
