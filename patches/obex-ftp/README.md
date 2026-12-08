@@ -30,7 +30,3 @@ OBEX knows nothing about the devices it serves: it reads and writes files throug
 | New file | created empty | FFS fills a file created at full size with records: 23 s for 2 MB, and it fails above that |
 
 The radio and the chip link are set by the [bt-speedup](../bt-speedup/README.md) patch. With both patches a 705P does about 65 KB/s PUT, limited by the flash, and 110 KB/s GET, limited by the radio; a VS7 does about 50 KB/s each way.
-
-## Limits
-
-- On VS7 a PUT into `pfe` fails: the VS7 My Stuff can only save a file whose size is known when it is created, and OBEX creates files empty.

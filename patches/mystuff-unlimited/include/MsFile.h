@@ -36,22 +36,34 @@ class MsFile {
 		INT CreateFolder(UINT16 &new_folder, const WCHAR *name, INT category_type);
 		INT DeleteFolder(UINT16 folder);
 
+	private:
 #if defined(PANASONIC_VS7VQ21A)
+		UINT8 m_pad_0[4];
+
+	public:
+		UINT32 m_data_size;
+
 	private:
-		UINT8 m_data[0x98] __attribute__((aligned(4)));
+		UINT8 m_pad_8[0x1c - 0x8];
 #else
-	private:
 		UINT8 m_pad_0[0x1c] __attribute__((aligned(4)));
+#endif
 
 	public:
 		MsFileInfo m_info;
 
 	private:
+#if defined(PANASONIC_VS7VQ21A)
+		UINT8 m_pad_88[0x96 - 0x88];
+#else
 		UINT8 m_pad_a8[0xc4 - 0xa8];
 #endif
 };
 
-#if !defined(PANASONIC_VS7VQ21A)
 static_assert(__builtin_offsetof(MsFile, m_info) == 0x1c, "MsFile layout");
+#if defined(PANASONIC_VS7VQ21A)
+static_assert(__builtin_offsetof(MsFile, m_data_size) == 0x4, "MsFile layout");
+static_assert(sizeof(MsFile) == 0x98, "MsFile size");
+#else
 static_assert(sizeof(MsFile) == 0xc4, "MsFile size");
 #endif

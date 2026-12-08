@@ -1,10 +1,19 @@
 #include <my_stuff.h>
 #include <MsFile.h>
+#include <ms_limits.h>
 #include <PFileBinData.h>
 #include <PanaFileDataSink.h>
 #include "PfeFile.h"
 #include "PfeStorageDevice.h"
 #include "pfe_database.h"
+
+#if defined(PANASONIC_VS7VQ21A)
+namespace {
+
+const uint32_t UNKNOWN_SIZE_DECLARED = 1;
+
+}
+#endif
 
 PfeFile::PfeFile(const Pathname &pathname, const PfeNode &node) :
 	File(pathname, WString(PfeStorageDevice::DEVICE_ID)), m_node(node), m_data(nullptr), m_sink(nullptr),
@@ -35,14 +44,23 @@ BOOLEAN PfeFile::Close() {
 	}
 	if (!m_sink)
 		return TRUE;
-#if defined(PANASONIC_VS7VQ21A)
-	bool registered = m_sink->Close() && m_sink->RegisterFile(m_sink_folder, MS_DRM_NONE);
-#else
-	bool registered = m_sink->Close() && m_sink->RegisterFile(m_sink_folder, MS_DRM_NONE, 0);
-#endif
+	bool registered = CloseAndRegisterSink();
 	m_sink->ReleaseInstance();
 	m_sink = nullptr;
 	return registered ? TRUE : Fail(WriteError);
+}
+
+bool PfeFile::CloseAndRegisterSink() {
+#if defined(PANASONIC_VS7VQ21A)
+	if (!m_size)
+		return false;
+	m_sink->m_data_size = m_size;
+	m_sink->m_info.size = m_size;
+	m_sink->m_header.data_size = m_size;
+	return m_sink->Close() && m_sink->RegisterFile(m_sink_folder, MS_DRM_NONE);
+#else
+	return m_sink->Close() && m_sink->RegisterFile(m_sink_folder, MS_DRM_NONE, 0);
+#endif
 }
 
 BOOLEAN PfeFile::Create(UINT32 size) {
@@ -68,9 +86,8 @@ BOOLEAN PfeFile::Create(UINT32 size) {
 
 PanaFileDataSink *PfeFile::CreateSink(const WString &name, UINT32 size) const {
 #if defined(PANASONIC_VS7VQ21A)
-	if (!size)
-		return nullptr;
-	return PanaFileDataSink::CreateInstance(name.GetCString(), size, MS_DRM_NONE, MS_CLIENT_LCOBEX);
+	return PanaFileDataSink::CreateInstance(name.GetCString(), size ? size : UNKNOWN_SIZE_DECLARED, MS_DRM_NONE,
+		MS_CLIENT_LCOBEX);
 #else
 	if (!size)
 		return PanaFileDataSink::CreateStreamingInstance(name.GetCString(), MS_DRM_NONE, MS_CLIENT_LCOBEX,
@@ -150,6 +167,10 @@ BOOLEAN PfeFile::DoWrite(const void *buffer, UINT32 offset, UINT32 count) {
 		return Fail(NotOpenError);
 	if (offset != m_size)
 		return Fail(OperationNotAllowedError);
+#if defined(PANASONIC_VS7VQ21A)
+	if (count > MS_MAX_FILE_SIZE - m_size)
+		return Fail(WriteError);
+#endif
 	if (m_sink->Write(buffer, count) != count)
 		return Fail(WriteError);
 	m_size += count;

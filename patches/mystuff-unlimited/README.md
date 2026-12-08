@@ -39,6 +39,6 @@ A picture is saved without waiting for its thumbnail, so a transfer ends sooner.
 
 ## Limits
 
-- VS7: `pfe` cannot write a file whose size is unknown when it is created, which is how OBEX writes.
 - A file written to `pfe` is saved as a plain file, even if it is a DRM message.
+- An empty file cannot be written to `pfe`.
 - On 705P a picture that is read while its thumbnail is written keeps an empty thumbnail.

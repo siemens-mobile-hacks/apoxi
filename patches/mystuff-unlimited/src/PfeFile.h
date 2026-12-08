@@ -52,6 +52,7 @@ class PfeFile : public File {
 	private:
 		BOOLEAN Fail(Error error) const;
 		PanaFileDataSink *CreateSink(const WString &name, UINT32 size) const;
+		bool CloseAndRegisterSink();
 
 		FileState m_state;
 		PfeNode m_node;

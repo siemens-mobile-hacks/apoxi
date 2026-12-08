@@ -1,8 +1,8 @@
 #include <patch.inc>
+#include <ms_limits.h>
 
 PATCH_FREE 0xA0EF0800, 0x4000
 
-	.equ MS_MAX_FILE_SIZE, 0xFF0000
 	.equ MS_MAX_STORED_SIZE, 0xFFFFFF
 
 PATCH thumbnail_any_size, 0xA09B37CE, 2

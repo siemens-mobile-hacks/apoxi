@@ -1,9 +1,7 @@
 #include <patch.inc>
+#include <ms_limits.h>
 
 PATCH_FREE 0xA198C000, 0x4000
-
-	.equ MS_MAX_FILE_SIZE_SHIFT, 20
-	.equ MS_MAX_FILE_SIZE, 0xFF << MS_MAX_FILE_SIZE_SHIFT
 
 PATCH ms_type_picture_size_limit, 0xA04337BC, 4
 	movs r0, #MS_MAX_FILE_SIZE >> MS_MAX_FILE_SIZE_SHIFT
