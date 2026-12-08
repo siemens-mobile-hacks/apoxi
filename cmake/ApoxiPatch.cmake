@@ -74,6 +74,8 @@ function(apoxi_patch target)
 	set_target_properties(${target} PROPERTIES SUFFIX ".elf" LINK_DEPENDS "${linker_script};${symbols}")
 	apoxi_target(${target} "${P_VENDOR}" "${P_FIRMWARE}")
 	target_include_directories(${target} PRIVATE "${APOXI_ROOT_DIR}/patches/include")
+	target_compile_options(${target} PRIVATE
+		"$<$<COMPILE_LANGUAGE:C,CXX,ASM>:SHELL:-include ${APOXI_ROOT_DIR}/patches/include/firmware_features.h>")
 	foreach(ld IN LISTS symbols)
 		target_link_options(${target} PRIVATE "-Wl,-T,${ld}")
 	endforeach()

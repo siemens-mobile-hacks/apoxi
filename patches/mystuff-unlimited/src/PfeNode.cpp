@@ -25,7 +25,9 @@ bool FindFile(PfeEntryReader &reader, const WString &name, PfeNode &node) {
 }
 
 bool FindSubfolder(PfeEntryReader &reader, const WString &name, PfeNode &node) {
-#if defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_FIND_FOLDER
+	return reader.file.FindFolder(name, node.category->type, &node.folder);
+#else
 	uint16_t ids[PFE_MAX_SUBFOLDERS];
 	uint32_t count = PfeListSubfolders(*node.category, ids);
 	for (uint32_t i = 0; i < count; i++) {
@@ -35,8 +37,6 @@ bool FindSubfolder(PfeEntryReader &reader, const WString &name, PfeNode &node) {
 		return true;
 	}
 	return false;
-#else
-	return reader.file.FindFolder(name, node.category->type, &node.folder);
 #endif
 }
 

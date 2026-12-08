@@ -16,11 +16,11 @@ include/                    APOXI headers, shared by every firmware and configur
 stub/                       headers missing from the APOXI dump, apoxi_gcc.h (forced include for gcc)
 libc/                       declarations of the firmware's libc that the compiler does not provide
 cmake/                      toolchain.cmake (ABI flags); modules Apoxi (apoxi_target(): firmware, headers, symbols), ApoxiPatch (apoxi_patch())
-targets/<fw>/               one firmware: include/apoxi_config.h, apoxi.ld, layout.snapshot
+targets/<fw>/               one firmware: include/apoxi_config.h, include/firmware_config.h, apoxi.ld, layout.snapshot
 targets/baseline/           config and layout snapshot of the unmodified 2.10.0 headers
 tools/                      layout_snapshot.py
 patches/                    in-place patches; rules in patches/AGENTS.md
-  include/patch.inc         assembler macros
+  include/                  patch.inc (assembler macros); firmware_features.h (registry of firmware flags and values)
   tools/vkp_combine.py      one VKP that reverts the flashed build and applies a new one
   <patch>/                  one patch: CMakeLists.txt, src/, include/, targets/<firmware>/ (hooks.S, firmware.ld)
 ```
@@ -82,7 +82,7 @@ Everything a header or a patch relies on is established from the firmware itself
 
 - Never add a condition on an APOXI version or branch: APOXI is a tree of project branches with selectively ported changes, so a version number orders nothing. The `APOXI_COMPAT_*` conditions of the original headers stay as they are.
 - Keep the original declaration for configurations without the change. An unconditional change is allowed only where the header contradicts APOXI 2.10.0 itself (its documentation or its own inline code).
-- Every member gets its real purpose, type, and name; a parameter gets the name from the APOXI documentation, or a descriptive one. No `unk`, `reserved`, or placeholder members.
+- Every member gets its real purpose, type, and name; a parameter gets the name from the APOXI documentation, or a descriptive one. No `unk`, `reserved`, or placeholder members. A member the firmware only writes is `m_unused` (`m_unused_<offset>` if a class has several), with the evidence in the flag registry.
 - The edit must be indistinguishable from the surrounding header code: indentation, brace and `*`/`&` placement, naming. No comments; the evidence lives in the flag registry.
 
 ## Code style

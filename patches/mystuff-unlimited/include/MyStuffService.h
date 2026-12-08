@@ -4,7 +4,7 @@
 
 class MyStuffService : public Service {
 	public:
-#if !defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_MYSTUFF_NOTIFY
 		virtual INT MyStuffNotify();
 #endif
 		virtual INT MyStuffDeleteFile(MyStuffDeleteFileInput &input);

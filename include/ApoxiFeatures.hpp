@@ -267,4 +267,15 @@
 #error "APOXI_NO_BITMAP_OPTIONS must be defined as 0 or 1"
 #endif
 
+// Application: UINT32 m_unused @+0x18 between m_bits and m_requested_stacksize; the firmware only zeroes it.
+// Headers: Kernel/Application.hpp.
+// Found: LEOPARD_V3_2.3.19.9 (VS7 Application ctor a0826464 zeroes +0x18, stack size at +0x1c, name at +0x20;
+// +0x18 is 0 in all 49 live applications).
+// Confirmed: LEOPARD_V2_2.3.16.4 (VS3 Application ctor a0760152: name at +0x20, stack size at +0x1c).
+// Not in: VENUS_V1_2.10.27 (705p Application ctor a0f4f4bc: stack size at +0x18), VENUS_V1_2.10.26,
+// MERCURY_V1_2.10.37, GAIA_V1_02.10.42, SON80_V1_2.10.15 (destructors clear the name at +0x1c).
+#if !defined(APOXI_HAS_APPLICATION_UNUSED_FIELD) || (APOXI_HAS_APPLICATION_UNUSED_FIELD != 0 && APOXI_HAS_APPLICATION_UNUSED_FIELD != 1)
+#error "APOXI_HAS_APPLICATION_UNUSED_FIELD must be defined as 0 or 1"
+#endif
+
 #endif  // Apoxi_ApoxiFeatures_hpp

@@ -23,7 +23,7 @@ const Category CATEGORIES[] = {
 	{L"Pictures", FOLDER_PICTURES},
 	{L"Sounds", FOLDER_SOUNDS},
 	{L"Videos", FOLDER_VIDEOS},
-#if !defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_GAMES_CATEGORY
 	{L"Games", FOLDER_GAMES},
 	{L"Templates", FOLDER_TEMPLATES},
 #endif

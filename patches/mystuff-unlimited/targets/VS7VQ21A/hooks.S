@@ -1,8 +1,10 @@
 #include <patch.inc>
-#include <ms_limits.h>
 
 PATCH_FREE 0xA0EF0800, 0x4000
 
+	.if MS_MAX_FILE_SIZE & 0xFFFF
+	.error "MS_MAX_FILE_SIZE must be a multiple of 0x10000"
+	.endif
 	.equ MS_MAX_STORED_SIZE, 0xFFFFFF
 
 PATCH thumbnail_any_size, 0xA09B37CE, 2

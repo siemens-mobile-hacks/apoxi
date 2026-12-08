@@ -27,7 +27,7 @@ void PfeStorageDevice::Install() {
 
 UINT32 PfeStorageDevice::GetFreeVolumeSize() const {
 	UINT32 free_bytes = 0;
-#if defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_FREE_SPACE_BY_CATEGORY
 	INT result = MsGetFreeSpace(MS_CLIENT_LCOBEX, free_bytes, MsCategoryPictures, nullptr);
 #else
 	INT result = MsGetFreeSpace(MS_CLIENT_LCOBEX, free_bytes);

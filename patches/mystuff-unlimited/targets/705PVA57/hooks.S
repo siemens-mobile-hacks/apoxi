@@ -1,7 +1,11 @@
 #include <patch.inc>
-#include <ms_limits.h>
 
 PATCH_FREE 0xA198C000, 0x4000
+
+	.equ MS_MAX_FILE_SIZE_SHIFT, 20
+	.if (MS_MAX_FILE_SIZE >> MS_MAX_FILE_SIZE_SHIFT) << MS_MAX_FILE_SIZE_SHIFT != MS_MAX_FILE_SIZE
+	.error "MS_MAX_FILE_SIZE must be an 8-bit value shifted by MS_MAX_FILE_SIZE_SHIFT"
+	.endif
 
 PATCH ms_type_picture_size_limit, 0xA04337BC, 4
 	movs r0, #MS_MAX_FILE_SIZE >> MS_MAX_FILE_SIZE_SHIFT

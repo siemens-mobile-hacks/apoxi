@@ -9,11 +9,7 @@
 
 namespace {
 
-#if defined(PANASONIC_VS7VQ21A)
-const wchar_t MODEL[] = L"VS7";
-#else
-const wchar_t MODEL[] = L"705P";
-#endif
+const wchar_t MODEL[] = PHONE_MODEL;
 
 void AddMemory(WString &xml, const WString &device_id) {
 	uint32_t free_bytes;

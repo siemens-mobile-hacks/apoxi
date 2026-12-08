@@ -216,7 +216,7 @@ class AppUpdateDisplayMsg size=0x8 dsize=0x6 align=4  # Kernel/MsgTypes.hpp
   vtable   4 AppUpdateDisplayMsg::GetMetaData
   vtable   5 AppUpdateDisplayMsg::Clone
 
-class Application size=0x30 align=4  # Kernel/Application.hpp
+class Application size=0x34 align=4  # Kernel/Application.hpp
   0x00 base Dispatcher
   0x04 base ExecutionContext
   0x0c base Linkable<Application>
@@ -227,12 +227,13 @@ class Application size=0x30 align=4  # Kernel/Application.hpp
     0x14:3:1 running UINT
     0x14:4:1 synchronous_drawing UINT
     0x14:5:1 has_focus UINT
-  0x18 m_requested_stacksize UINT
-  0x1c m_app_name const WCHAR *
-  0x20 m_app_container AppContainer *
-  0x24 m_first_control Control *
-  0x28 m_app_tracer AppTracer
-  0x2c m_panel Panel *
+  0x18 m_unused UINT32
+  0x1c m_requested_stacksize UINT
+  0x20 m_app_name const WCHAR *
+  0x24 m_app_container AppContainer *
+  0x28 m_first_control Control *
+  0x2c m_app_tracer AppTracer
+  0x30 m_panel Panel *
   vtable   0 0
   vtable   1 0
   vtable   2 Application::~Application

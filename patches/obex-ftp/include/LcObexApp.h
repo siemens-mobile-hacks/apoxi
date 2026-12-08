@@ -1,11 +1,12 @@
 #pragma once
 #include <Obex/ObexResult.hpp>
 #include <LcObexDataServer.h>
+#include <LcObexService.h>
 #include <MmiApplication.h>
 
 class BinData;
 
-class LcObexApp : public MmiApplication {
+class LcObexApp : public MmiApplication, public LcObexService {
 	public:
 		static LcObexApp *GetInstance();
 
@@ -18,42 +19,30 @@ class LcObexApp : public MmiApplication {
 		void PcPutDataCompMsgReceived();
 		void PcPutCompMsgReceived(const ObexResult &result);
 
-#if defined(PANASONIC_VS7VQ21A)
-		UINT8 m_pad_4c[0x64 - 0x4c];
 		UINT8 m_state;
-		UINT8 m_pad_65[0x1d4c - 0x65];
+
+	private:
+		UINT8 m_pad_after_state[LCOBEXAPP_SERVER_OFFSET - sizeof(MmiApplication) - sizeof(LcObexService) - 1];
+
+	public:
 		LcObexDataServer m_server;
-		UINT8 m_pad_1e0c[0x25a0 - 0x1e0c];
+
+	private:
+		UINT8 m_pad_after_server[LCOBEXAPP_SETPATH_OFFSET - LCOBEXAPP_SERVER_OFFSET - sizeof(LcObexDataServer)];
+
+	public:
 		LcObexSetPathInfo m_setpath;
 		LcObexPutInfo m_put;
 		LcObexGetInfo m_get;
+
+	private:
+		UINT8 m_pad_after_get[LCOBEXAPP_GET_OBJECT_OFFSET - LCOBEXAPP_SETPATH_OFFSET - sizeof(LcObexSetPathInfo) -
+			sizeof(LcObexPutInfo) - sizeof(LcObexGetInfo)];
+
+	public:
 		BinData *m_get_object;
-#else
-		UINT8 m_pad_48[0x60 - 0x48];
-		UINT8 m_state;
-		UINT8 m_pad_61[0x1c34 - 0x61];
-		LcObexDataServer m_server;
-		UINT8 m_pad_1d0c[0x2364 - 0x1d0c];
-		LcObexSetPathInfo m_setpath;
-		LcObexPutInfo m_put;
-		LcObexGetInfo m_get;
-		UINT8 m_pad_2384[4];
-		BinData *m_get_object;
-#endif
 };
 
-#if defined(PANASONIC_VS7VQ21A)
-static_assert(__builtin_offsetof(LcObexApp, m_state) == 0x64, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_server) == 0x1d4c, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_setpath) == 0x25a0, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_put) == 0x25a4, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_get) == 0x25b4, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_get_object) == 0x25c0, "LcObexApp layout");
-#else
-static_assert(__builtin_offsetof(LcObexApp, m_state) == 0x60, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_server) == 0x1c34, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_setpath) == 0x2364, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_put) == 0x2368, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_get) == 0x2378, "LcObexApp layout");
-static_assert(__builtin_offsetof(LcObexApp, m_get_object) == 0x2388, "LcObexApp layout");
-#endif
+static_assert(__builtin_offsetof(LcObexApp, m_server) == LCOBEXAPP_SERVER_OFFSET, "LcObexApp layout");
+static_assert(__builtin_offsetof(LcObexApp, m_setpath) == LCOBEXAPP_SETPATH_OFFSET, "LcObexApp layout");
+static_assert(__builtin_offsetof(LcObexApp, m_get_object) == LCOBEXAPP_GET_OBJECT_OFFSET, "LcObexApp layout");

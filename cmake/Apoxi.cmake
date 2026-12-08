@@ -30,13 +30,11 @@ endfunction()
 
 function(apoxi_target target vendor firmware)
 	apoxi_firmware_dir(fw_dir "${firmware}")
-	string(TOUPPER "${vendor}_${firmware}" firmware_define)
-	target_compile_definitions(${target} PRIVATE ${firmware_define})
 	add_dependencies(${target} apoxi_layout_check)
 	target_include_directories(${target} PRIVATE "${fw_dir}/include" "${APOXI_ROOT_DIR}/stub" "${APOXI_INCLUDE_DIR}")
 	target_include_directories(${target} SYSTEM PRIVATE "${APOXI_GCC_INCLUDE}" "${APOXI_LIBC_INCLUDE}")
 	target_compile_options(${target} PRIVATE
-		"$<$<COMPILE_LANGUAGE:C,CXX>:SHELL:-include ${fw_dir}/include/apoxi_config.h>"
+		"$<$<COMPILE_LANGUAGE:C,CXX,ASM>:SHELL:-include ${fw_dir}/include/apoxi_config.h>"
 		"$<$<COMPILE_LANGUAGE:C,CXX>:SHELL:-include ${APOXI_INCLUDE_DIR}/ApoxiFeatures.hpp>"
 		"$<$<COMPILE_LANGUAGE:C,CXX>:SHELL:-include ${APOXI_ROOT_DIR}/stub/apoxi_gcc.h>")
 	target_link_options(${target} PRIVATE "-Wl,-T,${fw_dir}/apoxi.ld")

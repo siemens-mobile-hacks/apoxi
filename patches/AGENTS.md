@@ -16,7 +16,12 @@ The firmware already contains most of what a patch needs, tested on the device. 
 A declaration lets the compiler check every call and access; a raw address or offset is checked by nothing.
 
 - Firmware code is called only through declared functions and classes: no raw addresses, `void *` wrappers, or vtable offsets.
-- Firmware classes outside APOXI are declared in `<patch>/include/`, one header per class, verified like APOXI classes, and their layout is checked with `static_assert`. A region the patch never touches is one padding array named after its offset (`m_pad_1d0c`); every member the patch uses has its real name.
+- Firmware classes outside APOXI are declared in `<patch>/include/`, one header per class, verified like APOXI classes, and their layout is checked with `static_assert`. A region the patch never touches is one padding array named after its offset (`m_pad_1d0c`), or after the member before it when the offset differs between firmwares (`m_pad_after_state`); every member the patch uses has its real name.
+- Code never tests the firmware name; the build defines none. What a patch changes is chosen per firmware: its `hooks.S`, and in `CMakeLists.txt` the sources that only serve those hooks.
+- A difference between firmwares outside APOXI is set in `targets/<fw>/include/firmware_config.h` and registered in `patches/include/firmware_features.h`, which every patch source includes implicitly:
+  - a flag `<SUBSYSTEM>_HAS_<FEATURE>` or `<SUBSYSTEM>_NO_<FEATURE>`, 0 or 1, for a function, member, or feature the firmware has or lacks, with an entry in the APOXI registry format, with firmware names instead of APOXI versions;
+  - a value only where no named member explains the difference, listed in the registry's values block with the function that shows it, or with the reason when the patch chooses it.
+- A difference in an APOXI class is an APOXI flag (see `AGENTS.md`).
 - Change as little firmware state as possible, and access a reused firmware field through a named member.
 - A symbol file contains `PROVIDE(<symbol> = <address>);` lines grouped under `/* <section name> */` headings; evidence about the address belongs in Ghidra, not in the file. Thumb functions carry bit 0 in their address; ARM functions and data do not. A symbol points at an entry, never inside a function or at a literal pool.
 

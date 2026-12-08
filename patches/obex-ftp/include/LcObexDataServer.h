@@ -34,14 +34,7 @@ class LcObexDataServer : public ObexDataServer {
 		LcObexGetInfo m_get;
 };
 
-#if defined(PANASONIC_VS7VQ21A)
-static_assert(__builtin_offsetof(LcObexDataServer, m_state) == 0x9e, "LcObexDataServer layout");
-static_assert(__builtin_offsetof(LcObexDataServer, m_put) == 0xa4, "LcObexDataServer layout");
-static_assert(__builtin_offsetof(LcObexDataServer, m_get) == 0xb4, "LcObexDataServer layout");
-static_assert(sizeof(LcObexDataServer) == 0xc0, "LcObexDataServer size");
-#else
-static_assert(__builtin_offsetof(LcObexDataServer, m_state) == 0xb7, "LcObexDataServer layout");
-static_assert(__builtin_offsetof(LcObexDataServer, m_put) == 0xbc, "LcObexDataServer layout");
-static_assert(__builtin_offsetof(LcObexDataServer, m_get) == 0xcc, "LcObexDataServer layout");
-static_assert(sizeof(LcObexDataServer) == 0xd8, "LcObexDataServer size");
-#endif
+static_assert(__builtin_offsetof(LcObexDataServer, m_put) - __builtin_offsetof(LcObexDataServer, m_setpath) ==
+	sizeof(LcObexSetPathInfo), "LcObexDataServer layout");
+static_assert(__builtin_offsetof(LcObexDataServer, m_get) - __builtin_offsetof(LcObexDataServer, m_put) ==
+	sizeof(LcObexPutInfo), "LcObexDataServer layout");

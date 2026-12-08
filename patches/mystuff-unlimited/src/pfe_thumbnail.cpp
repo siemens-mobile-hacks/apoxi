@@ -1,5 +1,5 @@
 #include <MsFile.h>
-#if defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_BIN_DATA_THUMBNAIL
 #include "PfeThumbnailThreadlet.h"
 #else
 #include <Gui/Bitmap.hpp>
@@ -12,7 +12,7 @@
 #include "pfe_thumbnail.h"
 #endif
 
-#if defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_BIN_DATA_THUMBNAIL
 extern "C" INT pfe_schedule_thumbnail(MsFile *file, BinData *source, INT write_mode, INT from_file, UINT16 id) {
 	PfeThumbnailThreadlet *threadlet = PfeThumbnailThreadlet::Create(id);
 	if (!threadlet)

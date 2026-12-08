@@ -6,7 +6,7 @@ namespace {
 const uint16_t FOLDER_PICTURES = 9;
 const uint16_t FOLDER_SOUNDS = 10;
 const uint16_t FOLDER_VIDEOS = 11;
-#if !defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_GAMES_CATEGORY
 const uint16_t FOLDER_GAMES = 0x27;
 const uint16_t FOLDER_TEMPLATES = 0x28;
 #endif
@@ -17,7 +17,7 @@ const PfeCategory PFE_CATEGORIES[] = {
 	{L"Pictures", FOLDER_PICTURES, MsCategoryPictures},
 	{L"Sounds", FOLDER_SOUNDS, MsCategorySounds},
 	{L"Videos", FOLDER_VIDEOS, MsCategoryVideos},
-#if !defined(PANASONIC_VS7VQ21A)
+#if MS_HAS_GAMES_CATEGORY
 	{L"Games", FOLDER_GAMES, MsCategoryGames},
 	{L"Templates", FOLDER_TEMPLATES, MsCategoryTemplates},
 #endif

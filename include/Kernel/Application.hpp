@@ -150,6 +150,9 @@ class Application : public Dispatcher, public ExecutionContext, public Linkable<
             UINT has_focus              : 1;    // TRUE if Application::OnGetFocus has been invoked
         } m_bits;
 
+#if APOXI_HAS_APPLICATION_UNUSED_FIELD
+        UINT32              m_unused;
+#endif
         UINT                m_requested_stacksize;
         const WCHAR         *m_app_name;
         AppContainer        *m_app_container;

@@ -1,13 +1,12 @@
 #include <my_stuff.h>
 #include <MsFile.h>
-#include <ms_limits.h>
 #include <PFileBinData.h>
 #include <PanaFileDataSink.h>
 #include "PfeFile.h"
 #include "PfeStorageDevice.h"
 #include "pfe_database.h"
 
-#if defined(PANASONIC_VS7VQ21A)
+#if !MS_HAS_STREAMING_SINK
 namespace {
 
 const uint32_t UNKNOWN_SIZE_DECLARED = 1;
@@ -51,15 +50,17 @@ BOOLEAN PfeFile::Close() {
 }
 
 bool PfeFile::CloseAndRegisterSink() {
-#if defined(PANASONIC_VS7VQ21A)
+#if !MS_HAS_STREAMING_SINK
 	if (!m_size)
 		return false;
 	m_sink->m_data_size = m_size;
 	m_sink->m_info.size = m_size;
 	m_sink->m_header.data_size = m_size;
-	return m_sink->Close() && m_sink->RegisterFile(m_sink_folder, MS_DRM_NONE);
-#else
+#endif
+#if MS_HAS_SINK_CONTENT_INFO
 	return m_sink->Close() && m_sink->RegisterFile(m_sink_folder, MS_DRM_NONE, 0);
+#else
+	return m_sink->Close() && m_sink->RegisterFile(m_sink_folder, MS_DRM_NONE);
 #endif
 }
 
@@ -85,15 +86,19 @@ BOOLEAN PfeFile::Create(UINT32 size) {
 }
 
 PanaFileDataSink *PfeFile::CreateSink(const WString &name, UINT32 size) const {
-#if defined(PANASONIC_VS7VQ21A)
-	return PanaFileDataSink::CreateInstance(name.GetCString(), size ? size : UNKNOWN_SIZE_DECLARED, MS_DRM_NONE,
-		MS_CLIENT_LCOBEX);
-#else
+#if MS_HAS_STREAMING_SINK
 	if (!size)
 		return PanaFileDataSink::CreateStreamingInstance(name.GetCString(), MS_DRM_NONE, MS_CLIENT_LCOBEX,
 			MS_CONTENT_BY_NAME);
+#else
+	if (!size)
+		size = UNKNOWN_SIZE_DECLARED;
+#endif
+#if MS_HAS_SINK_CONTENT_INFO
 	return PanaFileDataSink::CreateInstance(name.GetCString(), size, MS_DRM_NONE, MS_CLIENT_LCOBEX,
 		MS_CONTENT_BY_NAME, nullptr, 0);
+#else
+	return PanaFileDataSink::CreateInstance(name.GetCString(), size, MS_DRM_NONE, MS_CLIENT_LCOBEX);
 #endif
 }
 
@@ -167,7 +172,7 @@ BOOLEAN PfeFile::DoWrite(const void *buffer, UINT32 offset, UINT32 count) {
 		return Fail(NotOpenError);
 	if (offset != m_size)
 		return Fail(OperationNotAllowedError);
-#if defined(PANASONIC_VS7VQ21A)
+#if !MS_HAS_STREAMING_SINK
 	if (count > MS_MAX_FILE_SIZE - m_size)
 		return Fail(WriteError);
 #endif

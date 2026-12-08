@@ -27,11 +27,7 @@ class BtObexImpl {
 		Channel m_channels[MAX_CHANNELS];
 
 	private:
-#if defined(PANASONIC_VS7VQ21A)
-		UINT8 m_pad_6c[0x2c00 - 0x6c];
-#else
-		UINT8 m_pad_6c[0x5cdc - 0x6c];
-#endif
+		UINT8 m_pad_6c[BT_OBEX_IMPL_MUTEX_OFFSET - 0x6c];
 
 	public:
 		Mutex m_mutex;
@@ -39,8 +35,4 @@ class BtObexImpl {
 
 static_assert(sizeof(BtObexImpl::Channel) == 0x14, "BtObexImpl::Channel size");
 static_assert(__builtin_offsetof(BtObexImpl, m_channels) == 0x8, "BtObexImpl layout");
-#if defined(PANASONIC_VS7VQ21A)
-static_assert(__builtin_offsetof(BtObexImpl, m_mutex) == 0x2c00, "BtObexImpl layout");
-#else
-static_assert(__builtin_offsetof(BtObexImpl, m_mutex) == 0x5cdc, "BtObexImpl layout");
-#endif
+static_assert(__builtin_offsetof(BtObexImpl, m_mutex) == BT_OBEX_IMPL_MUTEX_OFFSET, "BtObexImpl layout");
