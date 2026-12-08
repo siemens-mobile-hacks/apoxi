@@ -1,44 +1,39 @@
 # mystuff-unlimited
 
-My Stuff without its limits, and My Stuff as a storage device `pfe` of the root file system, for 705P and VS7.
-
-```
-cmake -S patches/mystuff-unlimited -B patches/mystuff-unlimited/build
-cmake --build patches/mystuff-unlimited/build
-```
-
-The build gives one `mystuff-unlimited_<firmware>.vkp` per supported firmware.
+My Stuff without its limits, and My Stuff as the storage device `pfe` of the root file system, for 705P and VS7.
 
 ## pfe
-
-`pfe` registers at boot, so every application that uses the root file system sees My Stuff, OBEX among them. The registration takes the place of the last assert of `RootFileSystem::SetupPermanentStorageDevices` (a101dd9a on 705PVA58, a101ddce on 705PVA57, a08f3c74 on VS7VQ21A): if the FAT devices fail to register, the phone no longer restarts there, and the function returns the failure.
 
 | Path | Content |
 |---|---|
 | `/` | the categories `Pictures`, `Sounds`, `Videos`, and on 705P `Games` and `Templates` |
-| `/<category>` | the files of the category and its user folders |
-| `/<category>/<folder>` | the files of a user folder |
+| `/<category>` | files and user folders of the category |
+| `/<category>/<folder>` | files of a user folder |
 
-A file can be read, written and deleted, and a user folder can be created and deleted in a category. Files are written through the firmware's own My Stuff saving, so they get a thumbnail and appear in the My Stuff menu.
+Files can be read, written and deleted. User folders can be created and deleted. A written file gets a thumbnail and appears in the My Stuff menu.
 
-The free bytes of `pfe` are what My Stuff still accepts, by its own count; they can differ from the free flash of `ffs`.
+The free bytes of `pfe` are what My Stuff still accepts by its own count, not the free flash of `ffs`.
+
+Every application that uses the root file system sees `pfe`.
+
+If the FAT devices fail to register, the phone no longer restarts: `RootFileSystem::SetupPermanentStorageDevices` (a101dd9a on 705PVA58, a101ddce on 705PVA57, a08f3c74 on VS7VQ21A) returns the failure.
 
 ## Limits lifted
 
-- My Stuff accepts files of any type up to the limit of its database: 0xFF00000 bytes on 705P, 0xFF0000 on VS7.
-- The viewer opens files of any size, and pictures larger than 1600×1200, which are decoded in software. A 2000×4000 photo takes about 25 s.
-- Such pictures also get a thumbnail.
-- The software JPEG decoder takes its memory from the main heap instead of a small separate heap, for the camera and MMS too.
+- Files of any type up to the limit of the My Stuff database: 0xFF00000 bytes (255 MB) on 705P, 0xFF0000 (16320 KB) on VS7.
+- The viewer opens files of any size.
+- The viewer opens pictures larger than 1600×1200 and decodes them in software: a 2000×4000 photo takes about 25 s. Such pictures get a thumbnail too.
+- The software JPEG decoder uses the main heap instead of its own small heap, for the camera and MMS too.
 
 ## Thumbnails after the save
 
-A picture is saved without waiting for its thumbnail, so a transfer ends sooner.
+A picture is saved without waiting for its thumbnail, so a save or transfer ends sooner.
 
-- 705P: the firmware makes the thumbnail right after the save, in the same application. Pictures with DRM, videos and templates get it during the save, as before.
-- VS7: the thumbnail is made in the background. Until it is done, the file is not listed and cannot be deleted, and the viewer waits for it.
+- 705P: the thumbnail is made right after the save. Pictures with DRM, videos and templates get it during the save, as before.
+- VS7: the thumbnail is made in the background. Until then the file is not listed, cannot be deleted, and the viewer waits for it.
 
 ## Limits
 
-- A file written to `pfe` is saved as a plain file, even if it is a DRM message.
+- A file written to `pfe` is saved as a plain file, even a DRM message.
 - An empty file cannot be written to `pfe`.
-- On 705P a picture that is read while its thumbnail is written keeps an empty thumbnail.
+- On 705P a picture read while its thumbnail is written keeps an empty thumbnail.
